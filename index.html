@@ -1247,7 +1247,7 @@ html[data-theme=dark] .kkuk{background:var(--red);color:var(--on-red);box-shadow
       <div class="vertag" id="ver-tag"></div>
         <div id="auth-signup" style="display:none">
         <div class="fld"><label>이름 (실명 — 선생님 화면에만 표시돼요)</label><input type="text" id="su-name"></div>
-        <div class="fld"><label>학교와 학년 (반이 자동으로 배정돼요)</label>
+        <div class="fld"><label>학교와 학년 (예비고1은 반을 골라요)</label>
           <div class="row" style="gap:8px">
             <select id="su-school" style="flex:1.6"><option value="">학교 선택</option></select>
             <select id="su-grade" style="flex:1"><option value="">학년</option><option value="1">1학년</option><option value="2">2학년</option></select>
@@ -2358,7 +2358,7 @@ function openGrpSet(grp){
     +(mixed?'<br><b>지금은 단어장마다 대상이 서로 달라요.</b> 대상을 바꾸면 전부 같은 값으로 덮어써요':'');
   $('gs-tmode').value = 'keep';
   $('gs-pick-row').style.display = 'none';
-  $('gs-school').value = ''; $('gs-grade').value = '';
+  $('gs-school').value = ''; $('gs-grade').innerHTML = gradeOpts(''); $('gs-grade').value = '';
   $('gs-tier').value = 'keep';
   gsRenderChips();
   $('grp-set').classList.add('on');
@@ -4384,7 +4384,7 @@ function drawAdmin(){
       +'<button class="nmed" data-id="'+p.id+'" data-name="'+esc(p.name)+'">이름 수정</button>'
       +'<button class="pwrs" data-id="'+p.id+'" data-name="'+esc(p.name)+'">비번 재설정</button>'
       +''+(p.role==='student' && !me ? '<button class="retire" data-id="'+p.id+'" data-name="'+esc(p.name)+'">퇴원</button>' : '')+'<button class="del-user" data-id="'+p.id+'" data-name="'+esc(p.name)+'"'+(me?' disabled':'')+'>삭제</button>'
-      +(p.role!=='student' ? '<div class="mng-row" data-id="'+p.id+'"><select class="mng-school" style="flex:1.4;min-width:0"><option value="">학교 선택</option>'+SCHOOLS.map(sc=>'<option value="'+sc+'">'+sc+'</option>').join('')+'</select><select class="mng-grade" style="flex:.8;min-width:0"><option value="">학년</option><option value="1">1학년</option><option value="2">2학년</option></select><button type="button" class="grp-back mng-add" style="flex:0 0 auto">＋</button><button type="button" class="btn primary mng-save" data-id="'+p.id+'" style="flex:0 0 auto;padding:9px 14px">담당 저장</button></div><div class="tchips mng-chips" data-id="'+p.id+'">'+(p.managed_classes||[]).map(c=>'<button type="button" class="tchip" data-c="'+esc(c)+'">'+esc(c)+'</button>').join('')+'</div>' : '')
+      +(p.role!=='student' ? '<div class="mng-row" data-id="'+p.id+'"><select class="mng-school" style="flex:1.4;min-width:0"><option value="">학교 선택</option>'+schoolOpts()+'</select><select class="mng-grade" style="flex:.8;min-width:0"><option value="">학년</option><option value="1">1학년</option><option value="2">2학년</option></select><button type="button" class="grp-back mng-add" style="flex:0 0 auto">＋</button><button type="button" class="btn primary mng-save" data-id="'+p.id+'" style="flex:0 0 auto;padding:9px 14px">담당 저장</button></div><div class="tchips mng-chips" data-id="'+p.id+'">'+(p.managed_classes||[]).map(c=>'<button type="button" class="tchip" data-c="'+esc(c)+'">'+esc(c)+'</button>').join('')+'</div>' : '')
       +'</div>';
   }).join('');
   box.innerHTML = head + (rows || '<div class="note">'+(($('admin-q').value||'').trim() ? '검색 결과가 없어요. 철자를 다시 확인해 보세요.' : '계정이 없어요.')+'</div>');
@@ -5720,7 +5720,7 @@ async function renderLeaguePersonal(){
   el.innerHTML = html + (ghost ? ghostNote : tail) + gap;
 }
 /* ════════ 시작 ════════ */
-const APP_VERSION = '2.15.2';
+const APP_VERSION = '2.16.0';
 let updLast = 0;
 async function checkUpdate(){
   if(sessionStorage.getItem('voca-upd-tried')===APP_VERSION) return;
@@ -5775,8 +5775,21 @@ window.addEventListener('online', ()=>{ if(DB && DB.auth) fullSync().then(()=>{ 
 const TIERS = {1:{n:'새싹',e:'🌱',m:1}, 2:{n:'도전',e:'⚡',m:1.3}, 3:{n:'정예',e:'🔥',m:1.6}, 4:{n:'전설',e:'👑',m:2}};
 function tierBadge(t){ const x = TIERS[t]||TIERS[1]; return '<span class="tbadge t'+(TIERS[t]?t:1)+'">'+x.e+' '+x.n+'</span>'; }
 const SCHOOLS = ['강동고','경명여고','경북고','경북여고','경북예고','경상여고','경신고','경일여고','계성고','구암고','군위고','남산고','능인고','달서고','달성고','대구고','대구국제고','대구여고','대구외고','대륜고','덕원고','도개고','동문고','동부고','보정고','사대부고','성광고','성산고','송현여고','수성고','시지고','신명고','영진고','오성고','운암고','원화여고','정화여고','중앙고','청구고','포산고','학남고','현일고','협성고','혜화여고'];
+/* 학교 대신 고르는 특강 반(-78). 반 이름은 '예비고1 TOP반' 꼴로 짓는다 — 서버가 반 이름 끝 글자를 학년으로 읽어
+   (right(class_name,1)) 「1학년전체」·「2학년전체」 배포를 내려보내므로, 끝을 '반'으로 맺어 학년 전체 배포가 안 섞이게 한다.
+   옆 상자 값이 ' TOP반'(앞 빈칸 포함)이라 학교 + 학년으로 반 이름을 짓는 기존 코드가 그대로 '예비고1 TOP반'을 만든다.
+   반을 늘리거나 줄이려면 이 표만 고친다 */
+const PRE_CLASSES = {'예비고1': ['TOP','S1','S2']};
+function schoolOpts(){ return Object.keys(PRE_CLASSES).concat(SCHOOLS).map(sc=>'<option value="'+sc+'">'+sc+'</option>').join(''); }
+function gradeOpts(sc){
+  const pc = PRE_CLASSES[sc];
+  return pc ? '<option value="">반</option>' + pc.map(x=>'<option value=" '+x+'반">'+x+'반</option>').join('')
+            : '<option value="">학년</option><option value="1">1학년</option><option value="2">2학년</option>';
+}
+function bindGradeSel(sId, gId){ const sEl = document.getElementById(sId), gEl = document.getElementById(gId); if(sEl && gEl) sEl.addEventListener('change', ()=>{ gEl.innerHTML = gradeOpts(sEl.value); }); }
+document.addEventListener('change', e=>{ const sEl = e.target; if(!sEl || !sEl.classList || !sEl.classList.contains('mng-school')) return; const gEl = sEl.parentElement && sEl.parentElement.querySelector('.mng-grade'); if(gEl) gEl.innerHTML = gradeOpts(sEl.value); });
 (function(){
-  const base = SCHOOLS.map(sc=>'<option value="'+sc+'">'+sc+'</option>').join('');
+  const base = schoolOpts();
   const su = document.getElementById('su-school');
   if(su) su.innerHTML = '<option value="">학교 선택</option>' + base;
   const lf = document.getElementById('lf-school');
@@ -5785,6 +5798,7 @@ const SCHOOLS = ['강동고','경명여고','경북고','경북여고','경북�
   if(asS) asS.innerHTML = '<option value="">학교 선택</option><option value="__ALL">🏫 전체학교</option>' + base;
   const gsS = document.getElementById('gs-school');
   if(gsS) gsS.innerHTML = '<option value="">학교 선택</option><option value="__ALL">🏫 전체학교</option>' + base;
+  bindGradeSel('su-school','su-grade'); bindGradeSel('lf-school','lf-grade'); bindGradeSel('as-school','as-grade'); bindGradeSel('gs-school','gs-grade');
 })();
 function renderTargetChips(){
   const box = document.getElementById('lf-target-chips');
@@ -6385,7 +6399,7 @@ $('exam-view').addEventListener('click', e=>{
   else { go('scr-home'); toast('이제 "'+L.name+'" 차례!'); }
 });
 /* ── 교사용 시험 등록·관리 ── */
-{ const el = document.getElementById('ex-school'); if(el) el.innerHTML = '<option value="">학교 선택</option>'+SCHOOLS.map(sc=>'<option value="'+sc+'">'+sc+'</option>').join(''); }
+{ const el = document.getElementById('ex-school'); if(el) el.innerHTML = '<option value="">학교 선택</option>'+schoolOpts(); bindGradeSel('ex-school','ex-grade'); }
 let exTargets = [];
 function renderExTargetChips(){ $('ex-target-chips').innerHTML = exTargets.map(c=>'<button type="button" class="tchip" data-c="'+esc(c)+'">'+esc(c)+' ✕</button>').join(''); }
 function examScopePick(scope){
@@ -6910,7 +6924,7 @@ async function ensureWeeklyReport(){
 }
 /* ════════ 새 기능 안내 ════════ */
 const APP_VER = '2026.07.27-75';   /* '새 기능 안내' 팝업의 열쇠 — 새 기능이 없는 버그 수정에서는 건드리지 않는다 (바꾸면 전 학생에게 안내 팝업이 다시 뜬다) */
-['ver-tag','ver-tag2'].forEach(id=>{ const el = document.getElementById(id); if(el) el.textContent = '앱 버전 ' + '2026.07.27-77'; });
+['ver-tag','ver-tag2'].forEach(id=>{ const el = document.getElementById(id); if(el) el.textContent = '앱 버전 ' + '2026.07.27-78'; });
 const WN_ITEMS = [
  ['✍️','단어 보고 뜻 쓰기','홈에 <b>뜻 쓰기</b>가 생겼어요. 스펠링과 반대로, 영어 단어를 보고 우리말 뜻을 써요. 뜻이 여러 개면 하나만 써도 되고, 끝맺음이 달라도(소중한·소중하다) 정답이에요. 내가 쓴 말이 표준 뜻과 다른데 뜻이 통한다면 <b>뜻은 맞게 썼어요</b>를 눌러 격려 XP를 받아요'],
  ['🌙','어두운 화면이 기본이 됐어요','이제 앱이 어두운 화면으로 열려요 — 밤 자습 때 눈이 편해요. 밝은 화면이 좋으면 <b>내 정보 → 라이트 모드</b>를 켜 주세요. 언제든 다시 바꿀 수 있어요'],
