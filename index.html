@@ -131,7 +131,7 @@
 .ex-info>.tbadge{align-self:flex-start;width:max-content}
 </style>
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="theme-color" content="#141115">
+<meta name="theme-color" content="#0A1020">
 <script>
 /* 기본은 다크 — 라이트를 고른 학생만 첫 그림부터 밝게 (설정 사본은 localStorage에 있다) */
 (function(){try{
@@ -139,7 +139,7 @@
   if(p && p.theme==='light'){
     document.documentElement.setAttribute('data-theme','light');
     var m = document.querySelector('meta[name=theme-color]');
-    if(m) m.content = '#FF4B3E';
+    if(m) m.content = '#1F3864';
   }
 }catch(e){}})();
 </script>
@@ -228,7 +228,6 @@ html[data-theme=dark] .hero .deco{display:none}
 .hero .h-head{font-family:Paperlogy,sans-serif;font-size:24px;font-weight:800;margin-top:4px;letter-spacing:-.02em;line-height:1.3}
 .hero .h-bar{margin-top:12px;height:12px;background:var(--hero-bar);border-radius:99px;overflow:hidden}
 .hero .h-bar i{display:block;height:100%;background:var(--hero-fill);border-radius:99px;transition:width .5s cubic-bezier(.2,.8,.2,1);box-shadow:inset 0 -3px 0 rgba(0,0,0,.12)}
-html[data-theme=dark] .hero .h-bar i{box-shadow:0 0 12px rgba(255,107,92,.6)}
 .hero .h-meta{display:flex;justify-content:space-between;font-size:11.5px;font-weight:800;margin-top:5px;color:var(--hero-ink2)}
 .hero .h-cta{margin-top:14px;width:100%;padding:14px;border-radius:15px;background:var(--hero-btn-bg);color:var(--hero-btn-ink);font-weight:900;font-size:15.5px;box-shadow:0 4px 0 var(--hero-btn-edge);transition:transform .1s}
 html[data-theme=dark] .hero .h-cta{box-shadow:var(--glow-red)}
@@ -338,7 +337,7 @@ html[data-theme=dark] .btn.know{box-shadow:var(--glow-teal)}
 .w .root,.bw .root{color:var(--red)}
 .wc-word .pr{font-size:13px;color:var(--ink2);margin-top:1px}
 .pos{display:inline-block;font-size:11px;font-weight:800;color:var(--on-red);background:var(--ink2);border-radius:6px;padding:1px 6px;margin-right:5px;vertical-align:2px}
-html[data-theme=dark] .pos{color:#141115}
+html[data-theme=dark] .pos{color:var(--bg)}
 .wc-mean{font-size:17px;font-weight:800;margin:9px 0 2px}
 .f{margin-top:9px;padding-top:9px;border-top:2px dashed var(--line)}
 .f-label{font-size:12px;font-weight:900;letter-spacing:.04em;margin-bottom:3px}
@@ -359,7 +358,6 @@ html[data-theme=dark] .pos{color:#141115}
 /* ── 진행바 공용 ── */
 .pbar{height:14px;background:var(--line2);border-radius:99px;overflow:hidden;margin-bottom:8px}
 .pbar i{display:block;height:100%;background:linear-gradient(90deg,var(--red),#FF7A4B);border-radius:99px;transition:width .35s cubic-bezier(.2,.8,.2,1);box-shadow:inset 0 -4px 0 rgba(0,0,0,.1)}
-html[data-theme=dark] .pbar i{background:var(--red);box-shadow:0 0 10px rgba(255,107,92,.5)}
 .pinfo{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--ink2);font-weight:800;margin-bottom:12px}
 .combochip{display:inline-flex;align-items:center;gap:4px;background:var(--amber-soft);color:var(--amber);border-radius:99px;padding:2px 10px;font-weight:900;font-size:12.5px;animation:pop .25s ease}
 
@@ -469,17 +467,13 @@ html[data-theme=dark] .pbar i{background:var(--red);box-shadow:0 0 10px rgba(255
 
 /* ── 아레나 ── */
 .lvhero{background:linear-gradient(135deg,var(--plum),#8B5CF6);border-radius:24px;padding:18px;color:#fff;box-shadow:0 8px 20px rgba(110,107,240,.25);position:relative;overflow:hidden;margin-top:12px}
-html[data-theme=dark] .lvhero{background:linear-gradient(135deg,rgba(139,132,245,.25),rgba(139,132,245,.08));border:1px solid rgba(139,132,245,.35);box-shadow:none;color:var(--ink)}
-.lvhero .deco{position:absolute;right:-24px;top:-24px;width:110px;height:110px;border-radius:50%;background:rgba(255,255,255,.12);pointer-events:none}
 .lvhero-top{display:flex;align-items:center;gap:13px}
 .lvhero .bignum{width:56px;height:56px;border-radius:18px;background:rgba(255,255,255,.18);border:2px solid rgba(255,255,255,.4);display:flex;align-items:center;justify-content:center;font-family:Paperlogy,sans-serif;font-weight:800;font-size:23px;flex:0 0 auto}
-html[data-theme=dark] .lvhero .bignum{background:rgba(139,132,245,.2);border-color:rgba(139,132,245,.5)}
 .lvhero .lvl-eyebrow{font-size:12px;font-weight:800;opacity:.8}
 .lvhero .lvl-title{font-family:Paperlogy,sans-serif;font-size:19px;font-weight:800;letter-spacing:-.01em}
 .lvhero .nextxp{text-align:right;font-size:11px;font-weight:800;opacity:.85}
 .lvhero .nextxp b{display:block;font-size:14px;font-weight:900}
 .lvhero .lbar{margin-top:12px;height:10px;background:rgba(0,0,0,.2);border-radius:99px;overflow:hidden}
-html[data-theme=dark] .lvhero .lbar{background:rgba(255,255,255,.09)}
 .lvhero .lbar i{display:block;height:100%;background:var(--yellow);border-radius:99px;transition:width .6s cubic-bezier(.2,.8,.2,1)}
 .lvhero .lmeta{display:flex;justify-content:space-between;font-size:11px;font-weight:800;margin-top:4px;opacity:.85}
 .tri{display:flex;gap:9px;margin-top:12px}
@@ -784,7 +778,6 @@ html[data-theme=dark] .lvhero::before{display:none}
 .lg-row.r2 .rank{background:linear-gradient(180deg,#ECEAF2,#C6C3D2);color:#55525F;box-shadow:0 2px 0 rgba(0,0,0,.1)}
 .lg-row.r3 .rank{background:linear-gradient(180deg,#F6B87F,#DE8637);color:#6B3A00;box-shadow:0 2px 0 rgba(0,0,0,.14)}
 .bars .bar i{background:linear-gradient(180deg,var(--red),#FF7A4B)}
-html[data-theme=dark] .bars .bar i{background:var(--red)}
 .bars .bar.zero i{background:var(--line2)}
 .result-big .stars{font-size:46px}
 .result-big .sc{font-size:50px}
@@ -895,7 +888,6 @@ html[data-theme=dark] .ovl{background:rgba(0,0,0,.62)}
 #toast{border:none;box-shadow:0 10px 26px rgba(0,0,0,.24);padding:13px 22px}
 html[data-theme=dark] #toast{box-shadow:0 10px 26px rgba(0,0,0,.5)}
 /* 다크 디테일 */
-html[data-theme=dark] .hero{border-color:rgba(255,107,92,.24)}
 html[data-theme=dark] .sw::after{background:#F2EDE6}
 /* 데스크톱 호버 */
 @media(hover:hover){
@@ -920,14 +912,12 @@ button:focus-visible{outline:2px solid var(--red);outline-offset:2px}
 .brand .logo{font-weight:900;letter-spacing:-.045em;color:var(--ink)}
 .brand .logo .pre{display:inline;font-weight:900;letter-spacing:-.02em;color:var(--red);margin-right:.04em}
 .brand .logo em{display:inline-block;font-size:.8em;line-height:1.15;padding:.03em .17em .07em;margin-left:.14em;border-radius:.2em;background:linear-gradient(180deg,var(--red),var(--red-deep));color:var(--on-red);box-shadow:0 10px 22px rgba(224,58,46,.35),inset 0 1px 0 rgba(255,255,255,.25);transform:rotate(4deg);animation:stampIn .55s cubic-bezier(.2,.9,.3,1.2) .15s backwards;vertical-align:.02em}
-html[data-theme=dark] .brand .logo em{background:var(--red);box-shadow:0 0 22px rgba(255,107,92,.35)}
 .brand .sub{background:transparent;border:none;border-top:1.5px solid var(--line);border-radius:0;padding:12px 6px 0;margin-top:16px;letter-spacing:.18em;font-size:11.5px;color:var(--ink2)}
 .brand .sub::after{content:''}
 /* 홈 헤더 로고 */
 .hd .logo{font-size:20px;font-weight:900;letter-spacing:-.04em;line-height:1.05}
 .hd .logo .pre{display:inline;font-weight:900;letter-spacing:-.02em;color:var(--red);margin-right:2px}
 .hd .logo em{display:inline-block;font-size:.82em;line-height:1.15;padding:.5px 4.5px 1.5px;margin-left:3px;border-radius:5px;background:linear-gradient(180deg,var(--red),var(--red-deep));color:var(--on-red);box-shadow:0 3px 8px rgba(224,58,46,.3),inset 0 1px 0 rgba(255,255,255,.25);transform:rotate(4deg);vertical-align:.03em}
-html[data-theme=dark] .hd .logo em{background:var(--red);box-shadow:0 0 10px rgba(255,107,92,.35)}
 @media (prefers-reduced-motion:reduce){.brand .logo em{animation:none!important}}
 /* ═══ 메모리 락 안내 (입구 ? + 모달) ═══ */
 .rv-h{position:relative;padding-right:42px}
@@ -994,14 +984,14 @@ html[data-theme=dark] .hd .logo em{background:var(--red);box-shadow:0 0 10px rgb
 .fc.th-mint .face.front .tip{opacity:.75}
 .fc.th-mint .face.front .gchip{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.3);color:#fff}
 /* 아바타 테두리 */
-.pfa.fr-gold,.avt.fr-gold{box-shadow:0 0 0 3px var(--gold),0 0 0 6px rgba(240,177,0,.25)}
-.pfa.fr-fire,.avt.fr-fire{box-shadow:0 0 0 3px var(--red),0 0 0 6px rgba(255,75,62,.28)}
+.pfa.fr-gold,.avt.fr-gold{box-shadow:0 0 0 3px var(--fr-gold),0 0 0 6px rgba(240,177,0,.25)}
+.pfa.fr-fire,.avt.fr-fire{box-shadow:0 0 0 3px var(--fr-fire),0 0 0 6px rgba(255,75,62,.28)}
 /* 🛍️ 상점 확장 (-67) — 테두리 여섯 · 이름표 넷 · 칭호 */
 .avt.fr-ice,.pfa.fr-ice{box-shadow:0 0 0 3px #7FD8FF,0 0 0 6px rgba(127,216,255,.28)}
 .avt.fr-sakura,.pfa.fr-sakura{box-shadow:0 0 0 3px #FFB7D5,0 0 0 6px rgba(255,183,213,.30)}
 .avt.fr-bolt,.pfa.fr-bolt{box-shadow:0 0 0 3px #FFE44D,0 0 0 7px rgba(255,228,77,.32)}
-.avt.fr-breath,.pfa.fr-breath{box-shadow:0 0 0 3px var(--gold),0 0 0 6px rgba(240,177,0,.20);animation:frBreath 3.2s ease-in-out infinite}
-@keyframes frBreath{0%,100%{box-shadow:0 0 0 3px var(--gold),0 0 0 6px rgba(240,177,0,.18)}50%{box-shadow:0 0 0 3px #FFE9A8,0 0 0 9px rgba(240,177,0,.36)}}
+.avt.fr-breath,.pfa.fr-breath{box-shadow:0 0 0 3px var(--fr-gold),0 0 0 6px rgba(240,177,0,.20);animation:frBreath 3.2s ease-in-out infinite}
+@keyframes frBreath{0%,100%{box-shadow:0 0 0 3px var(--fr-gold),0 0 0 6px rgba(240,177,0,.18)}50%{box-shadow:0 0 0 3px #FFE9A8,0 0 0 9px rgba(240,177,0,.36)}}
 .avt.fr-rainbow,.pfa.fr-rainbow,.avt.fr-hall,.pfa.fr-hall{position:relative}
 .avt.fr-rainbow::after,.pfa.fr-rainbow::after,.avt.fr-hall::after,.pfa.fr-hall::after{content:'';position:absolute;inset:-3px;border-radius:50%;padding:3px;pointer-events:none;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude}
 .avt.fr-rainbow::after,.pfa.fr-rainbow::after{background:conic-gradient(#FF4B3E,#F5B841,#3DD68C,#3AA0FF,#9B6BFF,#FF4B3E)}
@@ -1067,29 +1057,52 @@ html[data-theme=dark] .fld input[type=datetime-local]{color-scheme:dark}
 .as-list-btn .chev{font-style:normal;color:var(--ink2);flex:0 0 auto}
 
 /* ═══════ V6 — 크림 팝 리파인 (시안 3a · 2026.07) ═══════ */
+/* -81 — 색 값은 후보 A 「진남 밤 × 노랑 단추」다. 색마다 맡은 일이 있다(앱 폴더 CLAUDE.md §7).
+   · 대표색      --red 계열(이름만 red 다 — 낮 화면 진남 · 밤 화면 노랑). 고른 곳 · 띠 · 도장 · 탭
+   · 단추        --cta 계열(노랑)
+   · 정답 · 끝낸 것  --teal 계열 · --ok (잎 초록 — 민트 아님)
+   · 오답 · 밀린 것 · 지우기  --bad 계열 · --no (코랄 — 경고에만 쓴다)
+   · XP          --xp 계열(금색)
+   · --fr-* 는 상점에서 파는 테두리 색이다. 상품이라 화면 색이 바뀌어도 그대로 둔다 */
 :root{
-  --bg:#FDFAF2; --card:#FFFFFF; --card2:#F7F2E7; --line:#F0E8D9; --line2:#EFE7D8; --edge:#E9DFCB;
-  --ink:#2A2520; --ink2:#8D8375; --ink3:#BCB2A2;
-  --red:#F4402F; --red-deep:#DE3423; --red-edge:#C22F24; --red-soft:#FEEFEC; --red-line:#F8D8D2;
-  --teal:#00B389; --teal-deep:#00926E; --teal-edge:#007D5E; --teal-soft:#E9F7F1; --teal-line:#C6EBDD;
-  --amber:#D97A06; --amber-soft:#FDF0DC;
-  --yellow:#F7C948; --yellow-deep:#B98A12; --yellow-soft:#FBF3DE; --yellow-line:#F3E3B4;
-  --gold:#F0B100; --gold-dim:#EAE2CF; --gold-ink:#8A6400;
-  --plum:#6C68EE; --plum-soft:#F0EFFE; --plum-line:#DDDBFB;
-  --ok:#00926E; --no:#DE3423; --cream:#FAF5EA;
-  --hero-grad:linear-gradient(135deg,#FF5B45,#E8382B); --hero-fill:#FFD34D;
-  --hero-shadow:0 10px 24px rgba(232,56,43,.2),0 2px 6px rgba(232,56,43,.1);
-  --hero-btn-bg:#FFFFFF; --hero-btn-ink:#DE3423; --hero-btn-edge:rgba(0,0,0,.16);
-  --card-shadow:0 1px 2px rgba(93,66,34,.04),0 6px 16px rgba(93,66,34,.05);
-  --pop-shadow:0 18px 44px rgba(93,66,34,.18);
-  --tab-bg:rgba(253,250,242,.94);
+  --bg:#F3F5FA; --card:#FFFFFF; --card2:#EDF0F7; --line:#DCE2EF; --line2:#E4E9F3; --edge:#CFD7E8;
+  --ink:#0F1933; --ink2:#4E5A78; --ink3:#7D88A3; --cream:#EDF0F7;
+  --red:#1F3864; --red-deep:#1A2F55; --red-edge:#0F1E38; --red-soft:#E7ECF6; --red-line:#C3CEE5; --on-red:#FFFFFF;
+  --cta:#FFCB2B; --on-cta:#0F1933; --cta-edge:#D19900;
+  --teal:#1FA84A; --teal-deep:#17853A; --teal-edge:#116A2D; --teal-soft:#E5F6EA; --teal-line:#BDE5C8; --on-teal:#FFFFFF; --ok:#17853A;
+  --bad:#E5412F; --bad-ink:#C7321F; --bad-soft:#FDECE9; --bad-line:#F4C4BC; --no:#C7321F;
+  --xp-ink:#8A6400; --xp-soft:#FFF3CC; --xp-line:#F2DC8A;
+  --amber:#D9720A; --amber-soft:#FCEEDD;
+  --yellow:#FFCB2B; --yellow-deep:#A97C00; --yellow-soft:#FFF6D6; --yellow-line:#F2DC8A;
+  --gold:#F0B100; --gold-dim:#DDE2EE; --gold-ink:#8A6400;
+  --plum:#3D5BD9; --plum-soft:#E9EEFD; --plum-line:#C9D5F8; --on-plum:#FFFFFF;
+  --hero-grad:linear-gradient(145deg,#27437F 0%,#162A55 100%); --hero-ink:#FFFFFF; --hero-ink2:rgba(255,255,255,.82);
+  --hero-bar:rgba(255,255,255,.16); --hero-fill:#FFCB2B; --hero-border:transparent; --hero-shadow:0 10px 24px rgba(22,42,85,.22);
+  --hero-btn-bg:#FFCB2B; --hero-btn-ink:#0F1933; --hero-btn-edge:#C99400;
+  --card-shadow:none; --pop-shadow:0 18px 44px rgba(15,25,51,.18); --tab-bg:rgba(255,255,255,.95);
+  --glow-red:none; --glow-teal:none;
+  --bar-fill:#1F3864; --stamp:#1F3864; --on-stamp:#FFCB2B; --stamp-pre:#1F3864; --tab-on:#1F3864; --tab-on-bg:#E7ECF6; --score:#1F3864;
+  --fr-fire:#F4402F; --fr-gold:#F0B100;
 }
 html[data-theme=dark]{
-  --bg:#17120D; --card:#211B14; --card2:#2B231A; --line:#352C21; --line2:#2F271D; --edge:#0F0B07;
-  --ink:#F4EDE2; --ink2:rgba(244,237,226,.56); --ink3:rgba(244,237,226,.34);
-  --cream:#2B231A; --gold-dim:#3B342A;
-  --card-shadow:none; --pop-shadow:0 12px 34px rgba(0,0,0,.5);
-  --tab-bg:rgba(23,18,13,.92);
+  --bg:#0A1020; --card:#121B32; --card2:#1A2542; --line:#27345A; --line2:#1F2A4B; --edge:#050912;
+  --ink:#F2F5FF; --ink2:rgba(224,231,255,.76); --ink3:rgba(224,231,255,.54); --cream:#1A2542;
+  --red:#FFD23F; --red-deep:#FFE07A; --red-edge:#B58B00; --red-soft:rgba(255,210,63,.13); --red-line:rgba(255,210,63,.4); --on-red:#0A1020;
+  --cta:#FFD23F; --on-cta:#0A1020; --cta-edge:#B58B00;
+  --teal:#3CCB5A; --teal-deep:#74E08B; --teal-edge:#1D7A32; --teal-soft:rgba(60,203,90,.15); --teal-line:rgba(60,203,90,.45); --on-teal:#04200B; --ok:#74E08B;
+  --bad:#FF6B5C; --bad-ink:#FF9C91; --bad-soft:rgba(255,107,92,.15); --bad-line:rgba(255,107,92,.48); --no:#FF9C91;
+  --xp-ink:#FFE07A; --xp-soft:rgba(255,210,63,.13); --xp-line:rgba(255,210,63,.36);
+  --amber:#FFA552; --amber-soft:rgba(255,165,82,.16);
+  --yellow:#FFD23F; --yellow-deep:#FFE07A; --yellow-soft:rgba(255,210,63,.1); --yellow-line:rgba(255,210,63,.3);
+  --gold:#FFD23F; --gold-dim:#2B3760; --gold-ink:#FFE07A;
+  --plum:#8FA6FF; --plum-soft:rgba(143,166,255,.15); --plum-line:rgba(143,166,255,.36); --on-plum:#0A1020;
+  --hero-grad:linear-gradient(150deg,#243972 0%,#141F40 100%); --hero-ink:#FFFFFF; --hero-ink2:rgba(232,238,255,.8);
+  --hero-bar:rgba(255,255,255,.13); --hero-fill:#FFD23F; --hero-border:rgba(143,166,255,.3); --hero-shadow:none;
+  --hero-btn-bg:#FFD23F; --hero-btn-ink:#0A1020; --hero-btn-edge:#B58B00;
+  --card-shadow:none; --pop-shadow:0 12px 34px rgba(0,0,0,.55); --tab-bg:rgba(13,20,40,.95);
+  --glow-red:none; --glow-teal:none;
+  --bar-fill:#FFD23F; --stamp:#FFD23F; --on-stamp:#0A1020; --stamp-pre:#FFD23F; --tab-on:#FFD23F; --tab-on-bg:rgba(255,210,63,.15); --score:#FFD23F;
+  --fr-fire:#FF6B5C; --fr-gold:#FFC154;
 }
 body{background-image:none}
 html[data-theme=dark] body{background-image:none}
@@ -1100,54 +1113,56 @@ html[data-theme=dark] body{background-image:none}
 /* 카드 그림자 통일 */
 .wcard,.hcard,.lvrow,.li-card,.set-card,.pf-card,.msg,.stu,.acc,.tset,.msg-compose,.lg-card,.pickcard,.ex-row,.bl-head,.rec,.wrong-item,.bars,.starlists .sl,.exam-row,.hw-card,.as-form,.shop-row,.tri .tchip,.mode,.mode.wide,.auth-wrap{box-shadow:var(--card-shadow)}
 /* 버튼 — '꾹' 하드섀도는 주요 CTA에만 */
-.btn{border-radius:15px}
-.btn.primary{background:var(--red);border-color:transparent;box-shadow:0 4px 0 var(--red-edge)}
-.btn.primary:active{transform:translateY(3px);box-shadow:0 1px 0 var(--red-edge)}
-html[data-theme=dark] .btn.primary{background:var(--red);box-shadow:0 4px 0 var(--red-edge)}
-.btn.know{background:var(--teal);border-color:transparent;box-shadow:0 4px 0 var(--teal-edge)}
+.btn{border-radius:14px}
+.btn.primary{background:var(--cta);color:var(--on-cta);border-color:transparent;box-shadow:0 4px 0 var(--cta-edge)}
+.btn.primary:active{transform:translateY(3px);box-shadow:0 1px 0 var(--cta-edge)}
+html[data-theme=dark] .btn.primary{background:var(--cta);box-shadow:0 4px 0 var(--cta-edge)}
+html[data-theme=dark] .btn.primary:active{box-shadow:0 1px 0 var(--cta-edge)}
+.btn.know{background:var(--teal);color:var(--on-teal);border-color:transparent;box-shadow:0 4px 0 var(--teal-edge)}
 .btn.know:active{transform:translateY(3px);box-shadow:0 1px 0 var(--teal-edge)}
 html[data-theme=dark] .btn.know{background:var(--teal);box-shadow:0 4px 0 var(--teal-edge)}
+html[data-theme=dark] .btn.know:active{box-shadow:0 1px 0 var(--teal-edge)}
 .btn.ghost{box-shadow:var(--card-shadow)}
-.btn.ghost:active{transform:scale(.97);box-shadow:0 1px 2px rgba(93,66,34,.06)}
-.btn.dunno{box-shadow:0 4px 0 var(--red-line)}
-.btn.dunno:active{transform:translateY(3px);box-shadow:0 1px 0 var(--red-line)}
+.btn.ghost:active{transform:scale(.97);box-shadow:none}
+.btn.dunno{background:var(--card);border-color:var(--bad-line);color:var(--bad-ink);box-shadow:0 4px 0 var(--bad-line)}
+.btn.dunno:active{transform:translateY(3px);box-shadow:0 1px 0 var(--bad-line)}
 .btn.soft:active{transform:scale(.97)}
-.hero .h-cta{border-radius:15px;box-shadow:0 4px 0 var(--hero-btn-edge)}
+.hero .h-cta{border-radius:14px;box-shadow:0 4px 0 var(--hero-btn-edge)}
 .hero .h-cta:active{transform:translateY(3px);box-shadow:0 1px 0 var(--hero-btn-edge)}
-html[data-theme=dark] .hero .h-cta{box-shadow:0 4px 0 rgba(0,0,0,.35)}
+html[data-theme=dark] .hero .h-cta{box-shadow:0 4px 0 var(--hero-btn-edge)}
+html[data-theme=dark] .hero .h-cta:active{box-shadow:0 1px 0 var(--hero-btn-edge)}
 @media(hover:hover){.btn.primary:hover{filter:brightness(1.04)}}
 /* 모드 카드: 흰 카드 + 컬러 아이콘 칩 */
 .mode,.mode.c-red,.mode.c-teal,.mode.c-yellow,.mode.c-plum{background:var(--card);border-color:var(--line)}
 .mode{border-radius:20px}
-.mode.c-red{color:var(--red)} .mode.c-teal{color:var(--teal-deep)} .mode.c-yellow{color:var(--amber)} .mode.c-plum{color:var(--plum)}
+.mode.c-red,.mode.c-teal,.mode.c-yellow,.mode.c-plum{color:var(--red)}
 .mode>svg{width:40px;height:40px;border-radius:13px;padding:9px;background:color-mix(in oklab,currentColor 12%,transparent);box-shadow:none}
 .mode.wide .wic{border-radius:13px}
 /* 탭바 */
-.tabbar{border-radius:26px;padding:8px;box-shadow:0 2px 6px rgba(93,66,34,.05),0 16px 40px rgba(93,66,34,.13)}
+.tabbar{border-radius:26px;padding:8px;box-shadow:0 2px 6px rgba(15,25,51,.05),0 16px 40px rgba(15,25,51,.13)}
 html[data-theme=dark] .tabbar{box-shadow:0 16px 40px rgba(0,0,0,.5)}
-.tab.on .ticon{background:var(--red-soft);color:var(--red-deep);transform:none;box-shadow:none;animation:tabpop2 .3s cubic-bezier(.2,.8,.3,1.3)}
-html[data-theme=dark] .tab.on .ticon{background:var(--red-soft);color:var(--red);box-shadow:none}
+.tab.on .ticon{background:var(--tab-on-bg);color:var(--tab-on);transform:none;box-shadow:none;animation:tabpop2 .3s cubic-bezier(.2,.8,.3,1.3)}
+html[data-theme=dark] .tab.on .ticon{box-shadow:none}
 .tab.on::after{content:none}
 @keyframes tabpop2{0%{transform:scale(.78)}60%{transform:scale(1.1)}100%{transform:scale(1)}}
 @media (prefers-reduced-motion:reduce){.tab.on .ticon{animation:none}}
 /* 라디우스 스케일 12·16·20·24 */
-.hero{border-radius:24px;box-shadow:var(--hero-shadow)}
+.hero{border-radius:20px;box-shadow:var(--hero-shadow)}
 html[data-theme=dark] .hero{box-shadow:none}
-.lvhero{border-radius:24px}
+.lvhero{border-radius:18px}
 .ovl .card{border-radius:24px}
-.q-card{border-radius:20px;box-shadow:0 1px 2px rgba(93,66,34,.04),0 8px 20px rgba(93,66,34,.06)}
-.face{border-radius:26px;box-shadow:0 2px 4px rgba(93,66,34,.05),0 16px 36px rgba(93,66,34,.09)}
-html[data-theme=dark] .q-card,html[data-theme=dark] .face{box-shadow:none}
-.pickcard{border-radius:20px}
-.hcard,.exam-row,.hw-card,.li-card,.lvrow,.li-grp-h,.ex-row{border-radius:16px}
+.q-card{border-radius:16px;box-shadow:none}
+.face{border-radius:22px;box-shadow:none}
+.pickcard{border-radius:16px}
+.hcard,.exam-row,.hw-card,.li-card,.lvrow,.li-grp-h,.ex-row,.lg-card,.set-card,.pf-card,.wcard,.as-form,.mode.wide{border-radius:16px}
 .li-grp.open .li-grp-h{border-bottom-left-radius:0;border-bottom-right-radius:0}
 .li-grp-body{border-radius:0 0 16px 16px}
 .opt{border-radius:14px}
 .qt{border-radius:14px}
 /* 퀴즈 보기 번호 칩 */
-.opt .cn{width:25px;height:25px;border-radius:99px;background:var(--card2);color:var(--ink3);display:inline-flex;align-items:center;justify-content:center;font-size:12.5px;line-height:1;font-weight:900}
-.opt.reveal-right .cn{background:var(--teal);color:#fff}
-.opt.picked-wrong .cn{background:var(--no);color:#fff}
+.opt .cn{width:25px;height:25px;border-radius:99px;background:var(--card2);color:var(--ink2);display:inline-flex;align-items:center;justify-content:center;font-size:12.5px;line-height:1;font-weight:900}
+.opt.reveal-right .cn{background:var(--teal);color:var(--on-teal)}
+.opt.picked-wrong .cn{background:var(--bad);color:#fff}
 /* 진행바 */
 .pbar{height:12px;box-shadow:none}
 .hero .h-bar{height:12px}
@@ -1160,8 +1175,7 @@ html[data-theme=dark] .q-card,html[data-theme=dark] .face{box-shadow:none}
 #noticebar{border-radius:16px}
 #noticebar::before{content:'공지';display:inline-block;font-size:10.5px;font-weight:900;letter-spacing:.06em;background:rgba(255,255,255,.16);border-radius:99px;padding:1.5px 9px;margin-right:9px;opacity:1;vertical-align:1px}
 /* 스탬프 '꾹' 공용 */
-.kkuk{display:inline-block;font-size:.82em;line-height:1.15;padding:.04em .2em .1em;margin:0 .08em 0 .12em;border-radius:.24em;background:linear-gradient(180deg,var(--red),var(--red-deep));color:#fff;font-weight:900;font-style:normal;transform:rotate(4deg);box-shadow:0 .18em .5em rgba(224,58,46,.32),inset 0 1px 0 rgba(255,255,255,.25);vertical-align:.03em}
-html[data-theme=dark] .kkuk{background:var(--red);color:var(--on-red);box-shadow:0 0 14px rgba(255,107,92,.35)}
+.kkuk{display:inline-block;font-size:.82em;line-height:1.15;padding:.04em .2em .1em;margin:0 .08em 0 .12em;border-radius:.24em;background:var(--stamp);color:var(--on-stamp);font-weight:900;font-style:normal;transform:rotate(4deg);vertical-align:.03em}
 /* 마이크로 인터랙션 */
 .scr.on .modes .mode{animation:fadeUp .34s ease backwards}
 .scr.on .modes .mode:nth-child(2){animation-delay:.04s}
@@ -1181,45 +1195,31 @@ html[data-theme=dark] .kkuk{background:var(--red);color:var(--on-red);box-shadow
 /* 칩 */
 .pillchip{box-shadow:none}
 .pillchip.streak{background:var(--amber-soft);color:var(--amber)}
-.pillchip.xp{background:var(--teal-soft);color:var(--teal-deep)}
+.pillchip.xp{background:var(--xp-soft);color:var(--xp-ink)}
 /* 기타 정리 */
 .auth-wrap{border-radius:24px}
 .hd .logo{font-size:21px}
 .sec-h::after{height:1px}
 .rv-h .rv-info-btn,.rv-nwrap .rv-info-btn{border-width:1px}
-.lvrow .lvn{box-shadow:0 3px 8px rgba(108,104,238,.3)}
-.pf-card .pfa{box-shadow:0 3px 8px rgba(224,58,46,.14)}
-/* ── XP 상점 접기 (2026.07.27-56) — 아레나를 열면 리그가 먼저 보이도록, 상점은 눌러서 편다 ── */
-.shop-sec{margin-top:20px}
-.shop-h{display:flex;flex-direction:column;align-items:stretch;gap:5px;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:11px 14px 12px;cursor:pointer;box-shadow:var(--card-shadow);transition:transform .12s,border-color .15s,background .15s}
-.shop-h:active{transform:scale(.985)}
-.shop-h .shx-top{display:flex;align-items:center;gap:9px}
-.shop-h .shx-e{flex:0 0 auto;font-size:22px;line-height:1}
-.shop-h .shx-ttl{flex:1;min-width:0;display:flex;align-items:center;gap:6px;font-size:14.5px;font-weight:900;line-height:1.2}
-.shop-h .shx-sub{display:block;font-size:11.5px;font-weight:800;color:var(--ink2);line-height:1.35;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.shop-h .shx-n{display:inline-flex;align-items:center;justify-content:center;min-width:17px;height:17px;padding:0 5px;border-radius:99px;background:var(--red);color:#fff;font-size:10.5px;font-weight:900;line-height:1;flex:0 0 auto}
-.shop-h .shx-p{flex:0 0 auto;font-size:12.5px;font-weight:900;color:var(--teal-deep);background:var(--teal-soft);border:1px solid var(--teal-line);border-radius:99px;padding:4px 10px;white-space:nowrap}
-.shop-h .shx-c{flex:0 0 auto;font-style:normal;font-size:12px;font-weight:900;color:var(--ink3);transition:transform .18s}
-.shop-sec.hot:not(.open) .shop-h{border-color:var(--gold);background:var(--yellow-soft)}
-.shop-sec.open .shop-h{border-bottom-left-radius:0;border-bottom-right-radius:0}
-.shop-sec.open .shop-h .shx-c{transform:rotate(180deg)}
-.shop-sec.open .shop-h .shx-n{display:none}
-.shop-wrap{display:none;border:1px solid var(--line);border-top:none;border-radius:0 0 16px 16px;padding:11px 11px 12px;background:var(--card2)}
-.shop-sec.open .shop-wrap{display:block}
-.shop-note{font-size:11.5px;font-weight:800;color:var(--ink2);line-height:1.5;margin:0 2px 10px}
-@keyframes shxpop{0%,100%{transform:scale(1)}50%{transform:scale(1.16)}}
-.shop-sec.hot:not(.open) .shx-n{animation:shxpop 1.9s ease-in-out infinite}
-@media (prefers-reduced-motion:reduce){.shop-sec .shx-n{animation:none}}
+.lvrow .lvn{background:var(--plum);box-shadow:none}
+.pf-card .pfa{background:var(--card2);border-color:var(--line)}
+.pf-card .pfa:not([class*="fr-"]){box-shadow:none}   /* 산 테두리(fr-*)의 그림자는 남긴다 */
+/* ── XP 상점 (-81) — 아레나 「상점」 탭 안에 펼쳐서 보인다. 살 수 있는 개수는 탭 이름 옆 숫자가 알린다 ── */
+.shop-sec{margin-top:12px}
+.shop-top{display:flex;align-items:center;gap:9px;margin:0 2px 8px}
+.shop-wal{flex:0 0 auto;font-size:12.5px;font-weight:900;color:var(--xp-ink);background:var(--xp-soft);border:1px solid var(--xp-line);border-radius:99px;padding:4px 10px;white-space:nowrap}
+.shop-sub{flex:1;min-width:0;font-size:12px;font-weight:800;color:var(--ink2);line-height:1.35;word-break:keep-all}
+.shop-note{font-size:11.5px;font-weight:700;color:var(--ink2);line-height:1.5;margin:0 2px 10px}
 /* -80 — 오늘 학습 · 세트 · 메모리 락 다시 시작 줄 */
 .hero .h-steps{display:flex;align-items:center;flex-wrap:wrap;gap:5px 6px;margin-top:12px}
-.hero .h-steps .st{padding:5px 10px;border-radius:99px;background:var(--hero-bar);color:var(--hero-ink);font-size:12px;font-weight:800;white-space:nowrap}
+.hero .h-steps .st{padding:5px 10px;border-radius:99px;background:var(--hero-bar);color:var(--hero-ink);font-size:12.5px;font-weight:800;white-space:nowrap}
 .hero .h-steps .st.off{opacity:.5}
 .hero .h-steps .ar{color:var(--hero-ink2);font-size:12px;font-weight:900}
 .td-strip{display:none;align-items:center;flex-wrap:wrap;gap:5px 6px;margin:0 0 10px;font-size:12px;font-weight:800;color:var(--ink2)}
 .td-strip.on{display:flex}
 .td-strip .st{padding:4px 10px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);white-space:nowrap}
 .td-strip .st.cur{background:var(--red-soft);border-color:var(--red-line);color:var(--red-deep)}
-.td-strip .st.ok{opacity:.65}
+.td-strip .st.ok{opacity:.85}
 .td-strip .ar{opacity:.6}
 .rv-re{font-size:12px;font-weight:700;color:var(--ink2);line-height:1.5;padding:8px 0 2px;border-top:1.5px dashed var(--line,#EAE3D6);word-break:keep-all}
 /* 새 기능 안내 — 설명 글 안의 굵은 말이 제목처럼 한 줄을 통째로 차지하지 않게 한다 */
@@ -1228,10 +1228,145 @@ html[data-theme=dark] .kkuk{background:var(--red);color:var(--on-red);box-shadow
 .wn-row span,.result-big p.kp,#set-pick .desc{word-break:keep-all}
 /* 알림 글 — 낱말 가운데서 줄이 바뀌지 않게 한다(「1 / 일차」처럼 끊기던 것) */
 #toast{word-break:keep-all;overflow-wrap:break-word}
+/* ═══════ -81 — 후보 A 「진남 밤 × 노랑 단추」 (개정 3단계) ═══════
+   색 값과 색마다 맡은 일은 위 V6 변수 블록에 있다. 여기는 앞 층 규칙을 그 역할에 맞게 덮는 곳이다.
+   모양 — 그림자 없는 납작한 카드 · 가는 테두리 · 카드 16 · 단추와 보기 14 */
+/* 1. 단추 */
+.hw-go{background:var(--cta);color:var(--on-cta)}
+.fc-btns .btn{border-radius:14px}
+.top .back,.auth-tabs button,.listrow .mng{box-shadow:none}
+/* 상점 값 단추 서른 개가 모두 큰 단추 색이면 화면이 시끄럽다 — 값은 금색 글자 알약으로 */
+.shop-row .btn.primary,html[data-theme=dark] .shop-row .btn.primary{background:var(--xp-soft);color:var(--xp-ink);border:1.5px solid var(--xp-line);box-shadow:none;font-weight:900}
+.shop-row .btn.primary:active,html[data-theme=dark] .shop-row .btn.primary:active{box-shadow:none;transform:scale(.96)}
+.shop-row .btn.primary[disabled]{background:var(--card2);color:var(--ink3);border-color:var(--line)}
+/* 2. 오답 · 밀린 것 · 지우기 = 코랄 */
+.opt.picked-wrong{border-color:var(--bad);background:var(--bad-soft);color:var(--bad-ink)}
+.sp-diff i.sub,.sp-diff i.ins{color:var(--bad-ink)}
+.sp-diff i.ins{border-bottom-color:var(--bad)}
+.wrong-item .cnt{color:var(--bad-ink);background:var(--bad-soft)}
+.exam-row.hot{border-color:var(--bad);background:var(--bad-soft)}
+.exam-row.hot .ex-dd{color:var(--bad-ink)}
+.hw-dday{color:var(--bad-ink)}
+.hwt-res{border-color:var(--bad-line);background:var(--bad-soft);color:var(--bad-ink)}
+.li-act .del,.acc .blk.on,.rolebadge.blk{color:var(--bad-ink);background:var(--bad-soft)}
+.acc .del-user{border-color:var(--bad-line);color:var(--bad-ink)}
+.msgbadge,.badge,.unread-dot{background:var(--bad);color:#fff}
+/* 3. 정답 · 끝낸 것 = 잎 초록 */
+.qt-foot.ok,.sp-diff i.eq{color:var(--teal-deep)}
+/* 4. 정답 · 오답이 아닌 곳에서 초록 · 코랄을 걷는다 */
+.result-big .xpline{background:var(--xp-soft);color:var(--xp-ink);border-color:var(--xp-line);box-shadow:none}
+#xp-float{color:var(--xp-ink)}
+.q-kind{color:var(--ink2);background:var(--card2);border-color:var(--line)}
+.qt.sel{border-color:var(--red);background:var(--red-soft)}
+.qt.sel b,.qt.sel::after{color:var(--red-deep)}
+.lg-gap{color:var(--red-deep);background:var(--red-soft)}
+.rolebadge.teacher{background:var(--plum-soft);color:var(--plum)}
+.dirchip{background:var(--red-soft);color:var(--red-deep)}
+.exam-row{border-color:var(--red-line)}
+.exam-row .ex-dd,.ev-row .go{color:var(--red-deep)}
+.f-label.syn{color:var(--plum)}
+.f-label.ant{color:var(--amber)}
+.lg-more,.vertag,.devcredit,.tchips .hint,.grp .ga{color:var(--ink3)}
+.wr-card{background:var(--hero-grad);border:1px solid var(--hero-border);color:var(--hero-ink)}
+.wr-h span,.wr-grid span,.wr-zero{color:var(--hero-ink2)}
+.wr-rank{background:rgba(255,210,63,.16)}
+.wr-rank b{color:var(--hero-fill)}
+.mode.wide .wic,.set-row .sic{background:var(--card2);color:var(--red)}
+/* 5. 대표색이 띠 · 도장 · 탭 · 점수에 쓰이는 곳 */
+.pbar i{background:var(--bar-fill);box-shadow:none}
+.hero .h-bar i{box-shadow:none}
+.bars .bar i{background:var(--bar-fill)}
+.hd .logo em,.brand .logo em{background:var(--stamp);color:var(--on-stamp);box-shadow:none}
+.hd .logo .pre,.brand .logo .pre{color:var(--stamp-pre)}
+.tab.on{color:var(--tab-on)}
+.result-big .sc em{color:var(--score)}
+.rec .rs{color:var(--ink)}
+/* 6. 읽기 — 옅던 글씨를 올린다 */
+.face.front .tip{color:var(--ink2);animation:none}
+.sec-h{margin-top:16px;font-size:14px;font-weight:900;letter-spacing:.02em;color:var(--ink)}
+.sec-h::after{display:none}
+.pk-hint,.opt-row .od{opacity:1}
+.bdg{opacity:1}
+.bdg:not(.on) span{opacity:.4;filter:grayscale(1)}
+.bdg:not(.on) b{color:var(--ink2)}
+.rv-h span,.rv-row .rv-info span,.rv-next,.rv-soon,.qt-foot{font-weight:700}
+/* 7. 채우기 — 탭이 없는 화면의 아래 여백을 줄이고, 퀴즈 문제 칸이 남는 높이를 채운다 */
+.app.notab{padding-bottom:calc(18px + env(safe-area-inset-bottom))}
+#qz-play{flex-direction:column;min-height:calc(100dvh - 168px)}
+#qz-play .q-card{flex:1 1 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:132px}
+#qz-play .q-foot{min-height:58px}
+.q-prompt{font-size:29px;font-weight:900;letter-spacing:-.03em}
+.q-prompt.small{font-size:21px}
+.opt{box-shadow:none;font-size:16px;font-weight:800}
+.result-big{padding-top:7vh}
+.result-big .sc{font-size:64px;font-weight:900;line-height:1.1}
+.result-big p{font-size:15px;font-weight:700;margin-top:8px;text-wrap:balance;word-break:keep-all}
+.result-big .xpline{font-size:15px;padding:7px 16px;margin-top:14px}
+.rv-row .rv-info span b{white-space:nowrap}
+/* 8. 홈 — 오늘 학습 바로 아래에 「골라서 공부하기」 네 칸 */
+.greet{margin-top:12px}
+.hero{margin-top:10px}
+.hero::before{display:none}
+.hero .h-sub{font-size:12px;letter-spacing:.06em}
+.hero .h-head{font-size:30px;font-weight:900;line-height:1.22;letter-spacing:-.03em;word-break:keep-all}
+.hero .h-meta{font-size:12px}
+.hero .h-cta{font-size:17px;padding:16px}
+.goalpen{background:rgba(255,255,255,.16)}
+.pickcard{padding:11px 13px 12px;margin-top:10px}
+.pickcard .listrow{margin-top:7px}
+.modes.pick4{grid-template-columns:repeat(4,1fr);gap:8px;margin-top:9px}
+.modes.pick4 .mode{display:flex;flex-direction:column;align-items:center;gap:7px;padding:12px 2px 10px;border-radius:14px;text-align:center}
+.scr.on .modes.pick4 .mode{animation:none}
+.modes.pick4 .mode>svg{width:38px;height:38px;padding:8px;border-radius:12px;background:var(--card2)}
+.modes.pick4 .mode b{margin-top:0;font-size:12.5px;font-weight:800;letter-spacing:-.04em;white-space:nowrap}
+.modes.pick4 .mode span.d{display:none}
+.modes.pick4 .mode .badge{top:5px;right:5px;min-width:18px;padding:1px 6px}
+.modes.pick4 #m-maketest{grid-column:span 2;flex-direction:row;justify-content:center;gap:10px}
+.opt-row{margin-top:8px;border-style:solid;border-color:var(--line);background:var(--card)}
+.hcard{margin:10px 0 0}
+.rv-h,.qt-h{font-size:16px}
+.lvrow{margin-top:10px}
+/* 9. 학습 화면 */
+.face.front .gchip{background:var(--card2);border-color:var(--line);color:var(--ink2)}
+.sp-in{border-radius:14px}
+.sp-in:focus,.search:focus,.fld input:focus,.fld select:focus,.fld textarea:focus{border-color:var(--red);box-shadow:0 0 0 3px var(--red-soft)}
+/* 10. 아레나 — 레벨 칸 · 다섯 탭(리그 · 성장 · 전당 · 내 기록 · 상점) */
+.lvhero{background:var(--card);border:1px solid var(--line);color:var(--ink);box-shadow:none;padding:15px 16px}
+.lvhero::before{display:none}
+.lvhero-top{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:0 13px;align-items:center}
+.lvhero .bignum{grid-row:1 / span 2;width:52px;height:52px;border-radius:15px;background:var(--red-soft);border:1.5px solid var(--red-line);color:var(--red-deep);font-weight:900;animation:none}
+.lvhero .lvl-title{font-size:20px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lvhero .nextxp{grid-column:2 / 4;margin-top:1px;text-align:left;font-size:12px;word-break:keep-all}
+.lvhero .nextxp b{display:inline;margin-left:5px;font-size:13px}
+.lvhero #btn-lvguide{white-space:nowrap}
+.lvhero .lbar{background:var(--line2)}
+.lvhero .lbar i{background:var(--bar-fill)}
+.ar-seg{display:flex;margin-top:12px;padding:4px;background:var(--card2);border:1px solid var(--line);border-radius:14px}
+.ar-segb{flex:1;display:flex;align-items:center;justify-content:center;gap:4px;padding:10px 0;border-radius:10px;font-size:13.5px;font-weight:900;color:var(--ink2);white-space:nowrap}
+.ar-segb.on{background:var(--cta);color:var(--on-cta)}
+.ar-segb .ar-n{display:inline-flex;align-items:center;justify-content:center;min-width:17px;height:17px;padding:0 5px;border-radius:99px;background:var(--xp-soft);border:1px solid var(--xp-line);color:var(--xp-ink);font-style:normal;font-size:10.5px;font-weight:900;line-height:1}
+.ar-segb.on .ar-n{display:none}
+.ar-pane{display:none}
+.ar-pane.on{display:block}
+.ar-pane>.stat-h:first-child,.ar-pane>#growth-sec:first-child>.stat-h{margin-top:14px}
+.tri .tchip b{font-size:24px;font-weight:900}
+.stat-h{margin-top:18px;font-size:15px}
+.lgt{border-width:1px;border-radius:11px}
+.lgt.on{background:var(--red-soft);border-color:var(--red);color:var(--red-deep)}
+.lg-row + .lg-row{border-top:1px solid var(--line2)}
+.lg-row .wxp{font-size:13.5px;color:var(--ink)}
+.lg-row .who .nk{font-size:14.5px}
+.lg-row .who .sg{font-size:11.5px}
+.set-row + .set-row{border-top:1px solid var(--line2)}
+/* 11. 창 안 단추 줄 — 단추 글이 낱말 가운데에서 끊기지 않게(닉네임 다시 뽑기 창은 확정 단추를 아랫줄 가득 · 발음 도움 창은 여는 단추를 넓게) */
+.ovl .card .row .btn{word-break:keep-all}
+#nick-modal .row{flex-wrap:wrap}
+#nick-modal #nk-confirm{flex:1 1 100%}
+#tts-help .row .btn.primary{flex:1.7}
 </style>
 </head>
 <body>
-<div class="app">
+<div class="app notab">
 
   <div class="top hidden" id="topbar">
     <button class="back" id="btn-back" aria-label="뒤로"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"></path></svg></button>
@@ -1304,18 +1439,8 @@ html[data-theme=dark] .kkuk{background:var(--red);color:var(--on-red);box-shadow
     </div>
     <div id="exam-card" style="display:none"></div>
     <div id="hw-card" style="display:none"></div>
-    <div id="rev-card" class="hcard" style="display:none"></div>
-    <div id="quest-card" class="hcard" style="display:none"></div>
-    <div class="lvrow" id="lvrow">
-      <div class="lvn" id="lv-num">1</div>
-      <div class="lvi">
-        <div class="lvt" id="lv-title">LV.1 새싹</div>
-        <div class="lvb"><i id="lv-bar" style="width:0%"></i></div>
-      </div>
-      <div class="lvm" id="lv-meta">0/60</div>
-    </div>
     <div class="sec-h">골라서 공부하기</div>
-    <div class="modes" style="margin-top:9px">
+    <div class="modes pick4">
       <button class="mode c-red" id="m-flash">
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5.5" width="12" height="15" rx="2.5"></rect><path d="M8.5 3.5H18a2.5 2.5 0 0 1 2.5 2.5v11.5"></path></svg>
         <b>플래시카드</b><span class="d">카드 넘기며 암기</span>
@@ -1351,23 +1476,33 @@ html[data-theme=dark] .kkuk{background:var(--red);color:var(--on-red);box-shadow
       <span class="od">모든 단어장 보기</span>
       <span class="oc">›</span>
     </button>
+    <div id="rev-card" class="hcard" style="display:none"></div>
+    <div id="quest-card" class="hcard" style="display:none"></div>
+    <div class="lvrow" id="lvrow">
+      <div class="lvn" id="lv-num">1</div>
+      <div class="lvi">
+        <div class="lvt" id="lv-title">LV.1 새싹</div>
+        <div class="lvb"><i id="lv-bar" style="width:0%"></i></div>
+      </div>
+      <div class="lvm" id="lv-meta">0/60</div>
+    </div>
     <div id="staff-zone" style="display:none">
       <div class="sec-h">선생님 도구</div>
       <div class="modes" style="margin-top:9px">
         <button class="mode wide" id="m-dash">
-          <span class="wic" style="background:var(--teal-soft);color:var(--teal-deep)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20v-7M12 20V6M19 20v-10"></path></svg></span>
+          <span class="wic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20v-7M12 20V6M19 20v-10"></path></svg></span>
           <div><b>학생 학습 현황</b><span class="d">학생별 학습량·정답률·오답 한눈에</span></div>
         </button>
         <button class="mode wide" id="m-test">
-          <span class="wic" style="background:var(--plum-soft);color:var(--plum)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8V3h10v5"></path><rect x="4" y="8" width="16" height="8" rx="2"></rect><path d="M7 13h10v8H7z"></path></svg></span>
+          <span class="wic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8V3h10v5"></path><rect x="4" y="8" width="16" height="8" rx="2"></rect><path d="M7 13h10v8H7z"></path></svg></span>
           <div><b>단어 시험지 출력</b><span class="d">유형·범위 골라서 인쇄 / PDF 저장</span></div>
         </button>
         <button class="mode wide" id="m-assign">
-          <span class="wic" style="background:var(--yellow-soft);color:var(--yellow-deep)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4h2a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><rect x="9" y="2.5" width="6" height="3.5" rx="1.2"></rect><path d="M9 12h6M9 16h4"></path></svg></span>
+          <span class="wic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4h2a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><rect x="9" y="2.5" width="6" height="3.5" rx="1.2"></rect><path d="M9 12h6M9 16h4"></path></svg></span>
           <div><b>과제 내기</b><span class="d">단어장·모드·정답률·마감 지정, 완료 현황 확인</span></div>
         </button>
         <button class="mode wide" id="m-admin" style="display:none">
-          <span class="wic" style="background:var(--red-soft);color:var(--red)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6l-7-3Z"></path></svg></span>
+          <span class="wic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6l-7-3Z"></path></svg></span>
           <div><b>계정 관리</b><span class="d">역할 지정·차단·가입 코드 변경</span></div>
         </button>
       </div>
@@ -1539,32 +1674,32 @@ html[data-theme=dark] .kkuk{background:var(--red);color:var(--on-red);box-shadow
     <div class="vertag" id="ver-tag2"></div>
     <div class="set-card">
       <div class="set-row">
-        <span class="sic" style="background:var(--yellow-soft);color:var(--yellow-deep)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg></span>
+        <span class="sic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg></span>
         <span class="lbl">라이트 모드<small>밝은 화면이 좋으면 켜 주세요</small></span>
         <button class="sw" id="theme-tog" aria-label="라이트 모드"></button>
       </div>
       <div class="set-row">
-        <span class="sic" style="background:var(--amber-soft);color:var(--amber)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16v-5a6 6 0 1 1 12 0v5l1.5 2.5H4.5L6 16Z"></path><path d="M10 21h4"></path></svg></span>
+        <span class="sic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16v-5a6 6 0 1 1 12 0v5l1.5 2.5H4.5L6 16Z"></path><path d="M10 21h4"></path></svg></span>
         <span class="lbl">효과음·진동<small>정답·오답 피드백</small></span>
         <button class="sw" id="fx-tog" aria-label="효과음"></button>
       </div>
       <div class="set-row" id="row-install" style="display:none">
-        <span class="sic" style="background:var(--yellow-soft);color:var(--yellow-deep)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="3" width="12" height="18" rx="2.5"></rect><path d="M11 17.5h2"></path></svg></span>
+        <span class="sic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="3" width="12" height="18" rx="2.5"></rect><path d="M11 17.5h2"></path></svg></span>
         <span class="lbl">홈 화면에 설치<small>앱처럼 바로 열어요 · 알림의 첫걸음</small></span>
         <button class="act" id="btn-install">설치</button>
       </div>
       <div class="set-row" id="row-push" style="display:none">
-        <span class="sic" style="background:var(--teal-soft);color:var(--teal-deep)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 9.5a6 6 0 1 0-12 0c0 4.6-2 5.9-2 5.9h16s-2-1.3-2-5.9"></path><path d="M10.4 19a1.9 1.9 0 0 0 3.2 0"></path></svg></span>
+        <span class="sic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 9.5a6 6 0 1 0-12 0c0 4.6-2 5.9-2 5.9h16s-2-1.3-2-5.9"></path><path d="M10.4 19a1.9 1.9 0 0 0 3.2 0"></path></svg></span>
         <span class="lbl">복습 알림<small>저녁에 오늘 복습할 게 있는지 알려줘요</small></span>
         <button class="sw" id="push-tog" aria-label="복습 알림"></button>
       </div>
       <div class="set-row">
-        <span class="sic" style="background:var(--teal-soft);color:var(--teal-deep)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.6-6.4M21 3v6h-6"></path></svg></span>
+        <span class="sic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.6-6.4M21 3v6h-6"></path></svg></span>
         <span class="lbl">동기화<small>기록을 서버와 맞춰요</small></span>
         <button class="act" id="btn-sync">지금 동기화</button>
       </div>
       <div class="set-row">
-        <span class="sic" style="background:var(--red-soft);color:var(--red)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"></path></svg></span>
+        <span class="sic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"></path></svg></span>
         <span class="lbl">로그아웃<small>기록은 서버에 안전하게 남아요</small></span>
         <button class="act" id="btn-logout">로그아웃</button>
       </div>
@@ -1822,7 +1957,7 @@ html[data-theme=dark] .kkuk{background:var(--red);color:var(--on-red);box-shadow
 <div class="ovl" id="nick-modal">
   <div class="card">
     <h3>랭킹에서 쓸 닉네임 뽑기</h3>
-    <div class="desc" id="nk-desc">실명 대신 이 닉네임이 랭킹에 표시돼요.<br>마음에 들 때까지 다시 뽑을 수 있어요.<br><b style="color:var(--red)">한 번 확정하면 바꿀 수 없어요!</b></div>
+    <div class="desc" id="nk-desc">실명 대신 이 닉네임이 랭킹에 표시돼요.<br>마음에 들 때까지 다시 뽑을 수 있어요.<br><b style="color:var(--bad-ink)">한 번 확정하면 바꿀 수 없어요!</b></div>
     <div class="nickbox"><div class="nka" id="nk-avatar">🦊</div><div class="nkn" id="nk-name">…</div></div>
     <div class="row" style="margin-top:14px">
       <button class="btn ghost" id="nk-cancel" style="display:none">그만두기</button>
@@ -3169,7 +3304,7 @@ $('btn-qz-start').addEventListener('click', ()=>{
   sessStart('quiz', DB.activeListId);
   $('qz-setup').style.display='none';
   $('qz-done').style.display='none';
-  $('qz-play').style.display='block';
+  $('qz-play').style.display='flex';
   renderQ();
 });
 function renderQ(){
@@ -3495,7 +3630,7 @@ function renderWrong(){
     + '<div class="note" style="margin-bottom:12px">틀린 횟수가 많은 단어부터 보여드려요. <b>퀴즈·스펠링·뜻 쓰기에서 맞히면</b> 확실히 탈출하고 +20 XP, 카드의 "이제 안다"는 +1 XP예요.</div>'
     + items.slice().sort((a,b)=>b.cnt-a.cnt).map(x=>'<div class="wrong-item"><span class="wi-w">'+esc(x.w.word)+'</span><span class="wi-m">'+esc(x.w.meaning)+(wrScope==='all' && x.w._lname?'<small class="wi-l">'+esc(x.w._lname)+'</small>':'')+'</span><span class="cnt">'+x.cnt+'회</span><button class="spk sm" data-say="'+esc(x.w.word)+'">🔊</button></div>').join('')
     + '<div class="row" style="margin-top:14px"><button class="btn ghost" id="wr-flash">카드로 복습</button><button class="btn primary" id="wr-spell">스펠링으로 탈출</button></div>'
-    + '<button class="btn ghost block" id="wr-clear" style="margin-top:10px;color:var(--red-deep)">'+(wrScope==='all'?'모든 단어장 오답 전부 지우기':'이 단어장 오답 전부 지우기')+'</button>';
+    + '<button class="btn ghost block" id="wr-clear" style="margin-top:10px;color:var(--bad-ink)">'+(wrScope==='all'?'모든 단어장 오답 전부 지우기':'이 단어장 오답 전부 지우기')+'</button>';
   const srcWords = ()=> (wrScope==='all' ? wrongWordsAll() : wrongWords()).map(x=>x.w);
   $('wr-flash').addEventListener('click', ()=>{ startFlash(srcWords(), true); go('scr-flash'); });
   $('wr-spell').addEventListener('click', ()=>{ startSpell(srcWords(), false, true); go('scr-spell'); });
@@ -4371,7 +4506,7 @@ function drawDash(){
     const last = a.last_at ? new Date(a.last_at) : null;
     return '<div class="stu" data-id="'+p.id+'"><div class="stu-h"><b>'+esc(p.name)
       +(p.class_name?' <span class="rolebadge">'+esc(p.class_name)+'</span>':'')
-      +(p.blocked?' <span class="rolebadge admin">차단</span>':'')+'</b>'
+      +(p.blocked?' <span class="rolebadge blk">차단</span>':'')+'</b>'
       +'<span class="last">'+(last ? (last.getMonth()+1)+'/'+last.getDate()+' 학습' : '기록 없음')+'</span></div>'
       +'<div class="stu-m"><span>14일 학습 <b>'+a.n14+'</b>회</span><span>최근 7일 <b>'+a.n7+'</b>회</span><span>문항 <b>'+a.total14+'</b></span><span>정답률 <b>'+acc+'</b></span></div>'
       +'<div class="stu-detail"><div class="note">불러오는 중…</div></div></div>';
@@ -4787,10 +4922,11 @@ function go(id){
   const isMain = MAIN_SCRS.includes(id), isAuth = id==='scr-auth';
   $('topbar').classList.toggle('hidden', isMain || isAuth);
   $('tabbar').classList.toggle('hidden', !isMain);
+  document.querySelector('.app').classList.toggle('notab', !isMain);   /* -81 — 탭이 없는 화면은 아래 여백을 줄인다 */
   if(!isMain && !isAuth) $('top-ttl').textContent = (id==='scr-spell' && typeof SP!=='undefined' && SP) ? (SP.mean?'뜻 쓰기':(SP.listen?'듣기':'스펠링 쓰기')) : (TITLES[id]||'');
   document.querySelectorAll('#tabbar .tab').forEach(t=>t.classList.toggle('on', t.dataset.go===id));
   if(id==='scr-home') renderHome();
-  if(id==='scr-stats'){ shopOpen = false; renderStats(); }
+  if(id==='scr-stats'){ arTab = 'lg'; renderStats(); }   /* -81 — 새로 들어오면 리그 탭부터 */
   if(id==='scr-profile') renderProfile();
   if(id==='scr-browse') renderBrowse($('browse-q').value);
   if(id!=='scr-test'){ $('print-area').classList.remove('preview'); }
@@ -5128,7 +5264,7 @@ function tdQuiz(qs, review){
   if(!review) sessStart('quiz', TD.lid);
   $('qz-setup').style.display='none';
   $('qz-done').style.display='none';
-  $('qz-play').style.display='block';
+  $('qz-play').style.display='flex';
   tdTitle();
   renderQ();
 }
@@ -5348,7 +5484,7 @@ $('push-tog').addEventListener('click', async ()=>{
 function applyTheme(){
   document.documentElement.setAttribute('data-theme', DB && DB.theme==='light' ? 'light' : 'dark');
   const mt = document.querySelector('meta[name=theme-color]');
-  if(mt) mt.content = (DB && DB.theme==='light') ? '#FF4B3E' : '#141115';
+  if(mt) mt.content = (DB && DB.theme==='light') ? '#1F3864' : '#0A1020';
 }
 $('theme-tog').addEventListener('click', ()=>{ DB.theme = (DB.theme==='light') ? 'dark' : 'light'; applyTheme(); scheduleSave(); renderProfile(); });
 $('fx-tog').addEventListener('click', ()=>{
@@ -5584,7 +5720,7 @@ function showLevelUp(level){
   $('lvup-num').textContent = level;
   $('lvup-title').textContent = lvTitle(level);
   const cf = $('lvup-confetti');
-  const cols=['#FF4B3E','#FFC839','#00C389','#6E6BF0','#F07B1D'];
+  const cols=['#FFD23F','#FFCB2B','#3CCB5A','#8FA6FF','#FFA552'];
   cf.innerHTML = Array.from({length:26},(_,i)=>'<span class="confetti" style="left:'+(4+Math.random()*92)+'%;background:'+cols[i%5]+';animation-delay:'+(Math.random()*0.5).toFixed(2)+'s"></span>').join('');
   $('lvup-modal').classList.add('on');
   if(fxOn()){ beep(523,.12,0,'sine'); beep(659,.12,.1,'sine'); beep(784,.12,.2,'sine'); beep(1046,.3,.3,'sine'); }
@@ -5607,12 +5743,12 @@ const NICK_ANI = [['호랑이','🐯'],['여우','🦊'],['부엉이','🦉'],['
 const NICK_SPECIAL = [['1등급 성민이','👑']];   /* 👑 희귀 통짜 닉네임 — 뽑기마다 2% 확률로 그대로 등장 (숫자 변형 허용) */
 const NICK_SPECIAL_RATE = 0.02;
 const NICK_REROLL_COST = 2000;
-const NK_DESC_FIRST = '실명 대신 이 닉네임이 랭킹에 표시돼요.<br>마음에 들 때까지 다시 뽑을 수 있어요.<br><b style="color:var(--red)">한 번 확정하면 바꿀 수 없어요!</b>';
+const NK_DESC_FIRST = '실명 대신 이 닉네임이 랭킹에 표시돼요.<br>마음에 들 때까지 다시 뽑을 수 있어요.<br><b style="color:var(--bad-ink)">한 번 확정하면 바꿀 수 없어요!</b>';
 let nickRerollMode = false;
 function openNickReroll(){
   /* 🎲 재추첨권 — 결제는 확정 순간에만. 중간에 그만두면 P는 그대로 */
   nickRerollMode = true;
-  $('nk-desc').innerHTML = '마음에 들 때까지 몇 번이든 다시 뽑고,<br><b style="color:var(--red)">확정하는 순간에만 '+fmtXp(NICK_REROLL_COST)+' P가 사용돼요.</b>';
+  $('nk-desc').innerHTML = '마음에 들 때까지 몇 번이든 다시 뽑고,<br><b style="color:var(--bad-ink)">확정하는 순간에만 '+fmtXp(NICK_REROLL_COST)+' P가 사용돼요.</b>';
   $('nk-confirm').textContent = '이걸로 확정 (−'+fmtXp(NICK_REROLL_COST)+' P)';
   $('nk-cancel').style.display = '';
   rollNick();
@@ -5754,7 +5890,7 @@ async function renderGrowth(){
   const sec = document.getElementById('growth-sec'), el = document.getElementById('growth-body');
   if(!sec || !el) return;
   const rows = await fetchGrowth();
-  if(growthMissing){ sec.style.display = 'none'; return; }
+  if(growthMissing){ sec.style.display = 'none'; arDropGrowth(); return; }
   if(!rows){ el.innerHTML = '<div class="lg-row"><span class="who" style="flex:1"><span class="sg">불러오지 못했어요. 잠시 후 다시 열어 보세요.</span></span></div>'; return; }
   if(!rows.length){ el.innerHTML = '<div class="lg-row"><span class="who" style="flex:1"><span class="sg">아직 아무도 지난주의 자신을 넘지 못했어요. 첫 성장왕이 되어 보자!</span></span></div>'; return; }
   const g = ensureGame();
@@ -5861,8 +5997,7 @@ function shopBodyHTML(){
   });
   return out;
 }
-/* 아레나에 들어오면 리그 순위가 먼저 눈에 들어와야 한다 — 상점은 접어 두고, 눌러야 열린다 */
-let shopOpen = false;
+/* -81 — 상점은 아레나 「상점」 탭 안에 펼쳐서 보인다. 살 수 있는 개수는 탭 이름 옆 숫자가 알린다(renderStats) */
 function shopAvail(){
   const g = ensureGame(), w = wallet();
   let can = 0, left = 0, cheapest = 0;
@@ -5883,27 +6018,15 @@ function shopSectionHTML(){
   const a = shopAvail();
   const free = shopFree();
   const sub = free ? '무제한 계정이에요 — 값 없이 다 써 봐요'
-    : (a.can ? '살 수 있는 게 '+a.can+'개 있어요 — 눌러서 열어 봐요'
+    : (a.can ? '살 수 있는 게 '+a.can+'개 있어요'
     : (a.left ? fmtXp(a.need)+' P만 더 모으면 살 수 있어요'
               : '다 모았어요 — 테두리·테마를 바꿔 봐요'));
-  return '<div class="shop-sec'+(a.can?' hot':'')+(shopOpen?' open':'')+'" id="shop-sec">'
-    +'<button type="button" class="shop-h" id="shop-toggle" aria-expanded="'+(shopOpen?'true':'false')+'" aria-controls="shop-body">'
-      +'<span class="shx-top"><span class="shx-e">🛍️</span>'
-        +'<span class="shx-ttl">XP 상점'+(a.can?'<i class="shx-n">'+a.can+'</i>':'')+'</span>'
-        +'<span class="shx-p">'+(free ? '무제한' : fmtXp(wallet())+' P')+'</span><i class="shx-c">▾</i></span>'
-      +'<span class="shx-sub">'+sub+'</span>'
-    +'</button>'
-    +'<div class="shop-wrap"><div class="shop-note">모은 XP로 사요. 포인트를 써도 레벨은 안 내려가요 — 레벨은 그동안 모은 XP 전체로 정해지니까요.</div>'
-      +'<div class="shop" id="shop-body">'+shopBodyHTML()+'</div></div>'
+  return '<div class="shop-sec" id="shop-sec">'
+    +'<div class="shop-top"><span class="shop-wal">'+(free ? '무제한' : fmtXp(wallet())+' P')+'</span><span class="shop-sub">'+sub+'</span></div>'
+    +'<div class="shop-note">모은 XP로 사요. 포인트를 써도 레벨은 안 내려가요 — 레벨은 그동안 모은 XP 전체로 정해지니까요.</div>'
+    +'<div class="shop" id="shop-body">'+shopBodyHTML()+'</div>'
     +'</div>';
 }
-document.addEventListener('click', e=>{
-  const th = e.target.closest('#shop-toggle'); if(!th) return;
-  const sec = th.closest('.shop-sec'); if(!sec) return;
-  shopOpen = !sec.classList.contains('open');
-  sec.classList.toggle('open', shopOpen);
-  th.setAttribute('aria-expanded', shopOpen ? 'true' : 'false');
-});
 document.addEventListener('click', e=>{
   const bb = e.target.closest('.shop-buy');
   if(bb){
@@ -6063,6 +6186,23 @@ async function buyClassBoost(cost){
 }
 
 /* ════════ 아레나 화면 ════════ */
+/* -81 — 레벨 칸 아래에 다섯 탭. 다섯 칸을 모두 그려 두고 고른 칸만 보인다(리그 · 성장 · 전당은 그린 뒤에 내용을 받아 온다).
+   새로 들어오면 리그 탭부터다(go). 탭을 바꾸면 화면 맨 위로 올린다 */
+const AR_TABS = [['lg','리그'],['gr','성장'],['hall','전당'],['me','내 기록'],['shop','상점']];
+let arTab = 'lg';
+function arShow(){
+  document.querySelectorAll('#stats-body .ar-segb').forEach(b=>{ const on = b.dataset.ar === arTab; b.classList.toggle('on', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); });
+  document.querySelectorAll('#stats-body .ar-pane').forEach(p=>p.classList.toggle('on', p.dataset.ar === arTab));
+}
+/* 성장 랭킹 함수가 서버에 없을 때 — 빈 탭을 남기지 않는다 */
+function arDropGrowth(){
+  const b = document.querySelector('#stats-body .ar-segb[data-ar="gr"]'); if(b) b.remove();
+  if(arTab === 'gr'){ arTab = 'lg'; arShow(); }
+}
+document.addEventListener('click', e=>{
+  const b = e.target.closest('.ar-segb'); if(!b) return;
+  arTab = b.dataset.ar; arShow(); window.scrollTo(0,0);
+});
 function renderStats(){
   const box = $('stats-body');
   const g = ensureGame();
@@ -6079,26 +6219,33 @@ function renderStats(){
   const wrongs=wrongWords();
   const MODE_KO={quiz:'퀴즈',spell:'스펠링',flash:'플래시카드',listen:'듣기'};
   const Lname=id=>{const l=DB.lists.find(x=>x.id===id);return l?l.name:'';};
-  let h = '<div class="lvhero"><div class="deco"></div><div class="lvhero-top">'
+  let h = '<div class="lvhero"><div class="lvhero-top">'
     +'<div class="bignum">'+lv.level+'</div>'
-    +'<div style="flex:1;min-width:0"><div class="lvl-eyebrow">LEVEL '+lv.level+'</div><div class="lvl-title">'+esc(lv.title)+'</div></div>'
-    +(lv.level>=40 ? '<div class="nextxp">최고 레벨 달성 — 어휘의 신 👑</div>' : '<div class="nextxp">다음 레벨까지<b>'+fmtXp(lv.span-lv.into)+' XP</b></div>')+'<button type="button" class="grp-back" id="btn-lvguide" style="margin-top:9px">🎖️ 레벨 안내</button></div>'
+    +'<div class="lvhero-nm"><div class="lvl-eyebrow">LEVEL '+lv.level+'</div><div class="lvl-title">'+esc(lv.title)+'</div></div>'
+    +'<button type="button" class="grp-back" id="btn-lvguide">🎖️ 레벨 안내</button>'
+    +(lv.level>=40 ? '<div class="nextxp">최고 레벨 달성 — 어휘의 신 👑</div>' : '<div class="nextxp">다음 레벨까지<b>'+fmtXp(lv.span-lv.into)+' XP</b></div>')+'</div>'
     +'<div class="lbar"><i style="width:'+Math.round(lv.progress*100)+'%"></i></div>'
     +'<div class="lmeta"><span>'+fmtXp(g.xp)+' XP</span><span>LV.'+(lv.level+1)+' · '+esc(lvTitle(lv.level+1))+'</span></div></div>';
-  h += '<div class="tri">'
+  const tri = '<div class="tri">'
     +'<div class="tchip"><b style="color:var(--amber)">'+(g.streak||0)+'일</b><span>🔥 스트릭</span></div>'
     +'<div class="tchip"><b style="color:var(--gold)">'+starSum+'</b><span>★ 모은 별</span></div>'
     +'<div class="tchip"><b style="color:var(--teal-deep)">'+(acc==null?'—':acc+'%')+'</b><span>누적 정답률</span></div>'
     +'</div>';
-  h += shopSectionHTML();
+  if(growthMissing && arTab === 'gr') arTab = 'lg';
+  const shopCan = shopAvail().can;
+  h += '<div class="ar-seg" role="tablist">' + AR_TABS.filter(t=>!(t[0]==='gr' && growthMissing)).map(t=>
+      '<button type="button" class="ar-segb'+(arTab===t[0]?' on':'')+'" data-ar="'+t[0]+'" role="tab" aria-selected="'+(arTab===t[0]?'true':'false')+'">'+t[1]
+      +(t[0]==='shop' && shopCan ? '<i class="ar-n">'+shopCan+'</i>' : '')+'</button>').join('') + '</div>';
+  const pane = k=>'<div class="ar-pane'+(arTab===k?' on':'')+'" data-ar="'+k+'" role="tabpanel">';
+  h += pane('lg');
   h += '<div class="stat-h">리그<span class="sub">'+(lgView==='p' && lgPeriod==='w' ? '월요일 리셋 · 닉네임으로 표시' : '매달 1일 리셋 · 개인은 닉네임으로 표시')+'</span></div>'
     +'<div class="lg-tabs">'+'<button type="button" class="lgt'+(lgView==='p'?' on':'')+'" id="lg-tab-p">👤 개인전</button><button type="button" class="lgt'+(lgView==='c'?' on':'')+'" id="lg-tab-c">🏫 반 대항전</button></div>'
     +(lgView==='p' && !lgWeekMissing ? '<div class="lg-tabs lg-per"><button type="button" class="lgt'+(lgPeriod==='m'?' on':'')+'" id="lg-per-m">이번 달</button><button type="button" class="lgt'+(lgPeriod==='w'?' on':'')+'" id="lg-per-w">이번 주</button></div>' : '')
     +'<div class="lg-card" id="lg-body"><div class="lg-row"><span class="who" style="flex:1"><span class="sg">불러오는 중…</span></span></div></div>';
-  h += '<div id="growth-sec"><div class="stat-h">📈 성장 랭킹<span class="sub">지난주의 나를 이긴 만큼 오른다 · 월요일 새 출발</span></div>'
+  h += '</div>' + pane('gr') + '<div id="growth-sec"><div class="stat-h">📈 성장 랭킹<span class="sub">지난주의 나를 이긴 만큼 오른다 · 월요일 새 출발</span></div>'
     +'<div class="lg-card" id="growth-body"><div class="lg-row"><span class="who" style="flex:1"><span class="sg">불러오는 중…</span></span></div></div></div>';
-  h += '<div class="stat-h">명예의 전당<span class="sub">달이 끝나면 그달 TOP 10이 새겨져요</span></div><div class="lg-card" id="hall-body"><div class="lg-row"><span class="who" style="flex:1"><span class="sg">불러오는 중…</span></span></div></div>';
-  h += '<div class="stat-h">최근 7일 학습량<span class="sub">푼 문항 수</span></div><div class="bars">'
+  h += '</div>' + pane('hall') + '<div class="stat-h">명예의 전당<span class="sub">달이 끝나면 그달 TOP 10이 새겨져요</span></div><div class="lg-card" id="hall-body"><div class="lg-row"><span class="who" style="flex:1"><span class="sg">불러오는 중…</span></span></div></div>';
+  h += '</div>' + pane('me') + tri + '<div class="stat-h">최근 7일 학습량<span class="sub">푼 문항 수</span></div><div class="bars">'
     +days.map(d=>'<div class="bar'+(d.n?'':' zero')+'"><i style="height:'+Math.max(2,Math.round(d.n/max*72))+'px"></i><span>'+d.label+'</span></div>').join('')+'</div>';
   const slh = DB.lists.map(l=>{
     const st = g.stars[l.id]; if(!st) return '';
@@ -6118,6 +6265,7 @@ function renderStats(){
   } else {
     h += '<div class="note" style="margin-top:14px">아직 쌓인 기록이 없어요. 플래시카드·퀴즈·스펠링을 한 번 끝내면 학습량과 별이 쌓이기 시작해요.</div>';
   }
+  h += '</div>' + pane('shop') + shopSectionHTML() + '</div>';
   box.innerHTML = h;
   renderLeague();
   renderGrowth();
@@ -6165,7 +6313,7 @@ async function renderLeaguePersonal(){
   el.innerHTML = html + (ghost ? ghostNote : tail) + gap;
 }
 /* ════════ 시작 ════════ */
-const APP_VERSION = '2.18.0';
+const APP_VERSION = '2.19.0';
 let updLast = 0;
 async function checkUpdate(){
   if(sessionStorage.getItem('voca-upd-tried')===APP_VERSION) return;
@@ -6634,7 +6782,7 @@ function startReviewSession(lid){
     resetSessXp();
     $('qz-setup').style.display='none';
     $('qz-done').style.display='none';
-    $('qz-play').style.display='block';
+    $('qz-play').style.display='flex';
     go('scr-quiz');
     renderQ();
   } else {
@@ -6702,7 +6850,7 @@ function renderReview(){
         return '<div class="rv-row"><div class="rv-info"><b>'+esc(x.L.name)+'</b><span>'
           +x.days+'일차 메모리 락 · '+x.dueN+'단어'
           +(x.dueN > REV_CHUNK ? ' · '+REV_CHUNK+'개씩 나눠 물어요' : '')
-          +(late > 0 ? ' · <b style="color:var(--red,#E5484D)">'+late+'일 밀렸어요</b>' : '')
+          +(late > 0 ? ' · <b style="color:var(--bad-ink)">'+late+'일 밀렸어요</b>' : '')
           +'</span></div>'
           +'<button class="btn ghost rv-go" data-id="'+esc(x.lid)+'">지금 복습</button>'
           +'<button class="rv-del" data-del="'+esc(x.lid)+'" aria-label="메모리 락에서 빼기">✕</button></div>';
@@ -6738,8 +6886,8 @@ $('rev-card').addEventListener('click', e=>{
 /* ════════ 일일 퀘스트 ════════ */
 const QUESTS = [
   {k:'flash', n:20, label:'카드 20장 넘기기', e:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" style="display:block;color:var(--red)"><rect x="3.5" y="5.5" width="12" height="15" rx="2.5"></rect><path d="M8.5 3.5H18a2.5 2.5 0 0 1 2.5 2.5v11.5"></path></svg>'},
-  {k:'quiz',  n:1,  label:'퀴즈 1회 끝내기', e:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" style="display:block;color:var(--teal-deep)"><circle cx="12" cy="12" r="8.5"></circle><path d="m8.5 12.5 2.4 2.4 4.6-5.3"></path></svg>'},
-  {k:'wrong', n:5,  label:'틀린 단어 5개 없애기', e:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" style="display:block;color:var(--plum)"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1L3.5 8.4"></path><path d="M3.5 3.5v5h5"></path></svg>'}
+  {k:'quiz',  n:1,  label:'퀴즈 1회 끝내기', e:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" style="display:block;color:var(--red)"><circle cx="12" cy="12" r="8.5"></circle><path d="m8.5 12.5 2.4 2.4 4.6-5.3"></path></svg>'},
+  {k:'wrong', n:5,  label:'틀린 단어 5개 없애기', e:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" style="display:block;color:var(--red)"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1L3.5 8.4"></path><path d="M3.5 3.5v5h5"></path></svg>'}
 ];
 const QUEST_XP = 150;
 function ensureQuest(){
@@ -6962,7 +7110,7 @@ function renderExamAdmin(){
   box.innerHTML = list.length ? list.map(e=>{
     const dd = examDday(e.exam_date);
     const tgt = (e.target_classes && e.target_classes.length) ? e.target_classes.join(', ') : '전체';
-    return '<div class="as-item hw-card" style="margin-top:10px"><div class="hw-row" style="border-top:0;padding-top:0"><div class="hw-i"><b>'+esc(e.title)+' <span style="color:var(--teal-deep)">'+(dd===0?'오늘':'D-'+dd)+'</span></b><span>'+esc(e.exam_date)+' · 범위 '+esc(e.scope)+' · 대상: '+esc(tgt)+'</span></div><button type="button" class="grp-back ex-del" data-exid="'+esc(e.id)+'">삭제</button></div></div>';
+    return '<div class="as-item hw-card" style="margin-top:10px"><div class="hw-row" style="border-top:0;padding-top:0"><div class="hw-i"><b>'+esc(e.title)+' <span style="color:var(--red-deep)">'+(dd===0?'오늘':'D-'+dd)+'</span></b><span>'+esc(e.exam_date)+' · 범위 '+esc(e.scope)+' · 대상: '+esc(tgt)+'</span></div><button type="button" class="grp-back ex-del" data-exid="'+esc(e.id)+'">삭제</button></div></div>';
   }).join('') : '<div class="note">등록된 시험이 없어요.</div>';
 }
 $('ex-list-body').addEventListener('click', async e=>{
@@ -7134,7 +7282,7 @@ function startHwTest(a){
     sessStart('quiz', L.id);
     $('qz-setup').style.display='none';
     $('qz-done').style.display='none';
-    $('qz-play').style.display='block';
+    $('qz-play').style.display='flex';
     renderQ();
     go('scr-quiz');
   } else {
@@ -7325,7 +7473,7 @@ function renderAssignList(){
     const due = new Date(a.due_at);
     const tgt = (a.target_classes && a.target_classes.length) ? a.target_classes.join(', ') : '전체';
     const past = (Date.parse(a.due_at)||0) < Date.now();
-    return '<div class="as-item hw-card" style="margin-top:10px"><div class="hw-row" style="border-top:0;padding-top:0"><div class="hw-i"><b>'+esc(a.title||a.list_name)+'</b><span>'+esc(hwListLabel(a))+' · '+hwCond(a)+'</span><span>~'+(due.getMonth()+1)+'/'+due.getDate()+' '+pad(due.getHours())+':'+pad(due.getMinutes())+(past?' · <b style="color:var(--red-deep)">마감됨</b>':'')+' · 대상: '+esc(tgt)+'</span></div><button type="button" class="grp-back as-del" data-aid="'+esc(a.id)+'">삭제</button></div><div class="as-status" data-aid="'+esc(a.id)+'">완료 현황 불러오는 중…</div></div>';
+    return '<div class="as-item hw-card" style="margin-top:10px"><div class="hw-row" style="border-top:0;padding-top:0"><div class="hw-i"><b>'+esc(a.title||a.list_name)+'</b><span>'+esc(hwListLabel(a))+' · '+hwCond(a)+'</span><span>~'+(due.getMonth()+1)+'/'+due.getDate()+' '+pad(due.getHours())+':'+pad(due.getMinutes())+(past?' · <b style="color:var(--bad-ink)">마감됨</b>':'')+' · 대상: '+esc(tgt)+'</span></div><button type="button" class="grp-back as-del" data-aid="'+esc(a.id)+'">삭제</button></div><div class="as-status" data-aid="'+esc(a.id)+'">완료 현황 불러오는 중…</div></div>';
   }).join('');
   as.forEach(a=>{ if(a.kind==='test') loadHwStatus(a); else loadAssignStatus(a.id); });
 }
@@ -7458,9 +7606,10 @@ async function ensureWeeklyReport(){
   }catch(e){}
 }
 /* ════════ 새 기능 안내 ════════ */
-const APP_VER = '2026.07.27-80';   /* '새 기능 안내' 팝업의 열쇠 — 새 기능이 없는 버그 수정에서는 건드리지 않는다 (바꾸면 전 학생에게 안내 팝업이 다시 뜬다) */
-['ver-tag','ver-tag2'].forEach(id=>{ const el = document.getElementById(id); if(el) el.textContent = '앱 버전 ' + '2026.07.27-80'; });
+const APP_VER = '2026.07.27-81';   /* '새 기능 안내' 팝업의 열쇠 — 새 기능이 없는 버그 수정에서는 건드리지 않는다 (바꾸면 전 학생에게 안내 팝업이 다시 뜬다) */
+['ver-tag','ver-tag2'].forEach(id=>{ const el = document.getElementById(id); if(el) el.textContent = '앱 버전 ' + '2026.07.27-81'; });
 const WN_ITEMS = [
+ ['🎨','화면이 새 옷을 입었어요','앱 색이 <b>진남색과 노랑</b>으로 바뀌었어요. 홈에서는 <b>골라서 공부하기</b>가 오늘 학습 바로 아래로 올라왔고, 아레나는 <b>리그 · 성장 · 전당 · 내 기록 · 상점</b> 다섯 탭으로 나뉘었어요. 공부하는 방법과 기록은 그대로예요'],
  ['🚀','오늘 학습 — 단추 하나로','홈 맨 위의 <b>오늘 학습</b>을 누르면 밀린 복습 → 새 단어 한 세트 → 확인 퀴즈가 차례로 이어져요. 무엇부터 할지 고민하지 않아도 돼요. 플래시카드·퀴즈·스펠링은 아래 <b>골라서 공부하기</b>에 그대로 있어요'],
  ['🧩','단어장을 세트로 끊어서','긴 단어장은 <b>10~15단어 세트</b>로 나눠서 공부해요. 플래시카드·스펠링·듣기·뜻 쓰기를 누르면 세트를 고를 수 있고, 전체를 한 번에 볼 수도 있어요'],
  ['🔒','메모리 락 규칙이 바뀌었어요','복습에서 <b>틀리면 한 단계 내려가요</b>. 같은 날 다시 맞히면 단계는 그대로고, 다음 복습 날에 맞혀야 올라가요. 두 달 넘게 밀린 단어는 1일차부터 다시 시작하는데, 한꺼번에 쏟아지지 않게 <b>하루 15개씩</b> 나눠서 나와요. 한 번에 묻는 복습도 20개로 줄었어요'],
@@ -7501,6 +7650,7 @@ const WN_ITEMS = [
  ['📲','홈 화면 설치','내 정보 → 홈 화면에 설치. 앱처럼 열리고, 복습 알림도 받을 수 있어요']
 ];
 const WN_STAFF = [
+ ['🎨','화면 디자인이 바뀌었습니다','앱 색이 진남색과 노랑으로 바뀌었습니다. 학생 홈은 <b>골라서 공부하기</b>가 오늘 학습 바로 아래로 올라왔고, 아레나는 <b>리그 · 성장 · 전당 · 내 기록 · 상점</b> 다섯 탭으로 나뉩니다. 기능과 기록은 그대로입니다(서버 SQL 설치 불필요)'],
  ['🚀','오늘 학습 · 세트 · 메모리 락 규칙','학생 홈 맨 위에 <b>오늘 학습</b> 단추가 생겼습니다 — 밀린 복습 → 새 단어 한 세트(10~15단어) → 확인 퀴즈를 차례로 돌립니다. 메모리 락은 틀리면 한 단계 내려가고, 두 달 넘게 밀린 단어는 1일차부터 하루 15개씩 다시 시작합니다. 퀴즈 보기에는 혼동어·철자가 닮은 단어가 먼저 나오고, XP는 카드 +1 · 퀴즈 +12 · 쓰기 +20 · 복습 1.5배로 바뀌었습니다(서버 SQL 설치 불필요)'],
  ['🏆','승강 리그 종료 · 단어장 받는 방식','승강 리그 탭을 걷어냈습니다(조 편성이 멈춰 있었습니다). 그리고 학생 기기는 이제 <b>쓰는 단어장만</b> 본문을 받습니다 — 고른 것 · 자기 반으로 지정된 것 · 기록이 있는 것 · 과제에 든 것. 전체 배포 단어장은 목록에 그대로 보이고, 고르는 순간 받습니다. 선생님 화면은 종전과 같습니다'],
  ['🌙','다크 모드가 기본','앱이 어두운 화면으로 열립니다. 밝은 화면이 필요하면 내 정보 → 라이트 모드를 켜 주세요. 학생 화면도 같은 방식이에요'],
@@ -7604,7 +7754,7 @@ document.addEventListener('pointercancel', dragEnd);
 /* V2 축하 이펙트 — 기존 앱 신호(XP 플로트·결과 화면·레벨업 모달)를 관찰만 함. 앱 로직 무변경 */
 (function(){
 if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-var COLORS=['#FF4B3E','#FFC839','#00C389','#6E6BF0','#F07B1D','#FF8AC2'];
+var COLORS=['#FFD23F','#FFCB2B','#3CCB5A','#8FA6FF','#FFA552','#FF8AC2'];
 function burst(x,y,n,spread){spread=spread||1;
   for(var i=0;i<n;i++){
     var p=document.createElement('div'),s=6+Math.random()*7;
