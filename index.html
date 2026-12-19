@@ -1363,6 +1363,202 @@ html[data-theme=dark] .hero{box-shadow:none}
 #nick-modal .row{flex-wrap:wrap}
 #nick-modal #nk-confirm{flex:1 1 100%}
 #tts-help .row .btn.primary{flex:1.7}
+/* ════════ -82 구역 — 선생님 · 관리자 화면 ════════
+   색은 -81 규칙 그대로다: 대표색 --red(밤 노랑 · 낮 진남) · 경고만 --bad(코랄) · 맞은 것 --teal(잎 초록) */
+/* 1. 선생님 홈 — 오늘 반 소식 */
+#staff-zone{margin-top:12px}
+.tz-card{background:var(--hero-grad);border:1px solid var(--hero-border);border-radius:24px;padding:16px;color:var(--hero-ink);box-shadow:var(--hero-shadow)}
+.tz-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-size:12.5px;font-weight:800;color:var(--hero-ink2)}
+.tz-top b{font-size:14.5px;color:var(--hero-ink);font-weight:900;letter-spacing:-.01em}
+.tz-nums{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.tz-n{border-radius:16px;padding:13px 4px 11px;text-align:center;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.15);color:var(--hero-ink)}
+.tz-n b{display:block;font-family:Paperlogy,Pretendard,sans-serif;font-size:42px;font-weight:900;line-height:1;letter-spacing:-.03em;color:var(--hero-fill)}
+.tz-n b i{font-style:normal;font-size:14px;font-weight:800;color:var(--hero-ink2);margin-left:2px;letter-spacing:0}
+.tz-n span{display:block;margin-top:8px;font-size:12.5px;font-weight:800;color:var(--hero-ink2)}
+.tz-n.bad b{color:#FFA89C}
+.tz-rows{margin-top:14px;display:grid;gap:9px}
+.tz-row{display:flex;align-items:center;gap:9px;width:100%;text-align:left;font-size:13.5px;font-weight:800;color:var(--hero-ink)}
+.tz-row .nm{flex:0 0 104px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tz-row .kbar{flex:1;height:10px;border-radius:99px;background:var(--hero-bar);overflow:hidden;display:flex}
+.tz-row .kbar i{display:block;height:100%}
+.tz-row .kbar .t{background:var(--hero-fill)}
+.tz-row .kbar .w{background:rgba(255,255,255,.5)}
+.tz-row .ct{flex:0 0 78px;font-size:12px;color:var(--hero-ink2);font-weight:800;text-align:right;white-space:nowrap}
+.tz-row .ct b{color:var(--hero-ink);font-size:13.5px}
+.tz-key{margin-top:9px;font-size:11.5px;font-weight:700;color:var(--hero-ink2);display:flex;gap:12px;flex-wrap:wrap}
+.tz-key i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.tz-key .t{background:var(--hero-fill)} .tz-key .w{background:rgba(255,255,255,.5)}
+.tz-none{margin-top:14px;font-size:13px;font-weight:700;color:var(--hero-ink2)}
+.tz-go{display:block;margin-top:14px;width:100%;padding:14px 0;border-radius:14px;background:var(--hero-btn-bg);color:var(--hero-btn-ink);font-weight:900;font-size:16px;box-shadow:0 4px 0 var(--hero-btn-edge)}
+.tz-tools{display:grid;gap:8px;margin-top:12px}
+.tz-tools.n3{grid-template-columns:repeat(3,1fr)}
+.tz-tools.n4{grid-template-columns:repeat(4,1fr)}
+.tz-tool{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:13px 4px 12px;text-align:center;color:var(--red)}
+.tz-tool svg{width:40px;height:40px;border-radius:13px;padding:9px;background:color-mix(in oklab,currentColor 12%,transparent);display:block;margin:0 auto}
+.tz-tool b{display:block;margin-top:8px;font-size:14px;font-weight:900;color:var(--ink);letter-spacing:-.02em;word-break:keep-all}
+.tz-tool span{display:block;font-size:11.5px;color:var(--ink2);font-weight:700;margin-top:2px;word-break:keep-all}
+.tz-tool span em{font-style:normal;font-weight:900;color:var(--ink)}
+.tz-care{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px 14px 6px;margin-top:12px}
+.tz-care h4{font-size:15px;font-weight:900;letter-spacing:-.01em;display:flex;align-items:baseline;justify-content:space-between}
+.tz-care h4 small{font-size:11.5px;font-weight:700;color:var(--ink2)}
+.tz-cr{display:flex;align-items:center;gap:8px;width:100%;text-align:left;padding:10px 0;border-top:1px solid var(--line2);color:var(--ink)}
+.tz-cr:first-of-type{border-top:0}
+.tz-cr .who{flex:1;min-width:0}
+.tz-cr .who b{font-size:15px;font-weight:900}
+.tz-cr .who span{display:block;font-size:11.5px;color:var(--ink2);font-weight:700;margin-top:1px}
+.tz-cr .due{flex:0 0 auto;font-family:Paperlogy,Pretendard,sans-serif;font-size:21px;font-weight:900;color:var(--bad-ink);letter-spacing:-.02em}
+.tz-cr .due i{font-style:normal;font-family:Pretendard,sans-serif;font-size:11.5px;font-weight:800;color:var(--ink2);margin-left:3px}
+.tz-try{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:10px;row-gap:2px;width:100%;margin-top:12px;padding:13px 15px;border-radius:16px;border:1px solid var(--line);background:var(--card);text-align:left;color:var(--ink)}
+.tz-try b{grid-column:1;grid-row:1;font-size:14.5px;font-weight:900}
+.tz-try span{grid-column:1;grid-row:2;font-size:12px;color:var(--ink2);font-weight:700}
+.tz-try i{grid-column:2;grid-row:1 / span 2;font-style:normal;color:var(--ink3);font-weight:900;font-size:12.5px}
+/* 교직원 홈은 학생용 공부 카드를 접어 둔다 — 「학생 화면으로 공부해 보기」를 누르면(body.tz-open) 편다 */
+body.tz-on:not(.tz-open) #scr-home .hero, body.tz-on:not(.tz-open) #scr-home .pickcard, body.tz-on:not(.tz-open) #scr-home > .sec-h,
+body.tz-on:not(.tz-open) #scr-home .modes.pick4, body.tz-on:not(.tz-open) #m-explore, body.tz-on:not(.tz-open) #rev-card,
+body.tz-on:not(.tz-open) #quest-card, body.tz-on:not(.tz-open) #lvrow, body.tz-on:not(.tz-open) #exam-card, body.tz-on:not(.tz-open) #hw-card,
+body.tz-on:not(.tz-open) #cls-boost-card, body.tz-on:not(.tz-open) #scr-home .hd-chips{display:none!important}
+
+/* 2. 학생 학습 현황 */
+.k-sum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 12px}
+.k-sum.n4{grid-template-columns:repeat(4,1fr);gap:6px}
+.k-sum .n{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 2px 10px;text-align:center;color:var(--ink)}
+.k-sum .n b{display:block;font-family:Paperlogy,Pretendard,sans-serif;font-size:36px;font-weight:900;line-height:1;color:var(--red);letter-spacing:-.03em}
+.k-sum.n4 .n b{font-size:32px}
+.k-sum .n b i{font-style:normal;font-size:13px;color:var(--ink3);font-weight:800;margin-left:1px;letter-spacing:0}
+.k-sum .n span{display:block;margin-top:7px;font-size:12.5px;font-weight:800;color:var(--ink2);letter-spacing:-.02em}
+.k-sum .n.bad b{color:var(--bad-ink)}
+.k-sum .n.on{background:var(--red-soft);border-color:var(--red-line);box-shadow:inset 0 0 0 1px var(--red-line)}
+.k-sum .n.on span{color:var(--ink)}
+.k-def{font-size:11.5px;font-weight:700;color:var(--ink3);margin:-4px 2px 12px;line-height:1.5;word-break:keep-all}
+.grp.k-cls{display:block;padding:12px 14px 13px;margin-bottom:7px}
+.k-cls .r1{display:flex;align-items:baseline;gap:7px}
+.k-cls .r1 .gn{font-size:16px;font-weight:900;flex:0 1 auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.k-cls .r1 .tot{font-size:12px;color:var(--ink2);font-weight:700;flex:1}
+.k-cls .r1 .st{font-size:12px;font-weight:700;color:var(--ink2);white-space:nowrap}
+.k-cls .r1 .st b{color:var(--ink);font-size:15px;font-weight:900;margin:0 7px 0 3px}
+.k-cls .r1 .st .bad b{color:var(--bad-ink);margin-right:0}
+.k-cls .r1 .ga{color:var(--ink3);font-weight:900;margin-left:2px}
+.k-cls .kbar{height:9px;border-radius:99px;background:var(--card2);display:flex;overflow:hidden;margin-top:10px}
+.k-cls .kbar i{display:block;height:100%}
+.k-cls .kbar .t{background:var(--red)}
+.k-cls .kbar .w{background:color-mix(in oklab,var(--red) 36%,transparent)}
+.k-cls.cur{border-color:var(--red-line);background:var(--red-soft)}
+.k-quiet{display:block;width:100%;text-align:left;border:1px dashed var(--line);border-radius:16px;padding:12px 14px;margin-top:4px;background:transparent;color:var(--ink2)}
+.k-quiet b{display:flex;justify-content:space-between;font-size:14px;font-weight:900;color:var(--ink)}
+.k-quiet b i{font-style:normal;color:var(--ink3);font-size:12.5px}
+.k-quiet span{display:block;margin-top:5px;font-size:12px;font-weight:700;line-height:1.6;word-break:keep-all}
+.k-th,.stu.k-row .k-line{display:grid;grid-template-columns:minmax(0,1fr) 84px 50px 46px;gap:8px;align-items:center}
+.k-th{padding:0 13px 6px;font-size:11px;font-weight:800;color:var(--ink3)}
+.k-th span:nth-child(n+3),.k-line .k-due,.k-line .k-acc,.k-line .k-pc{text-align:right}
+.stu.k-row{padding:0;margin-bottom:6px;border-radius:14px}
+.stu.k-row .k-line{padding:10px 13px;cursor:pointer}
+.k-lists{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px 10px;margin:0 0 12px}
+.k-lists h5{font-size:12.5px;font-weight:900;color:var(--ink2);margin-bottom:8px}
+.k-lists .kl{display:flex;align-items:center;gap:9px;padding:4px 0;font-size:13.5px;font-weight:800}
+.k-lists .kl .nm{flex:0 1 190px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.k-lists .kl .kb{flex:1;height:8px;border-radius:99px;background:var(--card2);overflow:hidden}
+.k-lists .kl .kb i{display:block;height:100%;background:var(--red);border-radius:99px}
+.k-lists .kl b{flex:0 0 36px;text-align:right;font-weight:900}
+.k-nm{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.k-nm b{font-size:15.5px;font-weight:900;letter-spacing:-.01em}
+.k-nm .td{display:inline-block;margin-left:6px;font-size:10.5px;font-weight:900;border-radius:99px;padding:1px 7px;background:var(--teal-soft);color:var(--teal-deep);vertical-align:2px}
+.k-nm .sub{font-size:11.5px;color:var(--ink2);font-weight:700;margin-left:6px}
+.k-last{font-size:12px;font-weight:700;color:var(--ink3);white-space:nowrap}
+.k-days{display:flex;gap:3px;align-items:center}
+.k-days i{flex:1;height:18px;border-radius:4px;background:var(--card2)}
+.k-days i.on{background:var(--red)}
+.k-days i.td{box-shadow:0 0 0 1.5px var(--ink3)}
+.k-days i.td.on{box-shadow:0 0 0 1.5px var(--red)}
+.k-due{font-family:Paperlogy,Pretendard,sans-serif;font-size:17px;font-weight:900;color:var(--ink);letter-spacing:-.02em}
+.k-due.bad{color:var(--bad-ink)}
+.k-due.ok{color:var(--ok)}
+.k-acc{font-size:13.5px;font-weight:800;color:var(--ink2)}
+.k-pc{display:none;font-size:13.5px;font-weight:800;color:var(--ink2)}
+.stu.k-row .stu-detail{margin:0 13px 13px}
+#dash-body .stu .rec .rm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.k-lock{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:2px}
+.k-lock div{background:var(--card2);border-radius:13px;padding:10px 4px 9px;text-align:center}
+.k-lock b{display:block;font-family:Paperlogy,Pretendard,sans-serif;font-size:24px;font-weight:900;line-height:1;letter-spacing:-.02em}
+.k-lock span{display:block;margin-top:6px;font-size:11.5px;font-weight:800;color:var(--ink2)}
+.k-lock .bad b{color:var(--bad-ink)}
+.k-stage{display:flex;height:12px;border-radius:99px;overflow:hidden;margin-top:10px;gap:2px}
+.k-stage i{display:block;height:100%;background:var(--red)}
+.k-stage i:nth-child(1){opacity:.28}.k-stage i:nth-child(2){opacity:.42}.k-stage i:nth-child(3){opacity:.58}.k-stage i:nth-child(4){opacity:.74}.k-stage i:nth-child(5){opacity:.9}
+.k-stage i:nth-child(6){background:var(--teal);opacity:1}
+.k-stage-lb{display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:7px;font-size:11.5px;font-weight:700;color:var(--ink2)}
+.k-stage-lb b{color:var(--ink);font-weight:900;margin-left:2px}
+.k-tdline{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 10px}
+.k-tdline span{font-size:12px;font-weight:900;border-radius:99px;padding:4px 10px;background:var(--card2);color:var(--ink2)}
+.k-tdline span.ok{background:var(--teal-soft);color:var(--teal-deep)}
+/* 넓은 화면(PC) — 왼쪽 반 목록 · 오른쪽 학생 표 */
+@media(min-width:900px){
+  .app.k-wide{max-width:1240px}
+  .k-pcwrap{display:grid;grid-template-columns:340px minmax(0,1fr);gap:22px;align-items:start}
+  .k-pcwrap .k-left .k-sum .n b{font-size:30px}
+  .k-pcwrap .k-th,.k-pcwrap .stu.k-row .k-line{grid-template-columns:minmax(0,1.5fr) 150px 96px 96px 96px 96px 80px}
+  .k-pcwrap .k-pc{display:block}
+  .k-pcwrap .k-th .k-pc{font-size:11px;font-weight:800;color:var(--ink3)}
+  .k-pcwrap .k-days i{height:20px}
+  .k-pcwrap .k-sum.n4 .n b{font-size:38px}
+  .k-pcwrap .stu.k-row{margin-bottom:5px}
+  .k-pcwrap .stu.k-row .k-line{padding:8px 16px}
+  .k-pcwrap .k-th{padding:0 16px 6px}
+  .k-pcwrap .k-lists{display:flex;align-items:center;gap:22px;padding:11px 16px}
+  .k-pcwrap .k-lists h5{margin:0;flex:0 0 auto}
+  .k-pcwrap .k-lists .kl{flex:1 1 0;min-width:0;padding:0}
+  .k-pcwrap .k-lists .kl .nm{flex:0 1 auto}
+  .k-pcwrap .k-lists .kl .kb{min-width:40px}
+}
+
+/* 3. 과제 화면 — 낸 과제가 먼저, 새로 내는 폼은 접어 둔다 */
+.k-fold{display:none}
+.k-fold.open{display:block}
+.k-new{margin-top:12px}
+.k-foldrow{display:flex;align-items:center;gap:8px;width:100%;margin-top:10px;padding:14px 15px;border-radius:16px;border:1px dashed var(--line);background:transparent;text-align:left;color:var(--ink)}
+.k-foldrow b{flex:0 0 auto;font-size:14.5px;font-weight:900}
+.k-foldrow span{flex:1;min-width:0;font-size:12px;color:var(--ink2);font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.k-foldrow i{flex:0 0 auto;font-style:normal;color:var(--ink3);font-weight:900;font-size:12.5px}
+
+/* 4. 쪽지함 — 가입 알림은 한 줄로 묶는다 */
+.k-join{background:var(--card);border:1px solid var(--line);border-radius:16px;margin-bottom:10px;overflow:hidden}
+.k-join-h{display:flex;align-items:center;gap:10px;width:100%;padding:14px;text-align:left;color:var(--ink)}
+.k-join-h .ic{flex:0 0 auto;width:38px;height:38px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:var(--red-soft);color:var(--red)}
+.k-join-h .t{flex:1;min-width:0}
+.k-join-h .t b{display:block;font-size:15.5px;font-weight:900}
+.k-join-h .t small{display:block;font-size:12px;font-weight:700;color:var(--ink2);margin-top:1px}
+.k-join-h > i{font-style:normal;font-size:12.5px;font-weight:900;color:var(--ink3)}
+.k-join-b{display:none;border-top:1px solid var(--line2);padding:4px 14px 8px}
+.k-join.open .k-join-b{display:block}
+.k-join-r{display:flex;align-items:baseline;gap:8px;padding:8px 0;border-top:1px solid var(--line2);font-size:13px}
+.k-join-r:first-child{border-top:0}
+.k-join-r b{font-weight:900;font-size:14px}
+.k-join-r span{flex:1;color:var(--ink2);font-weight:700}
+.k-join-r i{font-style:normal;color:var(--ink3);font-weight:700;font-size:12px}
+.k-join-r u{text-decoration:none;display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--red);margin-right:6px;vertical-align:1px}
+.k-join-more{padding:8px 0 2px;font-size:11.5px;font-weight:700;color:var(--ink3)}
+
+/* 5. 계정 관리 — 공지 · 가입 코드 · 백업은 「학원 설정」으로 접는다 */
+.k-set{border:1px solid var(--line);border-radius:16px;background:var(--card);margin-bottom:14px;overflow:hidden}
+.k-set-h{display:flex;align-items:center;gap:10px;width:100%;padding:14px 15px;text-align:left;color:var(--ink)}
+.k-set-h b{flex:0 0 auto;font-size:15px;font-weight:900}
+.k-set-h span{flex:1;min-width:0;font-size:12.5px;font-weight:700;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.k-set-h i{flex:0 0 auto;font-style:normal;font-size:12.5px;font-weight:900;color:var(--ink3)}
+.k-set-b{display:none;padding:14px 15px 15px;border-top:1px solid var(--line2)}
+.k-set.open .k-set-b{display:block}
+.acc .retire{font-size:12px;font-weight:800;padding:8px 11px;border-radius:10px;background:var(--card2)}
+
+/* 6. 학생 화면 — 쪽지 탭은 내 정보 안으로(탭 넷). 교직원은 탭 다섯 그대로 */
+body.stu-tab4 #m-msg{display:none}
+.k-msgbar{display:flex;align-items:center;gap:9px;width:100%;margin-top:10px;padding:12px 14px;border-radius:14px;background:var(--red-soft);border:1px solid var(--red-line);color:var(--ink);text-align:left}
+.k-msgbar b{flex:1;font-size:14px;font-weight:900}
+.k-msgbar i{font-style:normal;font-weight:900;color:var(--red)}
+.k-msgrow{display:flex;align-items:center;gap:12px;width:100%;margin-bottom:12px;padding:15px;border-radius:18px;background:var(--card);border:1px solid var(--line);text-align:left;color:var(--ink)}
+.k-msgrow .ic{flex:0 0 auto;width:40px;height:40px;border-radius:13px;display:flex;align-items:center;justify-content:center;background:var(--red-soft);color:var(--red)}
+.k-msgrow .lb{flex:1}
+.k-msgrow .lb b{display:block;font-size:15.5px;font-weight:900}
+.k-msgrow .lb small{display:block;font-size:12px;font-weight:700;color:var(--ink2);margin-top:1px}
+.k-msgrow .nw{flex:0 0 auto;font-size:12px;font-weight:900;border-radius:99px;padding:4px 10px;background:var(--red);color:var(--on-red)}
+.k-msgrow > i{font-style:normal;color:var(--ink3);font-weight:900}
 </style>
 </head>
 <body>
@@ -1420,6 +1616,21 @@ html[data-theme=dark] .hero{box-shadow:none}
       </div>
     </div>
     <div class="greet" id="home-greet"></div>
+    <div id="staff-zone" style="display:none">
+      <div class="tz-card">
+        <div id="tz-sum"><div class="tz-top"><b>반 소식을 불러오는 중…</b></div></div>
+        <button type="button" class="tz-go" id="m-dash">학생 학습 현황 열기</button>
+      </div>
+      <div class="tz-tools n3" id="tz-tools">
+        <button type="button" class="tz-tool" id="m-assign"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4h2a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><rect x="9" y="2.5" width="6" height="3.5" rx="1.2"></rect><path d="M9 12h6M9 16h4"></path></svg><b>과제 내기</b><span id="tz-as-sub">셀프테스트</span></button>
+        <button type="button" class="tz-tool" id="m-test"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8V3h10v5"></path><rect x="4" y="8" width="16" height="8" rx="2"></rect><path d="M7 13h10v8H7z"></path></svg><b>시험지 출력</b><span>인쇄 · PDF</span></button>
+        <button type="button" class="tz-tool" id="m-lists"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15.5V4.5"></path><path d="m7.5 9 4.5-4.5L16.5 9"></path><path d="M4.5 14.5v3.5A1.5 1.5 0 0 0 6 19.5h12a1.5 1.5 0 0 0 1.5-1.5v-3.5"></path></svg><b>단어장 배포</b><span id="tz-li-sub">배포 관리</span></button>
+        <button type="button" class="tz-tool" id="m-admin" style="display:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6l-7-3Z"></path></svg><b>계정 관리</b><span>역할 · 가입 코드</span></button>
+      </div>
+      <div id="tz-care"></div>
+      <button type="button" class="tz-try" id="tz-try"><b>학생 화면으로 공부해 보기</b><span>오늘 학습 · 골라서 공부하기</span><i id="tz-try-i">펴기 ▾</i></button>
+    </div>
+    <button type="button" class="k-msgbar" id="home-msgbar" style="display:none"><b id="home-msgbar-t"></b><i>보기 ›</i></button>
     <div id="cls-boost-card"></div>
     <div class="hero">
       <div class="deco"></div>
@@ -1485,27 +1696,6 @@ html[data-theme=dark] .hero{box-shadow:none}
         <div class="lvb"><i id="lv-bar" style="width:0%"></i></div>
       </div>
       <div class="lvm" id="lv-meta">0/60</div>
-    </div>
-    <div id="staff-zone" style="display:none">
-      <div class="sec-h">선생님 도구</div>
-      <div class="modes" style="margin-top:9px">
-        <button class="mode wide" id="m-dash">
-          <span class="wic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20v-7M12 20V6M19 20v-10"></path></svg></span>
-          <div><b>학생 학습 현황</b><span class="d">학생별 학습량·정답률·오답 한눈에</span></div>
-        </button>
-        <button class="mode wide" id="m-test">
-          <span class="wic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8V3h10v5"></path><rect x="4" y="8" width="16" height="8" rx="2"></rect><path d="M7 13h10v8H7z"></path></svg></span>
-          <div><b>단어 시험지 출력</b><span class="d">유형·범위 골라서 인쇄 / PDF 저장</span></div>
-        </button>
-        <button class="mode wide" id="m-assign">
-          <span class="wic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4h2a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><rect x="9" y="2.5" width="6" height="3.5" rx="1.2"></rect><path d="M9 12h6M9 16h4"></path></svg></span>
-          <div><b>과제 내기</b><span class="d">단어장·모드·정답률·마감 지정, 완료 현황 확인</span></div>
-        </button>
-        <button class="mode wide" id="m-admin" style="display:none">
-          <span class="wic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6l-7-3Z"></path></svg></span>
-          <div><b>계정 관리</b><span class="d">역할 지정·차단·가입 코드 변경</span></div>
-        </button>
-      </div>
     </div>
   <div class="devcredit">Developed by 나기원T<br>조은희시스템영어</div>
   </section>
@@ -1669,6 +1859,7 @@ html[data-theme=dark] .hero{box-shadow:none}
         <div class="rl"><span id="pf-name"></span> <span class="rolebadge" id="pf-role">학생</span></div>
       </div>
     </div>
+    <button type="button" class="k-msgrow" id="pf-msg" style="display:none"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"></rect><path d="m3.8 7.3 7.1 4.9a2 2 0 0 0 2.2 0l7.1-4.9"></path></svg></span><span class="lb"><b>쪽지함</b><small>선생님 쪽지 · 주간 리포트</small></span><span class="nw" id="pf-msg-n" style="display:none"></span><i>›</i></button>
     <div id="badge-shelf"></div>
     <button class="btn" id="btn-whatsnew" style="width:100%;margin-bottom:12px">새로워진 기능 보기</button>
     <div class="vertag" id="ver-tag2"></div>
@@ -1710,7 +1901,10 @@ html[data-theme=dark] .hero{box-shadow:none}
   <!-- ═══ 학생 학습 현황 (교사·관리자) ═══ -->
   <!-- ═══ 과제 내기 (교사) ═══ -->
   <section class="scr" id="scr-assign" data-screen-label="과제">
-    <div class="as-form">
+    <div class="stat-h" style="margin-top:2px">낸 과제<span class="sub">통과한 학생 · 아직인 학생</span></div>
+    <div id="as-list-body"></div>
+    <button type="button" class="btn primary block k-new" id="as-new">＋ 새 과제 내기</button>
+    <div class="as-form k-fold" id="as-form" style="margin-top:12px">
       <div class="fld"><label>과제 종류</label>
         <div class="askind-row">
           <button type="button" class="askind on" id="ak-study"><b>📚 학습 과제</b><span>정한 조건으로 학습을 마치면 완료</span></button>
@@ -1742,11 +1936,11 @@ html[data-theme=dark] .hero{box-shadow:none}
       </div>
       <button class="btn primary block" id="as-create">과제 내기</button>
     </div>
-    <div class="stat-h">낸 과제<span class="sub">학생 홈에 D-day와 함께 떠요</span></div>
-    <div id="as-list-body"></div>
     <div class="hr"></div>
-    <div class="stat-h">시험 역산<span class="sub">시험일만 등록하면 학생 홈에 D-day와 페이스가 떠요</span></div>
-    <div class="as-form">
+    <div class="stat-h">시험 일정<span class="sub">등록하면 학생 홈에 D-day가 떠요</span></div>
+    <div id="ex-list-body"></div>
+    <button type="button" class="k-foldrow" id="ex-new"><b>＋ 시험 일정 등록</b><span>시험일 · 범위 · 대상 반</span><i>펴기 ▾</i></button>
+    <div class="as-form k-fold" id="ex-form" style="margin-top:10px">
       <div class="fld"><label>시험명</label><input type="text" id="ex-title" placeholder="예) 2학기 중간고사"></div>
       <div class="row" style="gap:8px">
         <div class="fld" style="flex:1;margin-bottom:0"><label>시험일</label><input type="date" id="ex-date"></div>
@@ -1762,13 +1956,15 @@ html[data-theme=dark] .hero{box-shadow:none}
       </div>
       <button class="btn primary block" id="ex-create">시험 등록</button>
     </div>
-    <div id="ex-list-body" style="margin-top:10px"></div>
   </section>
 
   <section class="scr" id="scr-dash" data-screen-label="학생 현황"><input class="search" id="dash-q" type="text" placeholder="이름·아이디·반으로 검색" autocomplete="off"><div id="dash-body"></div></section>
 
   <!-- ═══ 계정 관리 (관리자) ═══ -->
   <section class="scr" id="scr-admin" data-screen-label="계정 관리">
+    <div class="k-set" id="ad-set">
+    <button type="button" class="k-set-h" id="ad-set-h"><b>학원 설정</b><span>홈 공지 · 가입 코드 · 백업</span><i>펴기 ▾</i></button>
+    <div class="k-set-b">
     <div class="fld"><label>홈 공지 (전 학생 홈 상단에 표시 — 비우고 저장하면 내림)</label>
       <div class="ad-code-row"><input type="text" id="ad-notice" placeholder="예: 이번 주 금요일 휴원"><button class="btn primary" id="btn-ad-notice" style="flex:0 0 auto">공지 저장</button></div>
     </div>
@@ -1776,7 +1972,8 @@ html[data-theme=dark] .hero{box-shadow:none}
       <div class="ad-code-row"><input type="text" id="ad-code" placeholder="새 가입 코드 (6자 이상)"><button class="btn primary" id="btn-ad-code" style="flex:0 0 auto">변경</button></div>
     </div>
     <button class="btn" id="btn-backup" style="width:100%;margin-top:2px">백업 내려받기 (명단·기록·리스트)</button>
-    <div class="hr"></div>
+    </div>
+    </div>
     <input class="search" id="admin-q" type="text" placeholder="이름이나 아이디로 검색" autocomplete="off">
     <div id="admin-body"></div>
   </section>
@@ -1828,7 +2025,7 @@ html[data-theme=dark] .hero{box-shadow:none}
     <button class="tab" data-go="scr-browse"><span class="ticon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.4C10.4 5.1 8.3 4.3 5.7 4.3H4.2a1 1 0 0 0-1 1v12.1a1 1 0 0 0 1 1h1.9c2.4 0 4.4.8 5.9 2"/><path d="M12 6.4c1.6-1.3 3.7-2.1 6.3-2.1h1.5a1 1 0 0 1 1 1v12.1a1 1 0 0 1-1 1h-1.9c-2.4 0-4.4.8-5.9 2"/><path d="M12 6.4v14.7"/></svg></span>단어장</button>
     <button class="tab" data-go="scr-stats"><span class="ticon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4.2h10v4.6a5 5 0 0 1-10 0V4.2Z"/><path d="M7 5.6H4.6a1.5 1.5 0 0 0 0 5H7.3"/><path d="M17 5.6h2.4a1.5 1.5 0 0 1 0 5H16.7"/><path d="M12 13.8v3.4"/><path d="M8.3 20.8h7.4"/><path d="m9.6 17.2 4.8 0 .5 3.6H9.1l.5-3.6Z"/></svg></span>아레나</button>
     <button class="tab" data-go="scr-msg" id="m-msg"><span class="ticon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m3.8 7.3 7.1 4.9a2 2 0 0 0 2.2 0l7.1-4.9"/></svg></span><span class="msgbadge" id="msg-badge">0</span>쪽지</button>
-    <button class="tab" data-go="scr-profile"><span class="ticon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.2" r="3.6"/><path d="M4.8 20c0-3.7 3.1-6.2 7.2-6.2s7.2 2.5 7.2 6.2"/></svg></span>내 정보</button>
+    <button class="tab" data-go="scr-profile"><span class="ticon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.2" r="3.6"/><path d="M4.8 20c0-3.7 3.1-6.2 7.2-6.2s7.2 2.5 7.2 6.2"/></svg></span><span class="msgbadge" id="pf-badge">0</span>내 정보</button>
   </nav>
 
 </div>
@@ -4349,7 +4546,10 @@ async function flushPending(){
 }
 async function pullUnread(){
   if(!DB.auth) return;
-  const r = await api('/rest/v1/messages?recipient=eq.'+DB.auth.uid+'&read_at=is.null&select=id');
+  const q = '/rest/v1/messages?recipient=eq.'+DB.auth.uid+'&read_at=is.null&select=id';
+  /* -82 — 교직원은 [가입 알림]을 안 읽은 수에서 뺀다(쪽지함에서는 한 줄로 묶여 보인다). 서버가 그 조건을 못 받으면 예전대로 센다 */
+  let r = isStaff() ? await api(q + '&body=not.like.' + encodeURIComponent('[가입 알림]') + '*') : null;
+  if(!r || !r.ok) r = await api(q);
   if(r && r.ok) DB.unreadCount = (await r.json()).length;
 }
 async function pullNotice(){
@@ -4444,77 +4644,243 @@ $('btn-sync').addEventListener('click', async ()=>{
 
 /* ════════ 학생 학습 현황 (교사·관리자) ════════ */
 $('m-dash').addEventListener('click', ()=>{ dashShowAll = false; dashGroup = null; $('dash-q').value = ''; go('scr-dash'); renderDash(); });
+/* ── -82 반 소식 — 선생님 홈과 학생 학습 현황이 같이 쓰는 자료 ──
+   서버에는 교직원이 지금도 읽을 수 있는 것만 묻는다(profiles · dash_summary · progress · sessions). 서버 함수는 그대로다 */
+const TZ_DUE_MANY = 20;   /* 오늘 학습이 한 번에 묻는 복습이 20개다 — 그보다 많이 쌓인 학생을 「복습 밀림」으로 센다 */
+const TZ_TTL = 180000;    /* 홈은 3분 동안 받은 것을 다시 쓴다. 학생 학습 현황에 들어갈 때는 새로 받는다 */
+let tzData = null, tzAt = 0, tzUid = null, tzWait = null;
+let tzF = 'all', tzFg = null, tzQuietOpen = false;
+function tzDay0(t){ const d = new Date(t); d.setHours(0,0,0,0); return d.getTime(); }
+function tzPct(a, b){ return b ? Math.round(a/b*100) : 0; }
+function tzRev(row){
+  /* 학생 한 명의 메모리 락을 센다 — rev2 값은 「단계*100000 + 복습 날 번호」이고, 졸업한 단어는 revDone 으로 옮겨 가 있다 */
+  const o = {cur:0, due:0, st:[0,0,0,0,0], grad:0, td:false};
+  if(!row) return o;
+  const today = revDayNum(Date.now());
+  const rv = row.rv || {};
+  for(const lid in rv){
+    const m = rv[lid]; if(!m || typeof m !== 'object') continue;
+    for(const w in m){
+      const v = +m[w]; if(!(v >= 0)) continue;
+      o.cur++; o.st[Math.min(4, Math.floor(v/100000))]++;
+      if(v % 100000 <= today) o.due++;
+    }
+  }
+  const dn = row.dn || {};
+  for(const lid in dn){ const m = dn[lid]; if(m && typeof m === 'object') o.grad += Object.keys(m).length; }
+  o.td = !!(row.td && row.td.day === dayKeyOf(Date.now()) && row.td.n > 0);
+  return o;
+}
+async function tzSessions7(){
+  /* 최근 7일(오늘 포함) 학습 기록 — 서버가 한 번에 1000줄까지만 주므로 나눠 받는다 */
+  const since = new Date(tzDay0(Date.now()) - 6*864e5).toISOString();
+  const out = [];
+  for(let off = 0; off < 8000; off += 1000){
+    const r = await api('/rest/v1/sessions?select=user_id,list_name,created_at&created_at=gte.'+encodeURIComponent(since)+'&order=created_at.desc&limit=1000&offset='+off);
+    if(!r || !r.ok) return off ? out : null;
+    const rows = await r.json();
+    for(const s of rows) out.push(s);
+    if(rows.length < 1000) break;
+  }
+  return out;
+}
+async function tzLoad(force){
+  const uid = DB.auth && DB.auth.uid;
+  if(!force && tzData && tzUid === uid && Date.now() - tzAt < TZ_TTL) return tzData;
+  if(tzWait) return tzWait;
+  tzWait = (async ()=>{
+    const [rp, ra, rg, ss] = await Promise.all([
+      api('/rest/v1/profiles?select=id,name,email,role,blocked,class_name&order=name.asc'),
+      api('/rest/v1/rpc/dash_summary', {method:'POST', body:'{}'}),
+      api('/rest/v1/progress?select=user_id,rv:data->game->rev2,dn:data->game->revDone,td:data->game->td'),
+      tzSessions7()
+    ]);
+    if(!rp || !rp.ok) return null;
+    const profs = await rp.json();
+    const agg = {}, rev = {}, days = {}, lsts = {};
+    if(ra && ra.ok) (await ra.json()).forEach(x=>{ agg[x.uid] = x; });
+    const revOk = !!(rg && rg.ok);
+    if(revOk) (await rg.json()).forEach(x=>{ rev[x.user_id] = x; });
+    const t0 = tzDay0(Date.now());
+    (ss || []).forEach(s=>{
+      const d = Math.round((t0 - tzDay0(s.created_at))/864e5);
+      if(d < 0 || d > 6) return;
+      (days[s.user_id] = days[s.user_id] || new Set()).add(d);
+      if(s.list_name) (lsts[s.user_id] = lsts[s.user_id] || new Set()).add(s.list_name);
+    });
+    const byId = {};
+    const stu = profs.filter(p=>p.role==='student' && p.class_name!=='퇴원' && p.class_name!=='졸업').map(p=>{
+      const a = agg[p.id] || {}, rv = tzRev(rev[p.id]);
+      const last = a.last_at ? new Date(a.last_at) : null;
+      let ds = days[p.id];
+      if(!ds){
+        ds = new Set();
+        /* 학습 기록을 못 받았을 때만 — 마지막 공부 날 하나로 갈음한다 */
+        if(!ss && last){ const d = Math.round((t0 - tzDay0(last))/864e5); if(d >= 0 && d <= 6) ds.add(d); }
+      }
+      const x = {p, ds, ls: lsts[p.id] || new Set(), today: ds.has(0), d7: ds.size,
+        due: rv.due, cur: rv.cur, up: rv.cur + rv.grad, st: rv.st, grad: rv.grad, td: rv.td, hasRev: revOk,
+        acc: a.total14 ? Math.round(a.correct14/a.total14*100) : null, last, q14: a.total14 || 0};
+      byId[p.id] = x; return x;
+    });
+    tzData = {profs, agg, stu, byId}; tzAt = Date.now(); tzUid = uid;
+    return tzData;
+  })();
+  try{ return await tzWait; } finally { tzWait = null; }
+}
+function tzSum(list){
+  return {n: list.length, today: list.filter(x=>x.today).length, week: list.filter(x=>x.d7 > 0).length,
+    idle: list.filter(x=>x.d7 === 0).length, due: list.filter(x=>x.due > TZ_DUE_MANY).length};
+}
+function tzManaged(){
+  const p = DB.profile;
+  return (p && p.role!=='student' && Array.isArray(p.managed_classes) && p.managed_classes.length) ? p.managed_classes : null;
+}
+function tzClasses(list){
+  /* 이번 주에 공부한 학생이 많은 반부터 */
+  const g = {};
+  list.forEach(x=>{ const k = x.p.class_name || '미배정'; (g[k] = g[k] || []).push(x); });
+  return Object.keys(g).map(k=>({g: k, list: g[k], s: tzSum(g[k])}))
+    .sort((a,b)=>(b.s.week - a.s.week) || (b.s.today - a.s.today) || a.g.localeCompare(b.g,'ko'));
+}
+function tzRelDay(d){
+  const n = Math.round((tzDay0(Date.now()) - tzDay0(d))/864e5);
+  return n <= 0 ? '오늘' : (n === 1 ? '어제' : (n < 7 ? n+'일 전' : (d.getMonth()+1)+'/'+d.getDate()));
+}
+
+/* ── -82 선생님 홈 ── */
+function tzDrawHome(D){
+  const box = $('tz-sum'); if(!box) return;
+  const man = tzManaged();
+  const pool = D.stu.filter(x=>!man || man.includes(x.p.class_name));
+  const s = tzSum(pool), cls = tzClasses(pool), act = cls.filter(c=>c.s.week > 0);
+  const now = new Date();
+  const rows = act.slice(0, 5).map(c=>'<button type="button" class="tz-row" data-g="'+esc(c.g)+'"><span class="nm">'+esc(c.g)+'</span>'
+    +'<span class="kbar"><i class="t" style="width:'+tzPct(c.s.today, c.s.n)+'%"></i><i class="w" style="width:'+tzPct(c.s.week - c.s.today, c.s.n)+'%"></i></span>'
+    +'<span class="ct">오늘 <b>'+c.s.today+'</b> · 주 <b>'+c.s.week+'</b>/'+c.s.n+'</span></button>').join('');
+  box.innerHTML = '<div class="tz-top"><b>'+(man ? '내 담당 반 ' : '전체 반 ')+cls.length+'개 · '+s.n+'명</b><span>'+(now.getMonth()+1)+'월 '+now.getDate()+'일 '+'일월화수목금토'[now.getDay()]+'요일</span></div>'
+    +'<div class="tz-nums"><div class="tz-n"><b>'+s.today+'<i>명</i></b><span>오늘 공부</span></div><div class="tz-n"><b>'+s.week+'<i>명</i></b><span>이번 주 공부</span></div><div class="tz-n bad"><b>'+s.due+'<i>명</i></b><span>복습 밀림</span></div></div>'
+    +(rows ? '<div class="tz-rows">'+rows+'</div><div class="tz-key"><span><i class="t"></i>오늘 공부한 학생</span><span><i class="w"></i>이번 주에 공부한 학생</span></div>'
+           : '<div class="tz-none">이번 주에 공부한 반이 아직 없어요.</div>');
+  const care = pool.filter(x=>x.due > TZ_DUE_MANY && x.last && (Date.now() - x.last) < 14*864e5).sort((a,b)=>b.due - a.due).slice(0, 4);
+  $('tz-care').innerHTML = care.length ? '<div class="tz-care"><h4>복습이 많이 밀린 학생<small>최근 2주 안에 공부한 학생 가운데</small></h4>'
+    + care.map(x=>'<button type="button" class="tz-cr" data-g="'+esc(x.p.class_name||'미배정')+'"><span class="who"><b>'+esc(x.p.name)+'</b><span>'+esc(x.p.class_name||'미배정')+' · 마지막 공부 '+tzRelDay(x.last)+'</span></span><span class="due">'+x.due+'<i>단어</i></span></button>').join('')+'</div>' : '';
+  const going = (DB.assigns||[]).filter(a=>(Date.parse(a.due_at)||0) > Date.now()).length;
+  $('tz-as-sub').innerHTML = going ? '진행 중 <em>'+going+'</em>' : '셀프테스트';
+  $('tz-li-sub').innerHTML = '단어장 <em>'+DB.lists.length+'</em>개';
+}
+function tzHome(){
+  if(!isStaff() || curScr !== 'scr-home') return;
+  if(tzData && tzUid === (DB.auth && DB.auth.uid)) tzDrawHome(tzData);
+  tzLoad(false).then(D=>{
+    if(D){ if(isStaff() && curScr === 'scr-home') tzDrawHome(D); return; }
+    const b = $('tz-sum');
+    if(b && !tzData) b.innerHTML = '<div class="tz-top"><b>반 소식을 불러오지 못했어요</b><span>인터넷 연결을 확인해 주세요</span></div>';
+  });
+}
+$('m-lists').addEventListener('click', ()=>$('btn-lists').click());
+$('tz-try').addEventListener('click', ()=>{
+  const on = document.body.classList.toggle('tz-open');
+  $('tz-try-i').textContent = on ? '접기 ▴' : '펴기 ▾';
+});
+$('staff-zone').addEventListener('click', e=>{
+  /* 반 줄 · 학생 줄을 누르면 그 반의 학생 학습 현황으로 간다 */
+  const t = e.target.closest('[data-g]'); if(!t) return;
+  dashShowAll = false; dashGroup = t.dataset.g; $('dash-q').value = ''; go('scr-dash'); renderDash();
+});
+function msgBadges(){
+  /* 안 읽은 쪽지 수 — 교직원은 쪽지 탭에, 학생은 내 정보 탭과 홈 맨 위 한 줄에 보인다 */
+  const n = DB.unreadCount || 0, s4 = document.body.classList.contains('stu-tab4');
+  const mb = $('msg-badge'), pb = $('pf-badge'), bar = $('home-msgbar'), nw = $('pf-msg-n');
+  if(n > 0){ mb.textContent = n; mb.style.display = 'inline-block'; } else mb.style.display = 'none';
+  if(pb){ pb.textContent = n; pb.style.display = (s4 && n > 0) ? 'inline-block' : 'none'; }
+  if(bar){ bar.style.display = (s4 && n > 0) ? 'flex' : 'none'; if(n > 0) $('home-msgbar-t').textContent = '선생님 쪽지가 '+n+'통 왔어요'; }
+  if(nw){ nw.textContent = '새 쪽지 '+n; nw.style.display = n > 0 ? '' : 'none'; }
+}
+$('home-msgbar').addEventListener('click', ()=>$('m-msg').click());
+$('pf-msg').addEventListener('click', ()=>$('m-msg').click());
+
+/* ── -82 학생 학습 현황 ── */
+function tzRowHtml(x, showCls){
+  const p = x.p;
+  const dots = [6,5,4,3,2,1,0].map(d=>'<i class="'+(x.ds.has(d)?'on':'')+(d===0?' td':'')+'"></i>').join('');
+  const due = (x.hasRev && x.up) ? x.due : null;
+  return '<div class="stu k-row" data-id="'+p.id+'"><div class="k-line">'
+    +'<span class="k-nm"><b>'+esc(p.name)+'</b>'+(x.td?'<span class="td">오늘 학습 ✓</span>':'')+(p.blocked?' <span class="rolebadge blk">차단</span>':'')
+    +(showCls ? '<span class="sub">'+esc(p.class_name||'미배정')+'</span>' : '')+'</span>'
+    +(x.d7 ? '<span class="k-days">'+dots+'</span>' : '<span class="k-last">'+(x.last ? tzRelDay(x.last)+' 마지막' : '기록 없음')+'</span>')
+    +'<span class="k-due'+(due > TZ_DUE_MANY?' bad':'')+(due === 0?' ok':'')+'">'+(due == null?'—':due)+'</span>'
+    +'<span class="k-acc">'+(x.acc == null?'—':x.acc+'%')+'</span>'
+    +'<span class="k-pc">'+x.d7+'일</span><span class="k-pc">'+(x.up||'—')+'</span><span class="k-pc">'+(x.q14||'—')+'</span>'
+    +'</div><div class="stu-detail"><div class="note">불러오는 중…</div></div></div>';
+}
+const TZ_TH = '<div class="k-th"><span>이름</span><span>최근 7일</span><span>밀린 복습</span><span>정답률</span><span class="k-pc">공부한 날</span><span class="k-pc">올린 단어</span><span class="k-pc">2주 문항</span></div>';
+function tzByRecent(a, b){
+  return (b.today - a.today) || ((b.last ? b.last.getTime() : 0) - (a.last ? a.last.getTime() : 0)) || (a.p.name||'').localeCompare(b.p.name||'','ko');
+}
+function tzInnerHtml(g, list, wide){
+  const s = tzSum(list);
+  const FL = {all: ()=>true, today: x=>x.today, idle: x=>x.d7 === 0, due: x=>x.due > TZ_DUE_MANY};
+  const tile = (f, n, lb, bad)=>'<button type="button" class="n k-f'+(bad?' bad':'')+(tzF===f?' on':'')+'" data-f="'+f+'"><b>'+n+'</b><span>'+lb+'</span></button>';
+  const rows = list.filter(FL[tzF] || FL.all).sort(tzByRecent).map(x=>tzRowHtml(x)).join('');
+  const lc = {};
+  list.forEach(x=>x.ls.forEach(n=>{ lc[n] = (lc[n]||0) + 1; }));
+  const tops = Object.entries(lc).sort((a,b)=>b[1] - a[1]).slice(0, 3);
+  const lists = tops.length ? '<div class="k-lists"><h5>이번 주에 이 반이 공부한 단어장</h5>'+tops.map(t=>'<div class="kl"><span class="nm">'+esc(t[0])+'</span><span class="kb"><i style="width:'+tzPct(t[1], s.n)+'%"></i></span><b>'+t[1]+'명</b></div>').join('')+'</div>' : '';
+  return '<div class="grp-head">'+(wide ? '' : '<button type="button" class="grp-back" data-back="1">‹ 반 목록</button>')
+    +'<span class="grp-title">'+esc(g)+'<small>'+list.length+'명</small></span></div>'
+    +'<div class="k-sum n4">'+tile('all', s.n, '전체')+tile('today', s.today, '오늘 공부')+tile('idle', s.idle, '이번 주 안 함')+tile('due', s.due, '복습 밀림', true)+'</div>'
+    + lists
+    +'<div class="k-def" style="margin-top:0">칸 일곱 개는 최근 7일이에요(맨 오른쪽이 오늘). 밀린 복습은 복습할 날이 지난 단어 수예요.</div>'
+    + TZ_TH + (rows || '<div class="note">여기에 해당하는 학생이 없어요.</div>');
+}
 async function renderDash(){
   const box = $('dash-body');
   box.innerHTML = '<div class="note">서버에서 불러오는 중…</div>';
-  const [rp, ra] = await Promise.all([
-    api('/rest/v1/profiles?select=id,name,email,role,blocked,class_name&order=name.asc'),
-    api('/rest/v1/rpc/dash_summary', {method:'POST', body:'{}'})
-  ]);
-  if(!rp || !rp.ok){ box.innerHTML = '<div class="note">불러오기 실패 — 교사 권한 계정인지, 인터넷 연결을 확인해 주세요.</div>'; return; }
-  const profs = await rp.json();
-  const agg = {};
-  if(ra && ra.ok) (await ra.json()).forEach(x=>{ agg[x.uid] = x; });
-  dashCtx = {profs, agg, detail:{}};
+  const D = await tzLoad(true);
+  if(!D){ box.innerHTML = '<div class="note">불러오기 실패 — 교사 권한 계정인지, 인터넷 연결을 확인해 주세요.</div>'; return; }
+  dashCtx = {profs: D.profs, agg: D.agg, detail:{}};
   drawDash();
 }
 let dashCtx = null;
 let dashGroup = null;
 let dashShowAll = false;
 function drawDash(){
-  if(!dashCtx) return;
+  const D = tzData; if(!D || !dashCtx) return;
   const box = $('dash-body');
-  const {profs, agg} = dashCtx;
+  const wide = window.innerWidth >= 900;
+  document.querySelector('.app').classList.toggle('k-wide', wide && curScr === 'scr-dash');
+  if(tzFg !== dashGroup){ tzF = 'all'; tzFg = dashGroup; }
   const q = ($('dash-q').value||'').trim().toLowerCase();
-  const managed = (DB.profile && DB.profile.role!=='student' && Array.isArray(DB.profile.managed_classes) && DB.profile.managed_classes.length)
-    ? DB.profile.managed_classes : null;
-  const allStu = profs.filter(p=>p.role==='student' && p.class_name!=='퇴원' && p.class_name!=='졸업');
-  let students, ghead = '';
   if(q){
-    students = allStu.filter(p=>(p.name||'').toLowerCase().includes(q)
-      || (p.email||'').toLowerCase().includes(q)
-      || (p.class_name||'').toLowerCase().includes(q));
-  } else if(dashGroup === null){
-    let pool = allStu, mhead = '';
-    if(managed && !dashShowAll){
-      pool = allStu.filter(p=>managed.includes(p.class_name));
-      mhead = '<div class="grp-head"><span class="grp-title">내 담당 반<small>'+managed.length+'개 반</small></span><button type="button" class="grp-back" id="dash-all">전체 보기</button></div>';
-    } else if(managed){
-      mhead = '<div class="grp-head"><span class="grp-title">전체 반</span><button type="button" class="grp-back" id="dash-mine">내 담당만</button></div>';
-    }
-    const groups = {};
-    pool.forEach(p=>{ const g = p.class_name || '미배정'; (groups[g] = groups[g]||[]).push(p); });
-    const keys = Object.keys(groups).sort((a,b)=>{
-      if(a==='미배정') return 1; if(b==='미배정') return -1;
-      return a.localeCompare(b,'ko');
-    });
-    box.innerHTML = mhead + (keys.map(g=>{
-      const week = groups[g].reduce((acc,p)=>acc + ((dashCtx.agg[p.id] && dashCtx.agg[p.id].n7) || 0), 0);
-      return '<button type="button" class="grp" data-g="'+esc(g)+'"><span class="gn">'
-        +(g==='미배정' ? '⏳ ' : '🏫 ')+esc(g)
-        +'</span><span class="gc">'+groups[g].length+'명 · 주간 '+week+'회</span><span class="ga">›</span></button>';
-    }).join('') || '<div class="note">'+(managed && !dashShowAll ? '담당 반에 학생이 아직 없어요.' : '아직 가입한 학생이 없어요.')+'</div>');
+    const hit = D.stu.filter(x=>(x.p.name||'').toLowerCase().includes(q) || (x.p.email||'').toLowerCase().includes(q) || (x.p.class_name||'').toLowerCase().includes(q));
+    box.innerHTML = TZ_TH + (hit.sort(tzByRecent).map(x=>tzRowHtml(x, true)).join('') || '<div class="note">검색 결과가 없어요. 철자나 반 이름을 다시 확인해 보세요.</div>');
     return;
-  } else {
-    students = allStu.filter(p=>(p.class_name || '미배정') === dashGroup);
-    ghead = '<div class="grp-head"><button type="button" class="grp-back" data-back="1">‹ 그룹</button>'
-      +'<span class="grp-title">'+esc(dashGroup)+'<small>'+students.length+'명</small></span></div>';
   }
-  const rows = students.map(p=>{
-    const a = agg[p.id] || {n14:0, n7:0, total14:0, correct14:0, last_at:null};
-    const acc = a.total14 ? Math.round(a.correct14/a.total14*100)+'%' : '—';
-    const last = a.last_at ? new Date(a.last_at) : null;
-    return '<div class="stu" data-id="'+p.id+'"><div class="stu-h"><b>'+esc(p.name)
-      +(p.class_name?' <span class="rolebadge">'+esc(p.class_name)+'</span>':'')
-      +(p.blocked?' <span class="rolebadge blk">차단</span>':'')+'</b>'
-      +'<span class="last">'+(last ? (last.getMonth()+1)+'/'+last.getDate()+' 학습' : '기록 없음')+'</span></div>'
-      +'<div class="stu-m"><span>14일 학습 <b>'+a.n14+'</b>회</span><span>최근 7일 <b>'+a.n7+'</b>회</span><span>문항 <b>'+a.total14+'</b></span><span>정답률 <b>'+acc+'</b></span></div>'
-      +'<div class="stu-detail"><div class="note">불러오는 중…</div></div></div>';
-  }).join('');
-  box.innerHTML = ghead + (rows || '<div class="note">'+(($('dash-q').value||'').trim() ? '검색 결과가 없어요. 철자나 반 이름을 다시 확인해 보세요.' : '이 반에 학생이 없어요.')+'</div>');
+  const man = tzManaged();
+  const scope = (man && !dashShowAll) ? D.stu.filter(x=>man.includes(x.p.class_name)) : D.stu;
+  const cls = tzClasses(scope), act = cls.filter(c=>c.s.week > 0), quiet = cls.filter(c=>c.s.week === 0);
+  const cur = (dashGroup && cls.some(c=>c.g === dashGroup)) ? dashGroup : (wide && cls[0] ? cls[0].g : null);
+  const head = man ? ('<div class="grp-head"><span class="grp-title">'+(dashShowAll ? '전체 반' : '내 담당 반')+'<small>'+cls.length+'개 반 · '+scope.length+'명</small></span><button type="button" class="grp-back" id="'+(dashShowAll ? 'dash-mine' : 'dash-all')+'">'+(dashShowAll ? '내 담당만' : '전체 보기')+'</button></div>') : '';
+  const s = tzSum(scope);
+  const clsRow = c=>'<button type="button" class="grp k-cls'+(c.g === cur?' cur':'')+'" data-g="'+esc(c.g)+'"><span class="r1"><span class="gn">'+esc(c.g)+'</span><span class="tot">'+c.s.n+'명</span>'
+    +'<span class="st">오늘<b>'+c.s.today+'</b>이번 주<b>'+c.s.week+'</b><span class="bad">밀림<b>'+c.s.due+'</b></span></span><span class="ga">›</span></span>'
+    +'<span class="kbar"><i class="t" style="width:'+tzPct(c.s.today, c.s.n)+'%"></i><i class="w" style="width:'+tzPct(c.s.week - c.s.today, c.s.n)+'%"></i></span></button>';
+  const listHtml = head
+    +'<div class="k-sum"><div class="n"><b>'+s.today+'<i>/'+s.n+'</i></b><span>오늘 공부</span></div><div class="n"><b>'+s.week+'<i>/'+s.n+'</i></b><span>이번 주 공부</span></div><div class="n bad"><b>'+s.due+'<i>명</i></b><span>복습 밀림</span></div></div>'
+    +'<div class="k-def">복습 밀림은 복습할 날이 지난 단어가 '+TZ_DUE_MANY+'개 넘게 쌓인 학생 수예요.</div>'
+    + (cls.length ? '' : '<div class="note">'+(man && !dashShowAll ? '담당 반에 학생이 아직 없어요.' : '아직 가입한 학생이 없어요.')+'</div>')
+    + act.map(clsRow).join('')
+    + (quiet.length ? (tzQuietOpen ? quiet.map(clsRow).join('') : '')
+        +'<button type="button" class="k-quiet"><b>이번 주에 아무도 공부하지 않은 반 '+quiet.length+'개<i>'+(tzQuietOpen ? '접기 ▴' : '펴기 ▾')+'</i></b>'+(tzQuietOpen ? '' : '<span>'+quiet.map(c=>esc(c.g)+' '+c.s.n+'명').join(' · ')+'</span>')+'</button>' : '');
+  const curList = cur ? scope.filter(x=>(x.p.class_name||'미배정') === cur) : null;
+  if(wide){ box.innerHTML = '<div class="k-pcwrap"><div class="k-left">'+listHtml+'</div><div class="k-right">'+(curList ? tzInnerHtml(cur, curList, true) : '')+'</div></div>'; return; }
+  box.innerHTML = curList ? tzInnerHtml(cur, curList, false) : listHtml;
 }
-function stuDetailHtml(p, ss, wd){
-  const MODE_KO = {quiz:'퀴즈', spell:'스펠링', mean:'뜻 쓰기', flash:'카드', listen:'듣기'};
+function stuDetailHtml(p, ss, wd, rv){
+  const MODE_KO = {flash:'카드', quiz:'퀴즈', spell:'스펠링', listen:'듣기', mean:'뜻 쓰기'};
+  const x = (tzData && tzData.byId[p.id]) || {};
+  const r = rv || {cur: x.cur||0, due: x.due||0, st: x.st||[0,0,0,0,0], grad: x.grad||0, td: !!x.td};
   const today = new Date(); today.setHours(0,0,0,0);
   const wcount = {};
   for(const lid in wd) for(const w in wd[lid]) wcount[w]=(wcount[w]||0)+wd[lid][w];
@@ -4522,14 +4888,23 @@ function stuDetailHtml(p, ss, wd){
   const days = Array.from({length:14}, (_,i)=>{ const d = new Date(today); d.setDate(d.getDate()-13+i); return d; });
   const byDay = days.map(d=>{ const key = d.toDateString(); return ss.filter(s=>new Date(s.created_at).toDateString()===key).length; });
   const mx = Math.max(1, ...byDay);
-  const md = ['quiz','spell','flash'].map(m=>{
+  const d7 = byDay.slice(7).filter(v=>v > 0).length;
+  const md = ['flash','quiz','spell','listen','mean'].map(m=>{
     const g = ss.filter(s=>s.mode===m);
     if(!g.length) return null;
     const gg = g.filter(s=>s.correct_count!=null);
     const t2 = gg.reduce((a,s)=>a+s.total,0), r2 = gg.reduce((a,s)=>a+s.correct_count,0);
     return '<span class="it"><b>'+MODE_KO[m]+'</b><span class="ko">'+g.length+'회'+(t2?(' · 정답률 '+Math.round(r2/t2*100)+'%'):'')+'</span></span>';
   }).filter(Boolean).join('');
+  const LB = ['1일차','3일차','7일차','14일차','30일차','졸업'];
+  const cnt = r.st.concat([r.grad]), up = r.cur + r.grad;
+  const lock = up ? ('<div class="stat-h" style="margin-top:4px">메모리 락</div>'
+    +'<div class="k-lock"><div><b>'+up+'</b><span>올린 단어</span></div><div class="'+(r.due > TZ_DUE_MANY?'bad':'')+'"><b>'+r.due+'</b><span>밀린 복습</span></div><div><b>'+r.grad+'</b><span>졸업한 단어</span></div></div>'
+    +'<div class="k-stage">'+cnt.map(c=>'<i style="'+(c ? 'flex:'+c : 'display:none')+'"></i>').join('')+'</div>'
+    +'<div class="k-stage-lb">'+cnt.map((c,i)=>'<span>'+LB[i]+'<b>'+c+'</b></span>').join('')+'</div>') : '';
   return '<div class="dt-id">아이디 '+esc(p.email||'—')+'</div>'
+    +'<div class="k-tdline"><span class="'+(r.td?'ok':'')+'">'+(r.td ? '오늘 학습 마침 ✓' : '오늘 학습 아직')+'</span><span>최근 7일 가운데 '+d7+'일 공부</span></div>'
+    + lock
     +'<div class="stat-h">최근 14일 활동</div>'
     +'<div class="spark">'+byDay.map((v,i)=>'<i class="'+(v?'on':'')+'" style="height:'+Math.max(7, Math.round(v/mx*100))+'%" title="'+(days[i].getMonth()+1)+'/'+days[i].getDate()+' · '+v+'회"></i>').join('')+'</div>'
     +'<div class="spark-lb"><span>'+(days[0].getMonth()+1)+'/'+days[0].getDate()+'</span><span>오늘</span></div>'
@@ -4552,7 +4927,8 @@ async function openStuDetail(stuEl, uid){
   const rows2 = (rg && rg.ok) ? await rg.json() : [];
   const wd = (rows2[0] && rows2[0].data && rows2[0].data.wrong) || {};
   const p = dashCtx.profs.find(x=>x.id===uid) || {id:uid};
-  const html = stuDetailHtml(p, ss, wd);
+  const gm = (rows2[0] && rows2[0].data && rows2[0].data.game) || null;
+  const html = stuDetailHtml(p, ss, wd, gm ? tzRev({rv: gm.rev2, dn: gm.revDone, td: gm.td}) : null);
   dashCtx.detail[uid] = html;
   body.innerHTML = html;
 }
@@ -4568,6 +4944,9 @@ $('dash-body').addEventListener('click', async e=>{
     if(r && r.ok) renderDash();
     return;
   }
+  const kf = e.target.closest('.k-f');
+  if(kf){ tzF = kf.dataset.f; drawDash(); return; }
+  if(e.target.closest('.k-quiet')){ tzQuietOpen = !tzQuietOpen; drawDash(); return; }
   if(e.target.closest('#dash-all')){ dashShowAll = true; drawDash(); return; }
   if(e.target.closest('#dash-mine')){ dashShowAll = false; drawDash(); return; }
   const g = e.target.closest('.grp');
@@ -4621,13 +5000,44 @@ async function loadRecipients(){
     || '<option value="">보낼 상대가 없다</option>';
   mcClass.onchange = ()=>{ $('mc-to').style.display = mcClass.value ? 'none' : 'block'; };
 }
+function joinFoldHtml(joins, tot){
+  /* -82 — 교직원 쪽지함: [가입 알림]은 한 줄로 묶고, 누르면 이름 · 반 · 날짜만 편다 */
+  if(!joins.length) return '';
+  const unread = joins.filter(m=>!m.read_at).length;
+  const d0 = new Date(joins[0].created_at);
+  return '<div class="k-join"><button type="button" class="k-join-h"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="8.2" r="3.6"></circle><path d="M3 20c0-3.7 3-6.2 7-6.2 1.6 0 3 .4 4.2 1.1"></path><path d="M18.5 14v6M15.5 17h6"></path></svg></span>'
+    +'<span class="t"><b>가입 알림 '+tot+'건</b><small>'+(unread ? '새로 온 것 '+unread+'건'+((unread >= joins.length && tot > joins.length) ? ' 이상' : '')+' · ' : '')+'가장 최근 '+(d0.getMonth()+1)+'/'+d0.getDate()+'</small></span><i>펴기 ▾</i></button>'
+    +'<div class="k-join-b">'+joins.map(m=>{
+      const d = new Date(m.created_at);
+      const c = ((m.body||'').match(/\(([^)]+)\)/) || [])[1] || '';
+      return '<div class="k-join-r"><b>'+(m.read_at ? '' : '<u></u>')+esc(msgNames[m.sender] || '새 학생')+'</b><span>'+esc(c)+'</span><i>'+(d.getMonth()+1)+'/'+d.getDate()+'</i></div>';
+    }).join('')+(tot > joins.length ? '<div class="k-join-more">최근 '+joins.length+'건만 보여요.</div>' : '')+'</div></div>';
+}
 async function renderMsgs(){
   const box = $('msg-list');
   box.innerHTML = '<div class="note">불러오는 중…</div>';
-  const r = await api('/rest/v1/messages?select=*&order=created_at.desc&limit=200');
-  if(!r || !r.ok){ box.innerHTML = '<div class="note">불러오기 실패 — 인터넷 연결을 확인해 주세요.</div>'; return; }
-  const rows = await r.json();
-  box.innerHTML = weeklyReportCard() + rows.map(m=>{
+  const isJoin = m=>(m.body||'').indexOf('[가입 알림]') === 0;
+  let rows = null, joins = [], joinTot = 0;
+  if(isStaff()){
+    /* -82 — 가입 알림을 따로 받는다. 사람이 쓴 쪽지가 알림에 밀려 목록 밖으로 나가는 일을 막는다 */
+    const JOIN = encodeURIComponent('[가입 알림]') + '*';
+    const [ra, rj] = await Promise.all([
+      api('/rest/v1/messages?select=*&order=created_at.desc&limit=200&body=not.like.'+JOIN),
+      api('/rest/v1/messages?select=id,sender,recipient,body,created_at,read_at&order=created_at.desc&limit=30&body=like.'+JOIN, {headers:{'Prefer':'count=exact'}})
+    ]);
+    if(ra && ra.ok && rj && rj.ok){
+      rows = await ra.json(); joins = await rj.json();
+      const cr = rj.headers.get('content-range'), mt = cr && cr.match(/\/(\d+)$/);
+      joinTot = mt ? Math.max(+mt[1], joins.length) : joins.length;
+    }
+  }
+  if(!rows){
+    const r = await api('/rest/v1/messages?select=*&order=created_at.desc&limit=200');
+    if(!r || !r.ok){ box.innerHTML = '<div class="note">불러오기 실패 — 인터넷 연결을 확인해 주세요.</div>'; return; }
+    rows = await r.json();
+    if(isStaff()){ joins = rows.filter(isJoin); rows = rows.filter(m=>!isJoin(m)); joinTot = joins.length; }
+  }
+  box.innerHTML = (weeklyReportCard() + joinFoldHtml(joins, joinTot) + rows.map(m=>{
     const sent = DB.auth && m.sender === DB.auth.uid;
     const other = sent ? m.recipient : m.sender;
     const nm = msgNames[other] || (sent ? '상대' : '학생');
@@ -4640,13 +5050,19 @@ async function renderMsgs(){
       +'<div class="mb">'+esc(m.body)+'</div>'
       +(!sent?'<div class="mact"><button class="msg-reply" data-to="'+esc(m.sender)+'">답장</button></div>':'')
       +'</div>';
-  }).join('') || '<div class="note">주고받은 쪽지가 없어요.'+(isStaff()?'':' 궁금한 것이 있으면 선생님께 첫 쪽지를 보내 보세요.')+'</div>';
-  if(rows.some(m=>DB.auth && m.recipient===DB.auth.uid && !m.read_at)){
+  }).join('')) || '<div class="note">주고받은 쪽지가 없어요.'+(isStaff()?'':' 궁금한 것이 있으면 선생님께 첫 쪽지를 보내 보세요.')+'</div>';
+  if(rows.concat(joins).some(m=>DB.auth && m.recipient===DB.auth.uid && !m.read_at)){
     await api('/rest/v1/messages?recipient=eq.'+DB.auth.uid+'&read_at=is.null',
       {method:'PATCH', headers:{'Prefer':'return=minimal'}, body: JSON.stringify({read_at: new Date().toISOString()})});
     DB.unreadCount = 0;
+    msgBadges();
   }
 }
+$('msg-list').addEventListener('click', e=>{
+  const jh = e.target.closest('.k-join-h'); if(!jh) return;
+  const on = jh.parentNode.classList.toggle('open');
+  jh.lastElementChild.textContent = on ? '접기 ▴' : '펴기 ▾';
+});
 $('m-msg').addEventListener('click', async ()=>{
   go('scr-msg');
   $('msg-compose').style.display = 'none';
@@ -4694,6 +5110,10 @@ $('msg-list').addEventListener('click', e=>{
 
 /* ════════ 계정 관리 (관리자) ════════ */
 $('m-admin').addEventListener('click', ()=>{ $('ad-notice').value = DB.notice || ''; adminGroup = null; $('admin-q').value = ''; go('scr-admin'); renderAdmin(); });
+$('ad-set-h').addEventListener('click', ()=>{
+  const on = $('ad-set').classList.toggle('open');
+  $('ad-set-h').lastElementChild.textContent = on ? '접기 ▴' : '펴기 ▾';
+});
 let adminProfs = null;
 async function renderAdmin(){
   const box = $('admin-body');
@@ -4925,6 +5345,9 @@ function go(id){
   document.querySelector('.app').classList.toggle('notab', !isMain);   /* -81 — 탭이 없는 화면은 아래 여백을 줄인다 */
   if(!isMain && !isAuth) $('top-ttl').textContent = (id==='scr-spell' && typeof SP!=='undefined' && SP) ? (SP.mean?'뜻 쓰기':(SP.listen?'듣기':'스펠링 쓰기')) : (TITLES[id]||'');
   document.querySelectorAll('#tabbar .tab').forEach(t=>t.classList.toggle('on', t.dataset.go===id));
+  /* -82 — 학생은 쪽지 탭이 없다. 쪽지함에 있는 동안 내 정보 탭을 켜 둔다 */
+  if(id==='scr-msg' && document.body.classList.contains('stu-tab4')){ const pt = document.querySelector('#tabbar .tab[data-go="scr-profile"]'); if(pt) pt.classList.add('on'); }
+  if(id!=='scr-dash') document.querySelector('.app').classList.remove('k-wide');   /* -82 — 넓은 판은 학생 학습 현황에서만 */
   if(id==='scr-home') renderHome();
   if(id==='scr-stats'){ arTab = 'lg'; renderStats(); }   /* -81 — 새로 들어오면 리그 탭부터 */
   if(id==='scr-profile') renderProfile();
@@ -4997,12 +5420,17 @@ function renderHome(){
   $('m-quiz').disabled = (n<5);
   $('m-wrong').disabled = (wn===0);
   const badge = $('wrong-badge'); badge.style.display = wn?'inline-block':'none'; badge.textContent = wn;
-  $('staff-zone').style.display = isStaff() ? 'block' : 'none';
-  $('btn-lists').style.display = isStaff() ? '' : 'none';
-  $('m-admin').style.display = isAdmin() ? 'flex' : 'none';
-  const mb = $('msg-badge');
-  if(DB.unreadCount > 0){ mb.textContent = DB.unreadCount; mb.style.display='inline-block'; }
-  else mb.style.display='none';
+  /* -82 — 교직원 홈은 반 소식이 먼저다(학생용 카드는 접어 둔다). 학생은 쪽지 탭 없이 탭 넷 */
+  const staff = isStaff();
+  document.body.classList.toggle('tz-on', staff);
+  if(!staff){ document.body.classList.remove('tz-open'); $('tz-try-i').textContent = '펴기 ▾'; }
+  document.body.classList.toggle('stu-tab4', !!(DB.profile && DB.profile.role==='student'));
+  $('staff-zone').style.display = staff ? 'block' : 'none';
+  $('btn-lists').style.display = staff ? '' : 'none';
+  $('m-admin').style.display = isAdmin() ? '' : 'none';
+  $('tz-tools').className = 'tz-tools n' + (isAdmin() ? 4 : 3);
+  if(staff){ $('home-greet').textContent = ((DB.profile && DB.profile.name) || '') + ' 선생님, 오늘 반 소식이에요'; tzHome(); }
+  msgBadges();
 }
 /* ── 목표 설정 모달 — 하루 문항 목표 + 스트릭 목표 ── */
 function renderGoalModal(){
@@ -5386,6 +5814,8 @@ function renderProfile(){
   $('pf-avatar').style.cursor = (DB.profile && DB.profile.role==='student' && g.items && g.items.avatar_pass) ? 'pointer' : '';
   const bs = document.getElementById('badge-shelf');
   if(bs) bs.innerHTML = (DB.profile && DB.profile.role==='student') ? badgeShelfHTML() : '';
+  $('pf-msg').style.display = (DB.profile && DB.profile.role==='student') ? 'flex' : 'none';   /* -82 — 학생 쪽지함은 여기서 연다 */
+  msgBadges();
 }
 /* ── 🧸 아바타 자유 이용권 — 61종 도감에서 골라 끼기 ── */
 function openAvatarPick(){
@@ -6313,7 +6743,7 @@ async function renderLeaguePersonal(){
   el.innerHTML = html + (ghost ? ghostNote : tail) + gap;
 }
 /* ════════ 시작 ════════ */
-const APP_VERSION = '2.19.0';
+const APP_VERSION = '2.20.0';
 let updLast = 0;
 async function checkUpdate(){
   if(sessionStorage.getItem('voca-upd-tried')===APP_VERSION) return;
@@ -7467,7 +7897,7 @@ function renderAssignList(){
     return;
   }
   const as = DB.assigns||[];
-  if(!as.length){ box.innerHTML = '<div class="note">아직 낸 과제가 없어요. 위에서 첫 과제를 내 보세요.</div>'; return; }
+  if(!as.length){ box.innerHTML = '<div class="note">아직 낸 과제가 없어요. 아래 단추로 첫 과제를 내 보세요.</div>'; return; }
   const pad = n=>String(n).padStart(2,'0');
   box.innerHTML = as.slice().sort((a,b)=>(Date.parse(b.due_at)||0)-(Date.parse(a.due_at)||0)).map(a=>{
     const due = new Date(a.due_at);
@@ -7538,6 +7968,7 @@ $('as-create').addEventListener('click', async ()=>{
   }
   toast('과제를 냈어요');
   $('as-title').value = '';
+  asFold(false); window.scrollTo(0,0);   /* -82 — 폼을 접고 낸 과제 목록을 보여 준다 */
   noAssignFlag = false;
   await pullAssignments();
   renderAssignList();
@@ -7552,6 +7983,21 @@ $('as-list-body').addEventListener('click', async e=>{
   scheduleSave(); renderAssignList(); toast('삭제했어요');
 });
 /* ════════ 주간 리포트 ════════ */
+/* -82 — 과제 화면: 낸 과제가 먼저 보이고, 새로 내는 폼은 단추를 눌러 편다 */
+let asNewOnce = false;
+function asFold(open){
+  $('as-form').classList.toggle('open', open);
+  $('as-new').textContent = open ? '새 과제 접기' : '＋ 새 과제 내기';
+}
+$('as-new').addEventListener('click', ()=>{
+  const open = !$('as-form').classList.contains('open');
+  asFold(open);
+  if(open && !asNewOnce){ asNewOnce = true; setAsKind('test'); }   /* 처음 펼 때만 셀프테스트를 골라 둔다 */
+});
+$('ex-new').addEventListener('click', ()=>{
+  const on = $('ex-form').classList.toggle('open');
+  $('ex-new').lastElementChild.textContent = on ? '접기 ▴' : '펴기 ▾';
+});
 function weeklyReportCard(){
   const g = ensureGame();
   const rp = g.report;
@@ -7606,9 +8052,10 @@ async function ensureWeeklyReport(){
   }catch(e){}
 }
 /* ════════ 새 기능 안내 ════════ */
-const APP_VER = '2026.07.27-81';   /* '새 기능 안내' 팝업의 열쇠 — 새 기능이 없는 버그 수정에서는 건드리지 않는다 (바꾸면 전 학생에게 안내 팝업이 다시 뜬다) */
-['ver-tag','ver-tag2'].forEach(id=>{ const el = document.getElementById(id); if(el) el.textContent = '앱 버전 ' + '2026.07.27-81'; });
+const APP_VER = '2026.07.27-82';   /* '새 기능 안내' 팝업의 열쇠 — 새 기능이 없는 버그 수정에서는 건드리지 않는다 (바꾸면 전 학생에게 안내 팝업이 다시 뜬다) */
+['ver-tag','ver-tag2'].forEach(id=>{ const el = document.getElementById(id); if(el) el.textContent = '앱 버전 ' + '2026.07.27-82'; });
 const WN_ITEMS = [
+ ['✉️','쪽지함이 내 정보로 옮겨 갔어요','아래 탭이 <b>홈 · 단어장 · 아레나 · 내 정보</b> 넷으로 줄었어요. 쪽지함은 <b>내 정보</b> 맨 위에 있어요. 선생님 쪽지가 오면 홈 맨 위에서 바로 알려 드려요'],
  ['🎨','화면이 새 옷을 입었어요','앱 색이 <b>진남색과 노랑</b>으로 바뀌었어요. 홈에서는 <b>골라서 공부하기</b>가 오늘 학습 바로 아래로 올라왔고, 아레나는 <b>리그 · 성장 · 전당 · 내 기록 · 상점</b> 다섯 탭으로 나뉘었어요. 공부하는 방법과 기록은 그대로예요'],
  ['🚀','오늘 학습 — 단추 하나로','홈 맨 위의 <b>오늘 학습</b>을 누르면 밀린 복습 → 새 단어 한 세트 → 확인 퀴즈가 차례로 이어져요. 무엇부터 할지 고민하지 않아도 돼요. 플래시카드·퀴즈·스펠링은 아래 <b>골라서 공부하기</b>에 그대로 있어요'],
  ['🧩','단어장을 세트로 끊어서','긴 단어장은 <b>10~15단어 세트</b>로 나눠서 공부해요. 플래시카드·스펠링·듣기·뜻 쓰기를 누르면 세트를 고를 수 있고, 전체를 한 번에 볼 수도 있어요'],
@@ -7650,6 +8097,7 @@ const WN_ITEMS = [
  ['📲','홈 화면 설치','내 정보 → 홈 화면에 설치. 앱처럼 열리고, 복습 알림도 받을 수 있어요']
 ];
 const WN_STAFF = [
+ ['🏫','선생님 홈 · 학생 학습 현황이 바뀌었습니다','홈을 열면 <b>오늘 반 소식</b>이 먼저 보입니다. 오늘 공부한 학생 · 이번 주 공부한 학생 · 복습이 밀린 학생 수와 반별 막대입니다. 학생용 공부 카드는 아래 <b>학생 화면으로 공부해 보기</b>를 누르면 펴집니다. <b>학생 학습 현황</b>은 반마다 한 줄로 요약되고, 학생 줄에 최근 7일 · 밀린 복습 · 정답률이 나옵니다. 과제 화면은 낸 과제가 먼저 보이고, 가입 알림 쪽지는 한 줄로 묶입니다. 학생 화면은 쪽지 탭이 내 정보 안으로 들어갔습니다(서버 SQL 설치 불필요)'],
  ['🎨','화면 디자인이 바뀌었습니다','앱 색이 진남색과 노랑으로 바뀌었습니다. 학생 홈은 <b>골라서 공부하기</b>가 오늘 학습 바로 아래로 올라왔고, 아레나는 <b>리그 · 성장 · 전당 · 내 기록 · 상점</b> 다섯 탭으로 나뉩니다. 기능과 기록은 그대로입니다(서버 SQL 설치 불필요)'],
  ['🚀','오늘 학습 · 세트 · 메모리 락 규칙','학생 홈 맨 위에 <b>오늘 학습</b> 단추가 생겼습니다 — 밀린 복습 → 새 단어 한 세트(10~15단어) → 확인 퀴즈를 차례로 돌립니다. 메모리 락은 틀리면 한 단계 내려가고, 두 달 넘게 밀린 단어는 1일차부터 하루 15개씩 다시 시작합니다. 퀴즈 보기에는 혼동어·철자가 닮은 단어가 먼저 나오고, XP는 카드 +1 · 퀴즈 +12 · 쓰기 +20 · 복습 1.5배로 바뀌었습니다(서버 SQL 설치 불필요)'],
  ['🏆','승강 리그 종료 · 단어장 받는 방식','승강 리그 탭을 걷어냈습니다(조 편성이 멈춰 있었습니다). 그리고 학생 기기는 이제 <b>쓰는 단어장만</b> 본문을 받습니다 — 고른 것 · 자기 반으로 지정된 것 · 기록이 있는 것 · 과제에 든 것. 전체 배포 단어장은 목록에 그대로 보이고, 고르는 순간 받습니다. 선생님 화면은 종전과 같습니다'],
