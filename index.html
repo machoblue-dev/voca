@@ -69,11 +69,6 @@
 .lg-row.me{outline:2px solid var(--gold,#F5B841);outline-offset:-2px;border-radius:10px}
 .lg-more{text-align:center;color:var(--soft,#B9AFA3);font-weight:900;padding:1px 0;letter-spacing:.2em}
 .lg-gap{font-size:12.5px;font-weight:800;color:var(--teal-deep,#0E7C6B);background:var(--teal-soft,#E0F4F0);border-radius:11px;padding:7px 11px;margin-top:8px;text-align:center}
-.lg-tierhead{display:flex;flex-direction:column;gap:2px;padding:4px 4px 9px}
-.lg-tierhead b{font-size:15.5px}
-.lg-tierhead span{font-size:12px;font-weight:700;color:var(--ink2,#6B6257)}
-.lg-row.zup{box-shadow:inset 3px 0 0 var(--teal-deep,#0E7C6B)}
-.lg-row.zdn{box-shadow:inset 3px 0 0 var(--red,#E5484D)}
 .bshelf{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
 .bdg{background:var(--card,#fff);border:2px solid var(--line,#EDE6DC);border-radius:14px;padding:10px 3px;text-align:center;opacity:.42}
 .bdg.on{opacity:1;border-color:var(--gold,#F5B841)}
@@ -1029,8 +1024,6 @@ html[data-theme=dark] .hd .logo em{background:var(--red);box-shadow:0 0 10px rgb
 .ch-row{display:flex;align-items:center;gap:10px;width:100%;padding:11px 12px;border-radius:14px;border:2px solid var(--line);background:var(--card);margin-bottom:7px;text-align:left}
 .ch-row .cn{flex:1;min-width:0;font-weight:800;font-size:13.5px;word-break:keep-all}
 .ch-row .ce{font-size:20px;flex:0 0 auto}
-.lg-cheer{flex:0 0 auto;width:28px;height:28px;border-radius:9px;border:2px solid var(--line);background:var(--card2);font-size:13px;line-height:1}
-.lg-cheer:disabled{opacity:.35}
 .cls-boost{display:flex;align-items:center;gap:8px;margin-top:9px;padding:10px 12px;border-radius:13px;background:var(--yellow-soft,#FFF6DF);border:2px solid var(--yellow,#F5B841);font-size:12.5px;font-weight:800;word-break:keep-all;line-break:strict}
 /* 움직임을 싫어하는 기기에서는 멈춘다 */
 @media (prefers-reduced-motion:reduce){.avt.fr-breath,.pfa.fr-breath{animation:none}.lg-row.pl-aurora::before{animation:none}}
@@ -1726,7 +1719,7 @@ html[data-theme=dark] .kkuk{background:var(--red);color:var(--on-red);box-shadow
 <div class="ovl" id="cheer-pick">
   <div class="card pick-modal">
     <h3 id="ch-title">응원 보내기</h3>
-    <div class="desc" id="ch-desc">같은 조 친구를 골라요</div>
+    <div class="desc" id="ch-desc">이번 달 순위표에 있는 친구를 골라요</div>
     <div class="lp-body" id="ch-body"></div>
     <button class="btn block" id="ch-close" style="flex:0 0 auto">닫기</button>
   </div>
@@ -2474,6 +2467,7 @@ $('list-cards').addEventListener('click', async e=>{
   const L = DB.lists.find(l=>l.id===id); if(!L) return;
   if(act==='use'){ DB.activeListId = id; scheduleSave(); renderLists(); toast('"'+L.name+'" 리스트로 바꿨어요'); }
   if(act==='edit'){
+    if(L.lazy){ toast('단어장 본문을 다시 받는 중이에요 — 잠시 뒤 다시 눌러 주세요'); pullLists().then(renderLists); return; }   /* -79 */
     editListId = id;
     $('lf-name').value = L.name; $('lf-tier').value = String(L.tier || 1);
     $('lf-data').value = wordsToTSV(L.words||[]);
@@ -3770,6 +3764,64 @@ async function pullProfile(){
   scheduleSave();
   return true;
 }
+/* ── 단어장 본문은 쓰는 것만 받는다 (-79) ──
+   학생 기기는 목록표는 다 받되 본문(단어)은 '쓰는 단어장'만 받는다. 나머지는 이름과 단어 수만 든
+   빈 껍데기(lazy)로 두었다가 고르는 순간 받는다. 전체 배포가 수백 장으로 늘면서 첫 접속에 전부
+   내려받고, 저장할 때마다 그 전부를 다시 쓰던 것을 줄인다. 교직원은 관리 화면이 본문을 바로 쓰므로
+   종전대로 다 받는다.
+   '쓰는 단어장' — 지금 고른 것 · 내 반으로 지정된 것 · 기록(오답·별·메모리 락·학습 기록)이 있는 것 ·
+   과제와 시험 범위에 든 것 · 이번 접속에서 골라 받은 것.
+   빈 껍데기는 words 가 [] 다 — 기록을 단어와 맞대어 솎는 곳(renderReview·revMigrate)은 lazy 를 건너뛴다. */
+const sessKeepLists = new Set();   /* 이번 접속에서 골라 받은 단어장 — 다음 동기화가 도로 비우지 않게 */
+let healBusy = false;
+function listsLazyOn(){ return !!(DB.profile && DB.profile.role === 'student'); }   /* 프로필을 아직 모르면 종전대로 다 받는다 */
+function listWantSet(){
+  const w = new Set(sessKeepLists), g = DB.game || {};
+  const add = id=>{ if(id) w.add(id); };
+  add(DB.activeListId);
+  Object.keys(DB.wrong||{}).forEach(add);
+  ['stars','rev2','review','revDone'].forEach(k=>Object.keys(g[k]||{}).forEach(add));
+  if(g.flashResume) add(g.flashResume.listId);
+  if(g.openSess) add(g.openSess.lid);
+  (DB.log||[]).forEach(s=>{ if(s) add(s.lid); });
+  (DB.assigns||[]).forEach(a=>{ ((a.list_ids && a.list_ids.length) ? a.list_ids : [a.list_id]).forEach(add); });
+  return w;
+}
+function examScopes(){ return examMine().map(e=>e.scope).filter(Boolean); }
+function listWanted(l, w, scopes){
+  if(w.has(l.id)) return true;
+  if(l.target_classes && l.target_classes.length) return true;
+  return scopes.some(sc=>l.name===sc || grpBaseOf(l.name)===sc);
+}
+async function loadWords(ids){
+  /* 빈 껍데기의 본문을 받아 채운다. 전부 채워졌으면 true */
+  for(let i=0; i<ids.length; i+=40){
+    const q = ids.slice(i, i+40).map(encodeURIComponent).join(',');
+    const r = await api('/rest/v1/word_lists?select=id,words&id=in.('+q+')');
+    if(!r || !r.ok) break;
+    (await r.json()).forEach(x=>{
+      const L = DB.lists.find(l=>l.id===x.id);
+      if(L){ L.words = x.words||[]; delete L.lazy; delete L.wn; sessKeepLists.add(L.id); }
+    });
+  }
+  scheduleSave();
+  return ids.every(id=>{ const L = DB.lists.find(l=>l.id===id); return !!L && !L.lazy; });
+}
+async function ensureWords(lid){
+  const L = DB.lists.find(l=>l.id===lid);
+  if(!L) return false;
+  if(!L.lazy) return true;
+  return await loadWords([lid]);
+}
+async function fillWanted(){
+  /* 기록·과제·시험 범위가 가리키는데 아직 빈 껍데기인 단어장을 채운다. 하나라도 받았으면 true */
+  if(!DB || !DB.auth || !listsLazyOn()) return false;
+  const w = listWantSet(), sc = examScopes();
+  const ids = (DB.lists||[]).filter(l=>l.lazy && listWanted(l, w, sc)).map(l=>l.id);
+  if(!ids.length) return false;
+  await loadWords(ids);
+  return ids.some(id=>{ const L = DB.lists.find(l=>l.id===id); return !!L && !L.lazy; });
+}
 async function pullLists(){
 /* 조건부 동기화: 가벼운 목록표를 먼저 받고, 새로 생겼거나 수정된 리스트만 본문을 내려받는다.
      (전송량 절감 — 무변경 접속은 몇 KB로 끝난다) */
@@ -3777,9 +3829,15 @@ async function pullLists(){
   if(!r || !r.ok) return false;
   const meta = await r.json();
   const cache = {}; (DB.lists||[]).forEach(l=>{ cache[l.id] = l; });
+  const lazyOn = listsLazyOn();   /* -79 — 학생은 쓰는 단어장만 본문을 받는다 */
+  const want = listWantSet(), scopes = examScopes();
+  if(lazyOn && meta.length && !meta.some(m=>m.id===DB.activeListId) && !(DB.exploreList && DB.exploreList.id===DB.activeListId))
+    want.add(meta[0].id);   /* 고른 단어장이 없으면 종전처럼 맨 앞 것이 선택된다 — 그 본문은 받아 둔다 */
+  const wanted = m => !lazyOn || listWanted(m, want, scopes);
   const need = meta.filter(m=>{
+    if(!wanted(m)) return false;
     const c = cache[m.id];
-    return !c || !c.updated_at || c.updated_at !== m.updated_at || !Array.isArray(c.words);
+    return !c || c.lazy || !c.updated_at || c.updated_at !== m.updated_at || !Array.isArray(c.words);
   }).map(m=>m.id);
   const full = {};
   for(let i=0; i<need.length; i+=40){
@@ -3788,18 +3846,35 @@ async function pullLists(){
     if(!r2 || !r2.ok) return false;
     (await r2.json()).forEach(x=>{ full[x.id] = x.words||[]; });
   }
-  DB.lists = meta.map(m=>({
-    id: m.id, name: m.name, updated_at: m.updated_at,
-    published: (m.published !== false), created_name: m.created_name || null,
-    tier: m.tier || 1, sort_order: (m.sort_order == null ? null : m.sort_order),
-    target_classes: m.target_classes||null,
-    words: (m.id in full) ? full[m.id] : (cache[m.id] ? cache[m.id].words : null)
-  })).filter(l=>Array.isArray(l.words));
+  DB.lists = meta.map(m=>{
+    const c = cache[m.id];
+    const o = {
+      id: m.id, name: m.name, updated_at: m.updated_at,
+      published: (m.published !== false), created_name: m.created_name || null,
+      tier: m.tier || 1, sort_order: (m.sort_order == null ? null : m.sort_order),
+      target_classes: m.target_classes||null,
+      words: (m.id in full) ? full[m.id] : (c ? c.words : null)
+    };
+    if(!wanted(m)){   /* 안 쓰는 단어장 — 본문 없이 이름과 단어 수만 든다 */
+      let wn = null;
+      if(c && c.updated_at === m.updated_at) wn = c.lazy ? (c.wn == null ? null : c.wn) : (Array.isArray(c.words) ? c.words.length : null);
+      o.words = []; o.lazy = 1; o.wn = wn;
+    }
+    return o;
+  }).filter(l=>Array.isArray(l.words));
+  if(DB.lists.some(l=>l.lazy && l.wn == null)){   /* 단어 수를 모르는 껍데기가 있을 때만 목록 함수에서 수를 받는다 */
+    const rc = await api('/rest/v1/rpc/browse_catalog', {method:'POST', body:'{}'});
+    if(rc && rc.ok){
+      const cnt = {}; ((await rc.json())||[]).forEach(x=>{ cnt[x.id] = x.wcount; });
+      DB.lists.forEach(l=>{ if(l.lazy && l.wn == null && cnt[l.id] != null) l.wn = cnt[l.id]; });
+    }
+  }
   /* 탐험으로 가져온 단어장 복원 — 서버 목록에는 없으므로 동기화 때마다 다시 붙인다.
      (학생이 고른 남의 단어장이 새로고침 후 사라지고 메모리 락 복습까지 끊기던 문제의 수정) */
   if(DB.exploreList && !DB.lists.find(l=>l.id===DB.exploreList.id)) DB.lists.push(DB.exploreList);
   if(!DB.lists.find(l=>l.id===DB.activeListId)) DB.activeListId = DB.lists.length ? DB.lists[0].id : null;
   scheduleSave();
+  await fillWanted();   /* 받는 사이에 새로 고른 단어장이 있으면 마저 채운다 */
   return true;
 }
 /* 오답 병합 — 단어마다 '마지막에 손댄 쪽'이 이긴다.
@@ -3883,6 +3958,7 @@ document.addEventListener('visibilitychange', async ()=>{
   if(Date.now() - lastPullT < 60000) return;
   lastPullT = Date.now();
   const ok = await pullProgress();
+  if(ok) await fillWanted();
   if(ok && curScr === 'scr-home') renderHome();
 });
 /* ════════ 진행 중 학습 서버 반영 ════════
@@ -4007,6 +4083,7 @@ async function fullSync(){
   pullNotice();
   await pullLists();
   const okG = await pullProgress();
+  await fillWanted();   /* -79 — 서버에서 받은 기록이 가리키는 단어장 본문을 채운다 */
   await pullUnread();
   pullAssignments();   /* v2.2 — 과제. 서버 미설치·실패여도 앱 흐름을 막지 않는다 */
   pullExams();         /* 🗓️ 시험 역산 — exams 표 미설치면 조용히 숨는다 */
@@ -4604,7 +4681,8 @@ function renderHome(){
   fetchClsBoost().then(()=>{ const c = document.getElementById('cls-boost-card'); if(c) c.innerHTML = clsBoostHTML(); });
   { const c = document.getElementById('cls-boost-card'); if(c) c.innerHTML = clsBoostHTML(); }
   const curL = DB.lists.find(l=>l.id===DB.activeListId);
-  $('home-list-cur').textContent = curL ? ((TIERS[curL.tier||1]||TIERS[1]).e+' '+curL.name+' ('+(curL.words||[]).length+')')
+  if(curL && curL.lazy && !healBusy){ healBusy = true; ensureWords(curL.id).then(ok=>{ healBusy = false; if(ok && curScr==='scr-home') renderHome(); }); }   /* -79 */
+  $('home-list-cur').textContent = curL ? ((TIERS[curL.tier||1]||TIERS[1]).e+' '+curL.name+' ('+(curL.lazy ? (curL.wn == null ? '…' : curL.wn) : (curL.words||[]).length)+')')
     : (DB.lists.length ? '단어장을 골라 주세요' : '배포된 리스트 대기 중');
   $('home-list-btn').disabled = !DB.lists.length;
   const L = activeList();
@@ -4678,7 +4756,7 @@ function renderListPick(){
     const mk = multi ? (' · '+((isT || k>0) ? (k+1)+'번째' : '대표')) : tag;
     return '<button type="button" class="lp-row'+(on?' on':'')+'" data-pick="'+esc(l.id)+'">'
     +'<span class="lt">'+(TIERS[l.tier||1]||TIERS[1]).e+' '+esc(l.name)+'</span>'
-    +'<span class="lc">'+(l.words||[]).length+'개'+(on?mk:'')+'</span></button>';
+    +'<span class="lc">'+(l.lazy ? (l.wn == null ? '' : l.wn+'개') : (l.words||[]).length+'개')+(on?mk:'')+'</span></button>';
   };
   const lpT = $('lp-title'), lpD = $('lp-desc'), lpC = $('lp-close');
   if(lpT) lpT.textContent = multi ? '단어장 고르기 — 여러 개' : '단어장 고르기';
@@ -4697,7 +4775,7 @@ function renderListPick(){
 }
 $('home-list-btn').addEventListener('click', ()=>{ lpMode = 'home'; renderListPick(); $('list-pick').classList.add('on'); });
 $('lp-close').addEventListener('click', ()=>{ $('list-pick').classList.remove('on'); lpMode = 'home'; });
-$('list-pick').addEventListener('click', e=>{
+$('list-pick').addEventListener('click', async e=>{
   if(e.target === $('list-pick')){ $('list-pick').classList.remove('on'); lpMode = 'home'; return; }
   const gh = e.target.closest('.li-grp-h');
   if(gh){
@@ -4706,8 +4784,14 @@ $('list-pick').addEventListener('click', e=>{
   }
   const r = e.target.closest('.lp-row');
   if(r){
-    const L = DB.lists.find(l=>l.id===r.dataset.pick); if(!L) return;
+    let L = DB.lists.find(l=>l.id===r.dataset.pick); if(!L) return;
     if(lpMode === 'exam'){ examScopePick(L.name); return; }
+    if(L.lazy){   /* -79 — 본문을 아직 안 받은 단어장은 고르는 순간 받는다 */
+      const lc = r.querySelector('.lc'); if(lc) lc.textContent = '받는 중…';
+      const got = await ensureWords(L.id);
+      L = DB.lists.find(l=>l.id===r.dataset.pick);
+      if(!got || !L || L.lazy){ toast('단어장을 받지 못했어요 — 인터넷 연결을 확인해 주세요'); renderListPick(); return; }
+    }
     if(lpMode === 'test'){     /* 시험지용 — 담고 빼기를 반복하도록 모달은 열어 둔다 */
       const has = tLists.indexOf(L.id) >= 0;
       if(has && tLists.length <= 1){ toast('단어장은 하나 이상 담아야 해요'); return; }
@@ -4732,7 +4816,7 @@ $('list-pick').addEventListener('click', e=>{
     toast('"'+L.name+'" 단어장으로 바꿨어요');
   }
 });
-$('btn-lists').addEventListener('click', ()=>{ renderLists(); go('scr-lists'); loadClassSuggest(); });
+$('btn-lists').addEventListener('click', async ()=>{ if(DB.lists.some(l=>l.lazy)) await pullLists(); renderLists(); go('scr-lists'); loadClassSuggest(); });
 async function loadClassSuggest(){
   const r = await api('/rest/v1/profiles?select=class_name');
   if(!r || !r.ok) return;
@@ -5245,54 +5329,6 @@ async function fetchLeague(period){
 }
 let leagueCache = {};
 
-/* ── 🏆 승강 리그 — 20~25명 조에서 겨루고 매주 월요일 승급·강등 (서버 미설치 시 탭이 숨는다) ── */
-const TIER_L = [['🥉','브론즈'],['🥈','실버'],['🥇','골드']];
-let lgGroupMissing = false, lgGroupCache = null;
-async function fetchLeagueGroup(){
-  const now = Date.now();
-  if(lgGroupCache && (now - lgGroupCache.t) < 3*60*1000) return lgGroupCache.d;
-  const r = await api('/rest/v1/rpc/league_my_group', {method:'POST', body:'{}'});
-  if(!r) return null;
-  if(r.status === 404){ lgGroupMissing = true; return null; }
-  if(!r.ok) return null;
-  const d = await r.json();
-  lgGroupCache = {t: now, d};
-  return d;
-}
-async function renderLeagueGroup(){
-  const el = document.getElementById('lg-body'); if(!el) return;
-  const rows = await fetchLeagueGroup();
-  if(lgGroupMissing){ lgView = 'p'; if(curScr==='scr-stats') renderStats(); return; }
-  if(!rows){ el.innerHTML = '<div class="note">불러오지 못했어요. 잠시 후 다시 열어 보세요.</div>'; return; }
-  if(!rows.length){
-    el.innerHTML = '<div class="note">이번 주 조 편성 전이에요. <b>다음 주 월요일 새벽</b>, 🥉 브론즈에서 합류합니다!<br>그때까지 점수를 예열해 두자 💪</div>';
-    return;
-  }
-  const g = ensureGame();
-  const t = rows[0], zone = t.zone||1, gsize = t.gsize||rows.length;
-  const upN = (t.tier < 2) ? zone : 0, dnN = (t.tier > 0) ? zone : 0;
-  const T = TIER_L[t.tier] || TIER_L[0];
-  const head = '<div class="lg-tierhead"><b>'+T[0]+' '+T[1]+' '+t.grp+'조</b><span>'+gsize+'명 · 점수 = 푼 문항＋맞힌 문항'
-    + (upN? ' · 상위 '+upN+' <b style="color:var(--teal-deep)">↑승급</b>':'')
-    + (dnN? ' · 하위 '+dnN+' <b style="color:var(--red)">↓강등</b>':'')+'</span></div>';
-  el.innerHTML = head + rows.map(r=>{
-    const up = upN && r.rn <= upN, dn = dnN && r.rn > gsize - dnN;
-    return '<div class="lg-row r'+r.rn+(r.me?' me':'')+(up?' zup':'')+(dn?' zdn':'')+plateCls(r)+'">'
-      +'<span class="rank">'+r.rn+'</span>'
-      +'<span class="avt'+frameCls(r)+'">'+esc(r.avatar||'🙂')+'</span>'
-      +'<span class="who"><span class="nk">'+esc(r.nick||'')+(r.me?' <span class="mebadge">나</span>':'')+'</span>'
-      +'<span class="sg">'+titleHTML(r)+esc((r.mname? r.mname+' · ':'')+(r.cls||''))+'</span></span>'
-      +'<span class="wxp">'+Number(r.score||0).toLocaleString('ko-KR')+'점'+(up?' ↑':dn?' ↓':'')+'</span>'
-      +(r.me ? '' : '<button type="button" class="lg-cheer" data-cheer="'+esc(r.nick||'')+'" aria-label="응원 보내기">📣</button>')
-      +'</div>';
-  }).join('')
-  + '<div class="lg-gap">'+(t.tier===2 ? '👑 최상위 골드 — 자리를 지켜라!' : '월요일 새벽에 판이 다시 짜여요 — 이번 주 안에 순위를 끌어올리자')+'</div>';
-}
-
-document.addEventListener('click', e=>{
-  const c = e.target.closest('[data-cheer]');
-  if(c && c.dataset.cheer) openCheerPick(c.dataset.cheer);
-});
 /* ── 성장 랭킹 — 지난주보다 더 푼 문항 수로 겨루는 판 (서버 함수 league_growth, 미설치 시 조용히 접힘) ── */
 let growthCache = null, growthMissing = false;
 async function fetchGrowth(){
@@ -5332,7 +5368,7 @@ const SHOP = [
   {c:'오늘',   k:'boost_x2',      e:'⚡', n:'XP 2배권 — 오늘 하루',  d:'오늘 자정까지 얻는 XP가 두 배가 돼요 · 순위 점수와는 상관없어요', cost:500, type:'boost', x:2},
   {c:'오늘',   k:'boost_x3we',    e:'🎉', n:'주말 3배권 — 오늘 하루', d:'토·일에만 살 수 있어요. 오늘 자정까지 XP가 세 배!', cost:1200, type:'boost', x:3, we:true},
   {c:'오늘',   k:'snooze',        e:'😴', n:'복습 미루기권',        d:'오늘 할 메모리 락을 내일로 미뤄요 · 단계는 그대로 · 하루에 한 장만', cost:200, type:'stock'},
-  {c:'친구',   k:'cheer',         e:'📣', n:'응원 보내기',        d:'같은 조 친구에게 응원 한 장 · 하루 3장까지 · 같은 친구에게는 하루 한 번', cost:100, type:'cheer'},
+  {c:'친구',   k:'cheer',         e:'📣', n:'응원 보내기',        d:'순위표 친구에게 응원 한 장 · 하루 3장까지 · 같은 친구에게는 하루 한 번', cost:100, type:'cheer'},
   {c:'친구',   k:'class_boost',   e:'🏫', n:'우리 반 전체 부스트', d:'오늘 우리 반 모두의 XP가 20% 올라요 · 반마다 하루 한 번뿐이에요', cost:5000, type:'classboost'},
   {c:'칭호',   k:'title_pack',    e:'🏷️', n:'칭호 다섯 묶음',        d:'아래 칭호 다섯을 한 번에 — 낱개로 사는 것보다 1,000P 싸요', cost:3000, type:'bundle', give:['title_hunter','title_dawn','title_crusher','title_nonstop','title_quiet']},
   {c:'칭호',   k:'title_hunter',  e:'🎯', n:'칭호 — 단어 사냥꾼',     d:'순위표에서 내 이름 아래에 붙어요', cost:800, type:'title'},
@@ -5527,9 +5563,10 @@ const CHEERS = [
 const CHEER_COST = 100;
 let cheerTo = null;      /* 고른 친구 닉네임. 없으면 친구 고르는 화면 */
 let cheerSending = false;
+let cheerRows = [];     /* 친구 고르는 화면에 띄울 줄 — 이번 달 개인전 순위표에서 가져온다 (-79, 승강 리그를 걷어낸 뒤) */
 async function openCheerPick(nick){
   cheerTo = nick || null;
-  if(!cheerTo && !lgGroupCache) await fetchGroup();
+  if(!cheerTo) cheerRows = (await fetchLeague('m')) || [];
   renderCheerPick();
   $('cheer-pick').classList.add('on');
 }
@@ -5537,13 +5574,13 @@ function renderCheerPick(){
   const t = $('ch-title'), d = $('ch-desc'), b = $('ch-body');
   if(!cheerTo){
     const g = ensureGame();
-    const rows = ((lgGroupCache && lgGroupCache.d) || []).filter(r=>!r.me && r.nick);
+    const rows = cheerRows.filter(r=>!r.me && r.nickname).slice(0, 50);
     t.textContent = '응원 보내기';
-    d.textContent = '같은 조 친구를 골라요 · 한 장에 '+fmtXp(CHEER_COST)+' P';
+    d.textContent = '이번 달 순위표에 있는 친구를 골라요 · 한 장에 '+fmtXp(CHEER_COST)+' P';
     b.innerHTML = rows.length
-      ? rows.map(r=>'<button type="button" class="ch-row" data-nick="'+esc(r.nick)+'">'
-          +'<span class="ce">'+esc(r.avatar||'🙂')+'</span><span class="cn">'+esc(r.nick)+'</span></button>').join('')
-      : '<div class="note">같은 조에 아직 친구가 없어요. 월요일 새벽에 조가 새로 짜여요.</div>';
+      ? rows.map(r=>'<button type="button" class="ch-row" data-nick="'+esc(r.nickname)+'">'
+          +'<span class="ce">'+esc(r.avatar||'🙂')+'</span><span class="cn">'+esc(r.nickname)+'</span></button>').join('')
+      : '<div class="note">이번 달 순위표에 아직 친구가 없어요. 친구가 공부를 시작하면 여기 나타나요.</div>';
     return;
   }
   t.textContent = esc(cheerTo)+'에게';   /* 조사는 붙여 쓴다 */
@@ -5646,8 +5683,8 @@ function renderStats(){
     +'<div class="tchip"><b style="color:var(--teal-deep)">'+(acc==null?'—':acc+'%')+'</b><span>누적 정답률</span></div>'
     +'</div>';
   h += shopSectionHTML();
-  h += '<div class="stat-h">리그<span class="sub">'+(lgView==='l' ? '매주 월요일 새 조 편성 · 승급을 노려라' : (lgView==='p' && lgPeriod==='w' ? '월요일 리셋 · 닉네임으로 표시' : '매달 1일 리셋 · 개인은 닉네임으로 표시'))+'</span></div>'
-    +'<div class="lg-tabs">'+(lgGroupMissing?'':'<button type="button" class="lgt'+(lgView==='l'?' on':'')+'" id="lg-tab-l">🏆 승강 리그</button>')+'<button type="button" class="lgt'+(lgView==='p'?' on':'')+'" id="lg-tab-p">👤 개인전</button><button type="button" class="lgt'+(lgView==='c'?' on':'')+'" id="lg-tab-c">🏫 반 대항전</button></div>'
+  h += '<div class="stat-h">리그<span class="sub">'+(lgView==='p' && lgPeriod==='w' ? '월요일 리셋 · 닉네임으로 표시' : '매달 1일 리셋 · 개인은 닉네임으로 표시')+'</span></div>'
+    +'<div class="lg-tabs">'+'<button type="button" class="lgt'+(lgView==='p'?' on':'')+'" id="lg-tab-p">👤 개인전</button><button type="button" class="lgt'+(lgView==='c'?' on':'')+'" id="lg-tab-c">🏫 반 대항전</button></div>'
     +(lgView==='p' && !lgWeekMissing ? '<div class="lg-tabs lg-per"><button type="button" class="lgt'+(lgPeriod==='m'?' on':'')+'" id="lg-per-m">이번 달</button><button type="button" class="lgt'+(lgPeriod==='w'?' on':'')+'" id="lg-per-w">이번 주</button></div>' : '')
     +'<div class="lg-card" id="lg-body"><div class="lg-row"><span class="who" style="flex:1"><span class="sg">불러오는 중…</span></span></div></div>';
   h += '<div id="growth-sec"><div class="stat-h">📈 성장 랭킹<span class="sub">지난주의 나를 이긴 만큼 오른다 · 월요일 새 출발</span></div>'
@@ -5720,7 +5757,7 @@ async function renderLeaguePersonal(){
   el.innerHTML = html + (ghost ? ghostNote : tail) + gap;
 }
 /* ════════ 시작 ════════ */
-const APP_VERSION = '2.16.0';
+const APP_VERSION = '2.17.0';
 let updLast = 0;
 async function checkUpdate(){
   if(sessionStorage.getItem('voca-upd-tried')===APP_VERSION) return;
@@ -6010,6 +6047,7 @@ function revMigrate(){
     if(!rv){ delete g.review[lid]; moved = true; return; }
     if(g.rev2t && g.rev2t[lid] !== undefined && !(g.rev2 && g.rev2[lid])){ delete g.review[lid]; moved = true; return; } /* 삭제 묘비가 있으면 옛 기록을 살리지 않는다 */
     const L = DB.lists.find(l=>l.id===lid);
+    if(L && L.lazy) return;   /* -79 — 본문을 받은 뒤에 옮긴다 */
     if(!L || !Array.isArray(L.words)){
       if(today - revDayNum(rv.due || 0) > 60){ delete g.review[lid]; moved = true; }
       return;
@@ -6153,6 +6191,7 @@ function renderReview(){
       if(!Object.keys(m).length) delete g.rev2[lid];
       return;
     }
+    if(L.lazy) return;   /* -79 — 본문을 아직 안 받은 단어장: 기록을 건드리지 않고, 받을 때까지 줄만 접어 둔다 */
     const have = new Set(L.words.map(w=>w.word));
     Object.keys(m).forEach(w=>{ if(!have.has(w)) delete m[w]; });
     let dueN = 0, minDue = Infinity, stSet = new Set(), nextDue = Infinity, nextN = 0, nextSt = Infinity;
@@ -6264,7 +6303,6 @@ $('quest-card').addEventListener('click', e=>{
 });
 $('sp-mean').addEventListener('click', e=>{ if(e.target.closest('#sp-say') && SP && SP.deck[SP.i]) speak(SP.deck[SP.i].word); });
 async function renderLeague(){
-  if(lgView === 'l') return renderLeagueGroup();
   if(lgView === 'c') return renderLeagueClass();
   return renderLeaguePersonal();
 }
@@ -6295,11 +6333,11 @@ document.addEventListener('click', e=>{
     if(curScr==='scr-stats') renderStats();
     return;
   }
-  const p = e.target.closest('#lg-tab-p'), c = e.target.closest('#lg-tab-c'), lt = e.target.closest('#lg-tab-l');
-  if(!p && !c && !lt) return;
-  lgView = lt ? 'l' : (p ? 'p' : 'c');
+  const p = e.target.closest('#lg-tab-p'), c = e.target.closest('#lg-tab-c');
+  if(!p && !c) return;
+  lgView = p ? 'p' : 'c';
   if(curScr==='scr-stats'){ renderStats(); return; }
-  document.querySelectorAll('.lgt').forEach(x=>x.classList.toggle('on', x.id === (lt ? 'lg-tab-l' : (p ? 'lg-tab-p' : 'lg-tab-c'))));
+  document.querySelectorAll('.lgt').forEach(x=>x.classList.toggle('on', x.id === (p ? 'lg-tab-p' : 'lg-tab-c')));
   renderLeague();
 });
 /* ════════ 과제 시스템 (v2.2) ════════
@@ -6316,6 +6354,7 @@ async function pullExams(){
   if(!r.ok) return;
   try{ DB.exams = await r.json(); }catch(e){ return; }
   scheduleSave();
+  fillWanted().then(ch=>{ if(ch && curScr==='scr-home') renderExam(); });   /* -79 — 시험 범위 단어장 본문 */
   if(curScr==='scr-home') renderExam();
   if(curScr==='scr-assign') renderExamAdmin();
 }
@@ -6388,10 +6427,15 @@ function openExamView(id){
 }
 $('exam-card').addEventListener('click', e=>{ const b=e.target.closest('.exam-row'); if(b) openExamView(b.dataset.exid); });
 $('ev-close').addEventListener('click', ()=>$('exam-view').classList.remove('on'));
-$('exam-view').addEventListener('click', e=>{
+$('exam-view').addEventListener('click', async e=>{
   if(e.target===$('exam-view')){ $('exam-view').classList.remove('on'); return; }
   const r = e.target.closest('.ev-row'); if(!r) return;
-  const L = DB.lists.find(l=>l.id===r.dataset.lid); if(!L) return;
+  let L = DB.lists.find(l=>l.id===r.dataset.lid); if(!L) return;
+  if(L.lazy){   /* -79 */
+    const got = await ensureWords(L.id);
+    L = DB.lists.find(l=>l.id===r.dataset.lid);
+    if(!got || !L || L.lazy){ toast('단어장을 받지 못했어요 — 인터넷 연결을 확인해 주세요'); return; }
+  }
   DB.activeListId = L.id; scheduleSave();
   const ex = (DB.exams||[]).find(x=>x.id===$('exam-view').dataset.exid);
   $('exam-view').classList.remove('on');
@@ -6455,6 +6499,7 @@ async function pullAssignments(){
   try{ DB.assigns = await r.json(); }catch(e){ return; }
   scheduleSave();
   pullHwResults();   /* 🎯 셀프테스트 — 내 도전 기록 동기화 (미설치·실패여도 조용히 넘어간다) */
+  fillWanted();      /* -79 — 과제가 가리키는 단어장 본문을 미리 받아 둔다 */
   if(curScr==='scr-home') renderHW();
   if(curScr==='scr-assign') renderAssignList();
 }
@@ -6527,9 +6572,16 @@ function renderHW(){
         return '<div class="hw-row"><div class="hw-i"><b>'+esc(a.title||a.list_name)+'</b><span>'+esc(hwListLabel(a))+' · '+hwCond(a)+esc(my)+'</span></div><span class="hw-dday'+dcls+'">'+ddTxt+'</span>'+(canGo?'<button type="button" class="hw-go" data-aid="'+esc(a.id)+'">지금 하기</button>':'')+'</div>';
       }).join('');
 }
-$('hw-card').addEventListener('click', e=>{
+$('hw-card').addEventListener('click', async e=>{
   const b = e.target.closest('.hw-go'); if(!b) return;
   const a = (DB.assigns||[]).find(x=>x.id===b.dataset.aid); if(!a) return;
+  const lz = hwLists(a).filter(x=>x.L && x.L.lazy).map(x=>x.id);   /* -79 — 본문을 아직 안 받은 단어장부터 받는다 */
+  if(lz.length){
+    b.disabled = true;
+    const got = await loadWords(lz);
+    b.disabled = false;
+    if(!got){ toast('단어장을 받지 못했어요 — 인터넷 연결을 확인해 주세요'); return; }
+  }
   if(a.kind==='test'){ startHwTest(a); return; }   /* 🎯 셀프테스트는 전용 흐름으로 — 단어장 확인도 그 안에서 */
   const L = DB.lists.find(l=>l.id===a.list_id);
   if(!L){ toast('이 단어장이 아직 내 목록에 없어요 — 선생님께 문의해 주세요'); return; }
@@ -6924,8 +6976,9 @@ async function ensureWeeklyReport(){
 }
 /* ════════ 새 기능 안내 ════════ */
 const APP_VER = '2026.07.27-75';   /* '새 기능 안내' 팝업의 열쇠 — 새 기능이 없는 버그 수정에서는 건드리지 않는다 (바꾸면 전 학생에게 안내 팝업이 다시 뜬다) */
-['ver-tag','ver-tag2'].forEach(id=>{ const el = document.getElementById(id); if(el) el.textContent = '앱 버전 ' + '2026.07.27-78'; });
+['ver-tag','ver-tag2'].forEach(id=>{ const el = document.getElementById(id); if(el) el.textContent = '앱 버전 ' + '2026.07.27-79'; });
 const WN_ITEMS = [
+ ['🏆','승강 리그는 문을 닫았어요','아레나의 승강 리그 탭이 없어졌어요. <b>개인전 · 반 대항전 · 성장 랭킹</b>은 그대로예요. 응원 보내기는 상점에서 열면 이번 달 순위표에 있는 친구에게 보낼 수 있어요'],
  ['✍️','단어 보고 뜻 쓰기','홈에 <b>뜻 쓰기</b>가 생겼어요. 스펠링과 반대로, 영어 단어를 보고 우리말 뜻을 써요. 뜻이 여러 개면 하나만 써도 되고, 끝맺음이 달라도(소중한·소중하다) 정답이에요. 내가 쓴 말이 표준 뜻과 다른데 뜻이 통한다면 <b>뜻은 맞게 썼어요</b>를 눌러 격려 XP를 받아요'],
  ['🌙','어두운 화면이 기본이 됐어요','이제 앱이 어두운 화면으로 열려요 — 밤 자습 때 눈이 편해요. 밝은 화면이 좋으면 <b>내 정보 → 라이트 모드</b>를 켜 주세요. 언제든 다시 바꿀 수 있어요'],
  ['📣','친구에게 응원 보내기','상점에 <b>📣 응원 보내기</b>(100 P)가 생겼어요. 아레나 승강 리그에서 친구 줄 끝의 📣를 누르거나 상점에서 열면, 정해진 말 8가지 중에 골라 쪽지로 보내요. 하루 3장까지예요. <b>🏫 우리 반 전체 부스트</b>(5,000 P)를 사면 오늘 하루 우리 반 모두의 XP가 20% 올라요 — 반마다 하루 한 번뿐이에요'],
@@ -6960,6 +7013,7 @@ const WN_ITEMS = [
  ['📲','홈 화면 설치','내 정보 → 홈 화면에 설치. 앱처럼 열리고, 복습 알림도 받을 수 있어요']
 ];
 const WN_STAFF = [
+ ['🏆','승강 리그 종료 · 단어장 받는 방식','승강 리그 탭을 걷어냈습니다(조 편성이 멈춰 있었습니다). 그리고 학생 기기는 이제 <b>쓰는 단어장만</b> 본문을 받습니다 — 고른 것 · 자기 반으로 지정된 것 · 기록이 있는 것 · 과제에 든 것. 전체 배포 단어장은 목록에 그대로 보이고, 고르는 순간 받습니다. 선생님 화면은 종전과 같습니다'],
  ['🌙','다크 모드가 기본','앱이 어두운 화면으로 열립니다. 밝은 화면이 필요하면 내 정보 → 라이트 모드를 켜 주세요. 학생 화면도 같은 방식이에요'],
  ['⚙️','묶음 설정 — 대상·티어 한 번에','리스트 관리에서 묶음 머리에 <b>[묶음 설정]</b>이 생겼습니다. 배포 대상 반과 난이도 티어를 묶음 전체에 한 번에 바꿔요. 전체 배포로 올라간 교재를 특정 반으로 좁힐 때 단어장을 하나하나 고치지 않아도 됩니다. 보관함에 있는 것도 함께 바뀌어 복원할 때 옛 대상이 되살아나지 않아요(서버 SQL 설치 불필요)'],
  ['📁','묶음을 통째로 보관해요','리스트 관리에서 묶음 머리에 <b>[묶음 보관]</b>이 생겼습니다. 40개짜리 교재를 하나하나 누르지 않고 한 번에 보관함으로 내립니다. 학생 앱에서는 사라지고 기록은 남으며 언제든 되돌릴 수 있어요. 배포 중인 것만 옮기고 이미 보관된 것은 그대로 둡니다. <b>삭제는 관리자 한 사람에게만 열려 있습니다</b>(서버 SQL 1회 설치 — 단어장 삭제 권한)'],
