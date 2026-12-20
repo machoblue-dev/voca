@@ -1559,6 +1559,13 @@ body.stu-tab4 #m-msg{display:none}
 .k-msgrow .lb small{display:block;font-size:12px;font-weight:700;color:var(--ink2);margin-top:1px}
 .k-msgrow .nw{flex:0 0 auto;font-size:12px;font-weight:900;border-radius:99px;padding:4px 10px;background:var(--red);color:var(--on-red)}
 .k-msgrow > i{font-style:normal;color:var(--ink3);font-weight:900}
+/* ════════ -83 구역 — 가입 화면의 학년 안내 ════════ */
+.su-yr{margin-bottom:10px;padding:13px 12px 12px;border-radius:14px;background:var(--red-soft);border:1.5px solid var(--red-line);color:var(--ink)}
+.su-yr b{display:block;font-size:16px;font-weight:900;line-height:1.4;letter-spacing:-.01em;text-align:center;word-break:keep-all;text-wrap:balance}
+.su-yr em{font-style:normal;color:var(--red)}
+.su-yr-g{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}
+.su-yr-g span{padding:9px 4px 8px;border-radius:11px;background:var(--card);text-align:center;font-size:12.5px;font-weight:800;color:var(--ink2)}
+.su-yr-g i{display:block;margin-top:3px;font-style:normal;font-size:18px;font-weight:900;color:var(--ink)}
 </style>
 </head>
 <body>
@@ -1589,10 +1596,14 @@ body.stu-tab4 #m-msg{display:none}
       <div class="vertag" id="ver-tag"></div>
         <div id="auth-signup" style="display:none">
         <div class="fld"><label>이름 (실명 — 선생님 화면에만 표시돼요)</label><input type="text" id="su-name"></div>
-        <div class="fld"><label>학교와 학년 (예비고1은 반을 골라요)</label>
+        <div class="fld"><label>학교와 학년</label>
+          <div class="su-yr" id="su-yr">
+            <b><em><span id="su-yr-y">2027</span>년에 올라가는 학년</em>으로 골라 주세요</b>
+            <div class="su-yr-g"><span>지금 중3<i>고1</i></span><span>지금 고1<i>2학년</i></span><span>지금 고2<i>3학년</i></span></div>
+          </div>
           <div class="row" style="gap:8px">
             <select id="su-school" style="flex:1.6"><option value="">학교 선택</option></select>
-            <select id="su-grade" style="flex:1"><option value="">학년</option><option value="1">1학년</option><option value="2">2학년</option></select>
+            <select id="su-grade" style="flex:1"><option value="">학년</option><option value="1">1학년</option><option value="2">2학년</option><option value="3">3학년</option></select>
           </div>
         </div>
         <div class="fld"><label>이메일</label><input type="email" id="su-email" autocomplete="username"></div>
@@ -1715,7 +1726,7 @@ body.stu-tab4 #m-msg{display:none}
     <div class="fld"><label>대상 반 — 학교·학년을 골라 [추가]. 아무것도 안 담으면 전체 배포</label>
         <div class="row" style="gap:8px">
           <select id="lf-school" style="flex:1.6"><option value="">학교 선택</option></select>
-          <select id="lf-grade" style="flex:1"><option value="">학년</option><option value="1">1학년</option><option value="2">2학년</option></select>
+          <select id="lf-grade" style="flex:1"><option value="">학년</option><option value="1">1학년</option><option value="2">2학년</option><option value="3">3학년</option></select>
           <button type="button" class="grp-back" id="lf-add" style="flex:0 0 auto">＋ 추가</button>
         </div>
         <div class="tchips" id="lf-target-chips"></div>
@@ -1928,7 +1939,7 @@ body.stu-tab4 #m-msg{display:none}
       <div class="fld" style="margin-top:12px"><label>대상 반 — 아무것도 안 담으면 전체 학생</label>
         <div class="row" style="gap:8px">
           <select id="as-school" style="flex:1.6"><option value="">학교 선택</option></select>
-          <select id="as-grade" style="flex:1"><option value="">학년</option><option value="1">1학년</option><option value="2">2학년</option></select>
+          <select id="as-grade" style="flex:1"><option value="">학년</option><option value="1">1학년</option><option value="2">2학년</option><option value="3">3학년</option></select>
           <button type="button" class="grp-back" id="as-add" style="flex:0 0 auto">＋ 추가</button>
         </div>
         <div class="tchips" id="as-target-chips"></div>
@@ -1949,7 +1960,7 @@ body.stu-tab4 #m-msg{display:none}
       <div class="fld" style="margin-top:12px"><label>대상 반 — 아무것도 안 담으면 전체 학생</label>
         <div class="row" style="gap:8px">
           <select id="ex-school" style="flex:1.6"><option value="">학교 선택</option></select>
-          <select id="ex-grade" style="flex:1"><option value="">학년</option><option value="1">1학년</option><option value="2">2학년</option></select>
+          <select id="ex-grade" style="flex:1"><option value="">학년</option><option value="1">1학년</option><option value="2">2학년</option><option value="3">3학년</option></select>
           <button type="button" class="grp-back" id="ex-add" style="flex:0 0 auto">＋ 추가</button>
         </div>
         <div class="tchips" id="ex-target-chips"></div>
@@ -2065,7 +2076,7 @@ body.stu-tab4 #m-msg{display:none}
     <div class="fld" id="gs-pick-row" style="display:none;text-align:left"><label>대상 반 — 학교·학년을 골라 [추가]. 아무것도 안 담으면 전체 배포</label>
       <div class="row" style="gap:8px">
         <select id="gs-school" style="flex:1.6"><option value="">학교 선택</option></select>
-        <select id="gs-grade" style="flex:1"><option value="">학년</option><option value="1">1학년</option><option value="2">2학년</option></select>
+        <select id="gs-grade" style="flex:1"><option value="">학년</option><option value="1">1학년</option><option value="2">2학년</option><option value="3">3학년</option></select>
         <button type="button" class="grp-back" id="gs-add" style="flex:0 0 auto">＋ 추가</button>
       </div>
       <div class="tchips" id="gs-chips"></div>
@@ -5161,7 +5172,7 @@ function drawAdmin(){
       +'<button class="nmed" data-id="'+p.id+'" data-name="'+esc(p.name)+'">이름 수정</button>'
       +'<button class="pwrs" data-id="'+p.id+'" data-name="'+esc(p.name)+'">비번 재설정</button>'
       +''+(p.role==='student' && !me ? '<button class="retire" data-id="'+p.id+'" data-name="'+esc(p.name)+'">퇴원</button>' : '')+'<button class="del-user" data-id="'+p.id+'" data-name="'+esc(p.name)+'"'+(me?' disabled':'')+'>삭제</button>'
-      +(p.role!=='student' ? '<div class="mng-row" data-id="'+p.id+'"><select class="mng-school" style="flex:1.4;min-width:0"><option value="">학교 선택</option>'+schoolOpts()+'</select><select class="mng-grade" style="flex:.8;min-width:0"><option value="">학년</option><option value="1">1학년</option><option value="2">2학년</option></select><button type="button" class="grp-back mng-add" style="flex:0 0 auto">＋</button><button type="button" class="btn primary mng-save" data-id="'+p.id+'" style="flex:0 0 auto;padding:9px 14px">담당 저장</button></div><div class="tchips mng-chips" data-id="'+p.id+'">'+(p.managed_classes||[]).map(c=>'<button type="button" class="tchip" data-c="'+esc(c)+'">'+esc(c)+'</button>').join('')+'</div>' : '')
+      +(p.role!=='student' ? '<div class="mng-row" data-id="'+p.id+'"><select class="mng-school" style="flex:1.4;min-width:0"><option value="">학교 선택</option>'+schoolOpts()+'</select><select class="mng-grade" style="flex:.8;min-width:0"><option value="">학년</option><option value="1">1학년</option><option value="2">2학년</option><option value="3">3학년</option></select><button type="button" class="grp-back mng-add" style="flex:0 0 auto">＋</button><button type="button" class="btn primary mng-save" data-id="'+p.id+'" style="flex:0 0 auto;padding:9px 14px">담당 저장</button></div><div class="tchips mng-chips" data-id="'+p.id+'">'+(p.managed_classes||[]).map(c=>'<button type="button" class="tchip" data-c="'+esc(c)+'">'+esc(c)+'</button>').join('')+'</div>' : '')
       +'</div>';
   }).join('');
   box.innerHTML = head + (rows || '<div class="note">'+(($('admin-q').value||'').trim() ? '검색 결과가 없어요. 철자를 다시 확인해 보세요.' : '계정이 없어요.')+'</div>');
@@ -6743,7 +6754,7 @@ async function renderLeaguePersonal(){
   el.innerHTML = html + (ghost ? ghostNote : tail) + gap;
 }
 /* ════════ 시작 ════════ */
-const APP_VERSION = '2.20.0';
+const APP_VERSION = '2.21.0';
 let updLast = 0;
 async function checkUpdate(){
   if(sessionStorage.getItem('voca-upd-tried')===APP_VERSION) return;
@@ -6798,17 +6809,20 @@ window.addEventListener('online', ()=>{ if(DB && DB.auth) fullSync().then(()=>{ 
 const TIERS = {1:{n:'새싹',e:'🌱',m:1}, 2:{n:'도전',e:'⚡',m:1.3}, 3:{n:'정예',e:'🔥',m:1.6}, 4:{n:'전설',e:'👑',m:2}};
 function tierBadge(t){ const x = TIERS[t]||TIERS[1]; return '<span class="tbadge t'+(TIERS[t]?t:1)+'">'+x.e+' '+x.n+'</span>'; }
 const SCHOOLS = ['강동고','경명여고','경북고','경북여고','경북예고','경상여고','경신고','경일여고','계성고','구암고','군위고','남산고','능인고','달서고','달성고','대구고','대구국제고','대구여고','대구외고','대륜고','덕원고','도개고','동문고','동부고','보정고','사대부고','성광고','성산고','송현여고','수성고','시지고','신명고','영진고','오성고','운암고','원화여고','정화여고','중앙고','청구고','포산고','학남고','현일고','협성고','혜화여고'];
-/* 학교 대신 고르는 특강 반(-78). 반 이름은 '예비고1 TOP반' 꼴로 짓는다 — 서버가 반 이름 끝 글자를 학년으로 읽어
-   (right(class_name,1)) 「1학년전체」·「2학년전체」 배포를 내려보내므로, 끝을 '반'으로 맺어 학년 전체 배포가 안 섞이게 한다.
-   옆 상자 값이 ' TOP반'(앞 빈칸 포함)이라 학교 + 학년으로 반 이름을 짓는 기존 코드가 그대로 '예비고1 TOP반'을 만든다.
-   반을 늘리거나 줄이려면 이 표만 고친다 */
-const PRE_CLASSES = {'예비고1': ['TOP','S1','S2']};
-function schoolOpts(){ return Object.keys(PRE_CLASSES).concat(SCHOOLS).map(sc=>'<option value="'+sc+'">'+sc+'</option>').join(''); }
+/* 아직 고등학교가 안 정해진 고1의 특강 반(-78 예비고1 → -83 고1). 반 이름은 'TOP반 고1' 꼴이다 — 서버가 반 이름 끝 글자를 학년으로 읽어
+   (right(class_name,1)) 「1학년전체」 배포를 내려보내므로, 끝을 1 로 맺어야 고1 특강 단어장을 받는다.
+   학교 상자 값이 'TOP반 고'이고 옆 상자는 1학년 하나뿐이라, 학교 + 학년으로 반 이름을 짓는 기존 코드가 그대로 'TOP반 고1'을 만든다.
+   반을 늘리거나 줄이려면 이 표만 고친다(왼쪽 = 상자 값 · 오른쪽 = 화면에 나오는 이름) */
+const PRE_CLASSES = {'TOP반 고':'고1 TOP반', 'S1반 고':'고1 S1반', 'S2반 고':'고1 S2반'};
+function schoolOpts(){ return Object.keys(PRE_CLASSES).concat(SCHOOLS).map(sc=>'<option value="'+sc+'">'+(PRE_CLASSES[sc]||sc)+'</option>').join(''); }
 function gradeOpts(sc){
-  const pc = PRE_CLASSES[sc];
-  return pc ? '<option value="">반</option>' + pc.map(x=>'<option value=" '+x+'반">'+x+'반</option>').join('')
-            : '<option value="">학년</option><option value="1">1학년</option><option value="2">2학년</option>';
+  return PRE_CLASSES[sc] ? '<option value="1">1학년</option>'
+            : '<option value="">학년</option><option value="1">1학년</option><option value="2">2학년</option><option value="3">3학년</option>';
 }
+/* 가입 화면의 학년 안내(-83) — 학생 반 이름을 이 해의 학년으로 미리 올려 두었다. 그해 3월 1일부터는 지금 학년과 같아지므로 안내를 감춘다.
+   다음 진급 때 이 해만 바꾼다 */
+const SU_YEAR = 2027;
+{ const el = document.getElementById('su-yr'); if(el){ document.getElementById('su-yr-y').textContent = SU_YEAR; el.style.display = Date.now() < new Date(SU_YEAR, 2, 1).getTime() ? '' : 'none'; } }
 function bindGradeSel(sId, gId){ const sEl = document.getElementById(sId), gEl = document.getElementById(gId); if(sEl && gEl) sEl.addEventListener('change', ()=>{ gEl.innerHTML = gradeOpts(sEl.value); }); }
 document.addEventListener('change', e=>{ const sEl = e.target; if(!sEl || !sEl.classList || !sEl.classList.contains('mng-school')) return; const gEl = sEl.parentElement && sEl.parentElement.querySelector('.mng-grade'); if(gEl) gEl.innerHTML = gradeOpts(sEl.value); });
 (function(){
@@ -8053,8 +8067,9 @@ async function ensureWeeklyReport(){
 }
 /* ════════ 새 기능 안내 ════════ */
 const APP_VER = '2026.07.27-82';   /* '새 기능 안내' 팝업의 열쇠 — 새 기능이 없는 버그 수정에서는 건드리지 않는다 (바꾸면 전 학생에게 안내 팝업이 다시 뜬다) */
-['ver-tag','ver-tag2'].forEach(id=>{ const el = document.getElementById(id); if(el) el.textContent = '앱 버전 ' + '2026.07.27-82'; });
+['ver-tag','ver-tag2'].forEach(id=>{ const el = document.getElementById(id); if(el) el.textContent = '앱 버전 ' + '2026.07.27-83'; });
 const WN_ITEMS = [
+ ['🎒','학년이 2027년 기준으로 바뀌었어요','내 정보와 아레나에 나오는 학년을 <b>2027년에 올라가는 학년</b>으로 맞췄어요. 공부 기록과 XP는 그대로예요'],
  ['✉️','쪽지함이 내 정보로 옮겨 갔어요','아래 탭이 <b>홈 · 단어장 · 아레나 · 내 정보</b> 넷으로 줄었어요. 쪽지함은 <b>내 정보</b> 맨 위에 있어요. 선생님 쪽지가 오면 홈 맨 위에서 바로 알려 드려요'],
  ['🎨','화면이 새 옷을 입었어요','앱 색이 <b>진남색과 노랑</b>으로 바뀌었어요. 홈에서는 <b>골라서 공부하기</b>가 오늘 학습 바로 아래로 올라왔고, 아레나는 <b>리그 · 성장 · 전당 · 내 기록 · 상점</b> 다섯 탭으로 나뉘었어요. 공부하는 방법과 기록은 그대로예요'],
  ['🚀','오늘 학습 — 단추 하나로','홈 맨 위의 <b>오늘 학습</b>을 누르면 밀린 복습 → 새 단어 한 세트 → 확인 퀴즈가 차례로 이어져요. 무엇부터 할지 고민하지 않아도 돼요. 플래시카드·퀴즈·스펠링은 아래 <b>골라서 공부하기</b>에 그대로 있어요'],
@@ -8097,6 +8112,7 @@ const WN_ITEMS = [
  ['📲','홈 화면 설치','내 정보 → 홈 화면에 설치. 앱처럼 열리고, 복습 알림도 받을 수 있어요']
 ];
 const WN_STAFF = [
+ ['🎒','학년을 2027년 기준으로 올렸습니다','학생의 반 이름과 선생님 담당 반을 한 학년씩 올렸습니다. 예비고1 세 반은 <b>TOP반 고1 · S1반 고1 · S2반 고1</b>이 되었고, 「전체학교 1학년」으로 보낸 단어장도 받습니다. 학년을 고르는 칸에는 <b>3학년</b>이 생겼습니다. 가입 화면은 2027년에 올라가는 학년으로 고르라고 안내합니다'],
  ['🏫','선생님 홈 · 학생 학습 현황이 바뀌었습니다','홈을 열면 <b>오늘 반 소식</b>이 먼저 보입니다. 오늘 공부한 학생 · 이번 주 공부한 학생 · 복습이 밀린 학생 수와 반별 막대입니다. 학생용 공부 카드는 아래 <b>학생 화면으로 공부해 보기</b>를 누르면 펴집니다. <b>학생 학습 현황</b>은 반마다 한 줄로 요약되고, 학생 줄에 최근 7일 · 밀린 복습 · 정답률이 나옵니다. 과제 화면은 낸 과제가 먼저 보이고, 가입 알림 쪽지는 한 줄로 묶입니다. 학생 화면은 쪽지 탭이 내 정보 안으로 들어갔습니다(서버 SQL 설치 불필요)'],
  ['🎨','화면 디자인이 바뀌었습니다','앱 색이 진남색과 노랑으로 바뀌었습니다. 학생 홈은 <b>골라서 공부하기</b>가 오늘 학습 바로 아래로 올라왔고, 아레나는 <b>리그 · 성장 · 전당 · 내 기록 · 상점</b> 다섯 탭으로 나뉩니다. 기능과 기록은 그대로입니다(서버 SQL 설치 불필요)'],
  ['🚀','오늘 학습 · 세트 · 메모리 락 규칙','학생 홈 맨 위에 <b>오늘 학습</b> 단추가 생겼습니다 — 밀린 복습 → 새 단어 한 세트(10~15단어) → 확인 퀴즈를 차례로 돌립니다. 메모리 락은 틀리면 한 단계 내려가고, 두 달 넘게 밀린 단어는 1일차부터 하루 15개씩 다시 시작합니다. 퀴즈 보기에는 혼동어·철자가 닮은 단어가 먼저 나오고, XP는 카드 +1 · 퀴즈 +12 · 쓰기 +20 · 복습 1.5배로 바뀌었습니다(서버 SQL 설치 불필요)'],
