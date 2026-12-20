@@ -1564,8 +1564,9 @@ body.stu-tab4 #m-msg{display:none}
 .su-yr b{display:block;font-size:16px;font-weight:900;line-height:1.4;letter-spacing:-.01em;text-align:center;word-break:keep-all;text-wrap:balance}
 .su-yr em{font-style:normal;color:var(--red)}
 .su-yr-g{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}
-.su-yr-g span{padding:9px 4px 8px;border-radius:11px;background:var(--card);text-align:center;font-size:12.5px;font-weight:800;color:var(--ink2)}
-.su-yr-g i{display:block;margin-top:3px;font-style:normal;font-size:18px;font-weight:900;color:var(--ink)}
+.su-yr-g>span{padding:9px 4px 8px;border-radius:11px;background:var(--card);text-align:center;font-size:12.5px;font-weight:800;color:var(--ink2)}
+.su-yr-g i{display:block;margin-top:3px;font-style:normal;font-size:18px;font-weight:900;color:var(--ink);white-space:nowrap;letter-spacing:-.02em}
+@media (max-width:359px){ .su-yr-g i{font-size:15.5px} }
 </style>
 </head>
 <body>
@@ -1599,7 +1600,7 @@ body.stu-tab4 #m-msg{display:none}
         <div class="fld"><label>학교와 학년</label>
           <div class="su-yr" id="su-yr">
             <b><em><span id="su-yr-y">2027</span>년에 올라가는 학년</em>으로 골라 주세요</b>
-            <div class="su-yr-g"><span>지금 중3<i>고1</i></span><span>지금 고1<i>2학년</i></span><span>지금 고2<i>3학년</i></span></div>
+            <div class="su-yr-g"><span>지금 중3<i><span class="su-pre">예비 </span>고1</i></span><span>지금 고1<i><span class="su-pre">예비 </span>고2</i></span><span>지금 고2<i><span class="su-pre">예비 </span>고3</i></span></div>
           </div>
           <div class="row" style="gap:8px">
             <select id="su-school" style="flex:1.6"><option value="">학교 선택</option></select>
@@ -6754,7 +6755,7 @@ async function renderLeaguePersonal(){
   el.innerHTML = html + (ghost ? ghostNote : tail) + gap;
 }
 /* ════════ 시작 ════════ */
-const APP_VERSION = '2.21.0';
+const APP_VERSION = '2.21.1';
 let updLast = 0;
 async function checkUpdate(){
   if(sessionStorage.getItem('voca-upd-tried')===APP_VERSION) return;
@@ -6822,7 +6823,9 @@ function gradeOpts(sc){
 /* 가입 화면의 학년 안내(-83) — 학생 반 이름을 이 해의 학년으로 미리 올려 두었다. 그해 3월 1일부터는 지금 학년과 같아지므로 안내를 감춘다.
    다음 진급 때 이 해만 바꾼다 */
 const SU_YEAR = 2027;
-{ const el = document.getElementById('su-yr'); if(el){ document.getElementById('su-yr-y').textContent = SU_YEAR; el.style.display = Date.now() < new Date(SU_YEAR, 2, 1).getTime() ? '' : 'none'; } }
+{ const el = document.getElementById('su-yr'); if(el){ document.getElementById('su-yr-y').textContent = SU_YEAR; el.style.display = Date.now() < new Date(SU_YEAR, 2, 1).getTime() ? '' : 'none';
+  /* 그해 2월 22일부터는 「예비」 두 글자만 뺀다(-84 · 예비 고1 → 고1) */
+  if(Date.now() >= new Date(SU_YEAR, 1, 22).getTime()) el.querySelectorAll('.su-pre').forEach(x=>x.remove()); } }
 function bindGradeSel(sId, gId){ const sEl = document.getElementById(sId), gEl = document.getElementById(gId); if(sEl && gEl) sEl.addEventListener('change', ()=>{ gEl.innerHTML = gradeOpts(sEl.value); }); }
 document.addEventListener('change', e=>{ const sEl = e.target; if(!sEl || !sEl.classList || !sEl.classList.contains('mng-school')) return; const gEl = sEl.parentElement && sEl.parentElement.querySelector('.mng-grade'); if(gEl) gEl.innerHTML = gradeOpts(sEl.value); });
 (function(){
@@ -8067,7 +8070,7 @@ async function ensureWeeklyReport(){
 }
 /* ════════ 새 기능 안내 ════════ */
 const APP_VER = '2026.07.27-82';   /* '새 기능 안내' 팝업의 열쇠 — 새 기능이 없는 버그 수정에서는 건드리지 않는다 (바꾸면 전 학생에게 안내 팝업이 다시 뜬다) */
-['ver-tag','ver-tag2'].forEach(id=>{ const el = document.getElementById(id); if(el) el.textContent = '앱 버전 ' + '2026.07.27-83'; });
+['ver-tag','ver-tag2'].forEach(id=>{ const el = document.getElementById(id); if(el) el.textContent = '앱 버전 ' + '2026.07.27-84'; });
 const WN_ITEMS = [
  ['🎒','학년이 2027년 기준으로 바뀌었어요','내 정보와 아레나에 나오는 학년을 <b>2027년에 올라가는 학년</b>으로 맞췄어요. 공부 기록과 XP는 그대로예요'],
  ['✉️','쪽지함이 내 정보로 옮겨 갔어요','아래 탭이 <b>홈 · 단어장 · 아레나 · 내 정보</b> 넷으로 줄었어요. 쪽지함은 <b>내 정보</b> 맨 위에 있어요. 선생님 쪽지가 오면 홈 맨 위에서 바로 알려 드려요'],
